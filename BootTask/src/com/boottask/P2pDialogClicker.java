@@ -39,22 +39,41 @@ import java.util.List;
  */
 public class P2pDialogClicker extends AccessibilityService {
 
-    /** 同意类按钮文案（中英都覆盖，车机 ROM 文案不统一）。 */
-    private static final String[] ACCEPT_TEXT = {
-            "确定", "允许", "同意", "接受", "连接", "配对", "继续", "好", "是",
-            "允许连接", "始终允许", "接受并连接",
-            "OK", "Allow", "Accept", "Connect", "Pair", "Continue", "Yes", "Agree"
+    /**
+     * 同意类按钮文案（中英都覆盖，车机 ROM 文案不统一）。
+     * 分两层：优先匹配 A 组（明确同意 + 有语义，长度 2~6），其次 B 组（短词、通用）。
+     * 长度上限从 v1.6.30 的 8 放宽到 12——部分 ROM 会出"始终允许此设备连接"这类 10 字按钮。
+     */
+    private static final String[] ACCEPT_A = {
+            "允许", "允许连接", "始终允许", "允许所有请求", "接受", "接受并连接",
+            "同意", "配对", "连接请求",
+            "Allow", "Accept", "Connect", "Pair", "Agree"
     };
-    /** 拒绝类文案——命中即放弃点击。 */
+    /** 通用同意词（可能被非 P2P 弹窗滥用，仅在 scene 特征强时才敢点）。 */
+    private static final String[] ACCEPT_B = {
+            "确定", "好", "是", "继续", "确认", "应用", "知道了",
+            "OK", "Yes", "Continue"
+    };
+    /** 拒绝类文案——命中即从 ACCEPT_A/B 里剔除，防止"不允许"被当成"允许"点。 */
     private static final String[] REJECT_TEXT = {
-            "拒绝", "取消", "否认", "不同意", "稍后", "忽略",
-            "Cancel", "Deny", "Reject", "Later", "Ignore", "No"
+            "拒绝", "取消", "否认", "不同意", "稍后", "忽略", "不允许", "不要",
+            "Cancel", "Deny", "Reject", "Later", "Ignore", "Disallow", "No"
     };
-    /** P2P 场景特征文本：窗口里出现任一，才认为是配对/直连相关弹窗。 */
-    private static final String[] SCENE_TEXT = {
-            "配对", "连接", "直连", "加入", "设备", "车机", "手机",
-            "P2P", "p2p", "WiFi Direct", "wifi direct", "CarLife", "carlife",
-            "允许连接", "请求连接", "pairing", "Pairing", "connect", "Connect", "device"
+    /**
+     * P2P 场景特征文本（分层）：
+     * L1 = 明确 P2P 场景词（命中即可放心点 ACCEPT_B）
+     * L2 = 模糊词（必须命中 ACCEPT_A 才敢点，防止设置页的"已连接"等）
+     */
+    private static final String[] SCENE_L1 = {
+            "配对请求", "连接请求", "直连", "WiFi Direct", "wifi direct",
+            "P2P 连接", "P2P请求", "P2P配对", "允许连接", "请求连接",
+            "CarLife", "carlife", "EasyConnect", "easyconnect",
+            "pairing request", "Pairing Request"
+    };
+    /** 弱特征：命中后只允许 ACCEPT_A 按钮（同意类 + 有语义），不敢动 ACCEPT_B（"确定" 太泛）。 */
+    private static final String[] SCENE_L2 = {
+            "配对", "连接", "加入", "P2P", "p2p", "WiFi", "wifi",
+            "请求", "request"
     };
 
     private static final long COOLDOWN_MS = 3000L;
@@ -95,7 +114,8 @@ public class P2pDialogClicker extends AccessibilityService {
                 return;
             }
             String pkg = event == null ? null : String.valueOf(event.getPackageName());
-            scanOnce(pkg);
+            String cls = event == null ? null : String.valueOf(event.getClassName());
+            scanOnce(pkg, cls);
         } catch (Throwable t) {
             // 回调里抛异常 = 系统可能直接禁用无障碍服务，必须吞掉
             BootDiagnostics.log(this, "P2pDialogClicker: handler crashed " + t);
@@ -110,7 +130,7 @@ public class P2pDialogClicker extends AccessibilityService {
     // ------------------------------------------------------------------ 核心
 
     /** 扫一次当前活动窗口并按需点击；主界面「立刻测试一次」也走这里。 */
-    private void scanOnce(String winPkg) {
+    private void scanOnce(String winPkg, String winCls) {
         AccessibilityNodeInfo root = null;
         List<AccessibilityNodeInfo> nodes = new ArrayList<AccessibilityNodeInfo>();
         try {
@@ -122,7 +142,7 @@ public class P2pDialogClicker extends AccessibilityService {
             if (winPkg == null || winPkg.length() == 0) {
                 winPkg = nodes.isEmpty() ? null : String.valueOf(nodes.get(0).getPackageName());
             }
-            decide(nodes, winPkg);
+            decide(nodes, winPkg, winCls);
         } catch (Throwable t) {
             BootDiagnostics.log(this, "P2pDialogClicker: scan failed " + t);
         } finally {
@@ -157,16 +177,20 @@ public class P2pDialogClicker extends AccessibilityService {
     }
 
     /** 判定并在合适时点击；每条分支都落日志，方便事后看 boottask-logs.zip。 */
-    private void decide(List<AccessibilityNodeInfo> nodes, String winPkg) {
+    private void decide(List<AccessibilityNodeInfo> nodes, String winPkg, String winCls) {
         if (nodes.isEmpty()) {
             return;
         }
-        // 纪律①：不碰自己的窗口
-        if (winPkg != null && winPkg.equals(getPackageName())) {
+        // 纪律①：不碰自己的设置窗口（防主界面里开开关的确认弹窗被自己点掉）
+        // 但允许 P2pTestDialog（v1.6.37 测试入口）等非设置页的 boottask 窗口。
+        if (winPkg != null && winPkg.equals(getPackageName()) && !isSelfWindowAllowed(winCls)) {
             return;
         }
-        boolean scene = false;
-        AccessibilityNodeInfo accept = null;
+        // v1.6.37：场景特征分层（L1=强特征 ACCEPT_B 也放行；L2=弱特征只许 ACCEPT_A）
+        boolean sceneL1 = false;
+        boolean sceneL2 = false;
+        AccessibilityNodeInfo acceptA = null;   // 明确同意按钮（允许/接受/配对）
+        AccessibilityNodeInfo acceptB = null;   // 通用同意按钮（确定/好/OK）
         String rejectSeen = null;
         for (int i = 0; i < nodes.size(); i++) {
             AccessibilityNodeInfo n = nodes.get(i);
@@ -174,30 +198,43 @@ public class P2pDialogClicker extends AccessibilityService {
             if (text.length() == 0) {
                 continue;
             }
-            // 拒绝类文案只记录不放弃：P2P 配对弹窗 = 「允许/拒绝」双按钮，
-            // 恰恰是本服务要自动点「允许」的目标场景（v1.6.30 原版在这里整窗
-            // 放弃，等于带「取消」的弹窗永远不点，功能照旧空转——v1.6.31 修）。
-            // 拒绝词真正的用途在 isAcceptText()：防止「不允许连接」被当成「允许」点掉。
+            // 拒绝类文案只记录不放弃——P2P 弹窗本来就是"允许/拒绝"双按钮
             if (rejectSeen == null && containsAny(text, REJECT_TEXT)) {
                 rejectSeen = brief(text);
             }
-            if (!scene && containsAny(text, SCENE_TEXT)) {
-                scene = true;
+            if (!sceneL1 && containsAny(text, SCENE_L1)) {
+                sceneL1 = true;
             }
-            if (accept == null && n.isClickable() && n.isEnabled() && isAcceptText(text)) {
-                accept = n;
+            if (!sceneL2 && containsAny(text, SCENE_L2)) {
+                sceneL2 = true;
+            }
+            // 同意按钮候选（clickable + enabled + 文本匹配）
+            if (n.isClickable() && n.isEnabled()) {
+                if (acceptA == null && isAcceptText(text, true)) {
+                    acceptA = n;
+                }
+                if (acceptB == null && isAcceptText(text, false)) {
+                    acceptB = n;
+                }
             }
         }
+        // 场景判定：L1 优先；L2 兜底（比如某些 ROM 只出"WiFi" + "连接请求"）
+        boolean scene = sceneL1 || sceneL2;
         if (!scene) {
-            // v1.6.31：这里在 TYPE_WINDOW_CONTENT_CHANGED 下高频触发，不节流会把
-            // 诊断日志整个刷掉。同原因 10 秒只记一条。
             logThrottled("P2pDialogClicker: 窗口无 P2P 特征，跳过（pkg=" + winPkg + "）");
             return;
         }
-        if (accept == null) {
+        // 按钮选择：L1 强特征 → A 或 B 都敢点；L2 弱特征 → 只敢点 A（"允许"类，不碰"确定"）
+        AccessibilityNodeInfo target = null;
+        if (sceneL1) {
+            target = acceptA != null ? acceptA : acceptB;
+        } else if (sceneL2) {
+            target = acceptA;
+        }
+        if (target == null) {
             P2pAutoAccept.noteMiss(this);
-            logThrottled("P2pDialogClicker: 有配对特征但没有可点的同意按钮"
-                    + "（pkg=" + winPkg + "）");
+            logThrottled("P2pDialogClicker: 有配对特征(L1=" + sceneL1 + ",L2=" + sceneL2
+                    + ")但没找到合适的同意按钮（pkg=" + winPkg + "）");
             return;
         }
         // 纪律④：冷却
@@ -207,19 +244,37 @@ public class P2pDialogClicker extends AccessibilityService {
                     + (now - lastClickAt) + "ms），本次不点");
             return;
         }
-        String label = textOf(accept);
+        String label = textOf(target);
         boolean ok;
         try {
-            ok = accept.performAction(AccessibilityNodeInfo.ACTION_CLICK);
+            ok = target.performAction(AccessibilityNodeInfo.ACTION_CLICK);
         } catch (Throwable t) {
             ok = false;
             BootDiagnostics.log(this, "P2pDialogClicker: click 异常 " + t);
+        }
+        if (!ok) {
+            // v1.6.37：降级——找可点击的父节点再点一次（部分 ROM Dialog 按钮的 clickable
+            // 是父 View，子 Button 本身 clickable=false）
+            AccessibilityNodeInfo parent = target.getParent();
+            while (parent != null) {
+                if (parent.isClickable() && parent.isEnabled()) {
+                    try {
+                        ok = parent.performAction(AccessibilityNodeInfo.ACTION_CLICK);
+                    } catch (Throwable ignored) {
+                    }
+                    if (ok) {
+                        break;
+                    }
+                }
+                parent = parent.getParent();
+            }
         }
         if (ok) {
             lastClickAt = now;
             P2pAutoAccept.noteClicked(this, label, winPkg);
             BootDiagnostics.log(this, "P2pDialogClicker: 已自动点「" + brief(label)
-                    + "」（pkg=" + winPkg + "，窗内见拒绝词：" + rejectSeen + "）");
+                    + "」（pkg=" + winPkg + "，scene=L1(" + sceneL1 + ")/L2(" + sceneL2
+                    + ")，窗内见拒绝词：" + rejectSeen + "）");
         } else {
             P2pAutoAccept.noteMiss(this);
             logThrottled("P2pDialogClicker: click 返回 false（按钮不可点，pkg="
@@ -263,19 +318,22 @@ public class P2pDialogClicker extends AccessibilityService {
     }
 
     /**
-     * 同意按钮文案判定：先排掉含拒绝词的（"不允许连接" 不能因为含"允许"被点），
-     * 再要求**短文本精确等于**同意词——长句子里恰好有个"确定"不算按钮。
+     * 同意按钮文案判定（v1.6.37 分层版）：
+     * ① 先排掉含拒绝词的（"不允许连接" 不能因为含"允许"被点）；
+     * ② 长度 1~12（放宽以覆盖 ROM 自定义的长按钮）；
+     * ③ isAcceptA=true → 匹配 ACCEPT_A（明确同意词），否则匹配 ACCEPT_B（通用词）。
      */
-    private static boolean isAcceptText(String text) {
+    private static boolean isAcceptText(String text, boolean isAcceptA) {
         if (containsAny(text, REJECT_TEXT)) {
             return false;
         }
         String s = text.trim();
-        if (s.length() == 0 || s.length() > 8) {
+        if (s.length() == 0 || s.length() > 12) {
             return false;
         }
-        for (int i = 0; i < ACCEPT_TEXT.length; i++) {
-            if (s.equalsIgnoreCase(ACCEPT_TEXT[i])) {
+        String[] dict = isAcceptA ? ACCEPT_A : ACCEPT_B;
+        for (int i = 0; i < dict.length; i++) {
+            if (s.equalsIgnoreCase(dict[i])) {
                 return true;
             }
         }
@@ -301,6 +359,26 @@ public class P2pDialogClicker extends AccessibilityService {
     // ------------------------------------------------------------------ 自测入口
 
     /**
+     * v1.6.37：自己窗口白名单（安全纪律①精细版）。
+     * 默认跳过所有 com.boottask 包的窗口，但以下 Activity 允许被扫描。
+     * （目前为空——主界面的工具箱/设置弹窗一律不碰，未来若加测试入口可在此追加。）
+     */
+    private static final String[] ALLOWED_SELF_ACTIVITIES = {
+    };
+
+    private static boolean isSelfWindowAllowed(String cls) {
+        if (cls == null) {
+            return false;
+        }
+        for (int i = 0; i < ALLOWED_SELF_ACTIVITIES.length; i++) {
+            if (cls.equals(ALLOWED_SELF_ACTIVITIES[i])) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
      * 主界面「立刻测试一次」：服务未启用时返回提示文案；
      * 已启用则立即扫一次当前窗口（用来验证文案规则是否匹配得上真实弹窗）。
      */
@@ -310,7 +388,7 @@ public class P2pDialogClicker extends AccessibilityService {
             return "无障碍服务未启用，请先到「设置→辅助功能」里开启"
                     + "「开机任务·直连自动允许」";
         }
-        s.scanOnce(null);
+        s.scanOnce(null, null);
         return "已扫描当前窗口一次，结果见日志（P2pDialogClicker: ...）";
     }
 

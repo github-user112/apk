@@ -43,9 +43,11 @@ public final class P2pAutoAccept {
 
     public static boolean isEnabled(Context c) {
         try {
-            return prefs(c).getBoolean(K_ON, false);
+            // v1.6.37：默认开（跟 RateWatcher 一致）——直连自动允许是用户要的功能，
+            // 默认关等于功能不存在，开机后用户还得自己进工具箱点一次才生效。
+            return prefs(c).getBoolean(K_ON, true);
         } catch (Throwable t) {
-            return false;
+            return true;
         }
     }
 

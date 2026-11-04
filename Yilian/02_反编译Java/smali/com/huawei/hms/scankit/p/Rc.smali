@@ -1,90 +1,193 @@
-.class public Lcom/huawei/hms/scankit/p/Rc;
-.super Ljava/lang/Object;
+.class public final Lcom/huawei/hms/scankit/p/rc;
+.super Lcom/huawei/hms/scankit/aiscan/common/z;
 .source ""
 
 
-# static fields
-.field public static final a:Ljava/lang/String; = "Rc"
+# instance fields
+.field public final e:F
 
-.field public static volatile b:Landroid/os/Bundle;
+.field public final f:I
+
+.field public final g:Z
 
 
 # direct methods
-.method public static a(Landroid/content/Context;)Landroid/os/Bundle;
-    .locals 3
+.method public constructor <init>(FFFZ)V
+    .locals 6
 
-    if-nez p0, :cond_0
+    const/4 v5, 0x1
 
-    new-instance p0, Landroid/os/Bundle;
+    move-object v0, p0
 
-    invoke-direct {p0}, Landroid/os/Bundle;-><init>()V
+    move v1, p1
 
-    return-object p0
+    move v2, p2
 
-    :cond_0
-    sget-object v0, Lcom/huawei/hms/scankit/p/Rc;->b:Landroid/os/Bundle;
+    move v3, p3
 
-    if-nez v0, :cond_2
+    move v4, p4
 
-    new-instance v0, Landroid/os/Bundle;
+    invoke-direct/range {v0 .. v5}, Lcom/huawei/hms/scankit/p/rc;-><init>(FFFZI)V
 
-    invoke-direct {v0}, Landroid/os/Bundle;-><init>()V
+    return-void
+.end method
 
-    :try_start_0
-    invoke-static {p0}, Le/d/a/a/a;->a(Landroid/content/Context;)Le/d/a/a/a;
+.method public constructor <init>(FFFZI)V
+    .locals 0
 
-    move-result-object v1
-    :try_end_0
-    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_1
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    invoke-direct {p0, p1, p2, p5}, Lcom/huawei/hms/scankit/aiscan/common/z;-><init>(FFI)V
 
-    const-string v2, "client/app_id"
+    iput p3, p0, Lcom/huawei/hms/scankit/p/rc;->e:F
 
-    :try_start_1
-    invoke-virtual {v1, v2}, Le/d/a/a/a;->b(Ljava/lang/String;)Ljava/lang/String;
+    iput p5, p0, Lcom/huawei/hms/scankit/p/rc;->f:I
 
-    move-result-object v1
+    iput-boolean p4, p0, Lcom/huawei/hms/scankit/p/rc;->g:Z
 
-    if-nez v1, :cond_1
+    return-void
+.end method
 
-    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
-    move-result-object v1
-    :try_end_1
-    .catch Ljava/lang/RuntimeException; {:try_start_1 .. :try_end_1} :catch_1
-    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
+# virtual methods
+.method public a(FFFZ)Lcom/huawei/hms/scankit/p/rc;
+    .locals 7
 
-    :cond_1
-    const-string p0, "appid"
+    iget v0, p0, Lcom/huawei/hms/scankit/p/rc;->f:I
 
-    :try_start_2
-    invoke-virtual {v0, p0, v1}, Landroid/os/Bundle;->putString(Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_2
-    .catch Ljava/lang/RuntimeException; {:try_start_2 .. :try_end_2} :catch_1
-    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
+    add-int/lit8 v6, v0, 0x1
 
-    goto :goto_1
+    int-to-float v0, v0
 
-    :catch_0
-    sget-object p0, Lcom/huawei/hms/scankit/p/Rc;->a:Ljava/lang/String;
+    invoke-virtual {p0}, Lcom/huawei/hms/scankit/aiscan/common/z;->b()F
 
-    const-string v1, "getAppInfo: Exception"
+    move-result v1
+
+    mul-float v1, v1, v0
+
+    add-float/2addr v1, p2
+
+    int-to-float p2, v6
+
+    div-float v2, v1, p2
+
+    iget v0, p0, Lcom/huawei/hms/scankit/p/rc;->f:I
+
+    int-to-float v0, v0
+
+    invoke-virtual {p0}, Lcom/huawei/hms/scankit/aiscan/common/z;->c()F
+
+    move-result v1
+
+    mul-float v1, v1, v0
+
+    add-float/2addr v1, p1
+
+    div-float v3, v1, p2
+
+    iget p1, p0, Lcom/huawei/hms/scankit/p/rc;->f:I
+
+    int-to-float p1, p1
+
+    iget v0, p0, Lcom/huawei/hms/scankit/p/rc;->e:F
+
+    mul-float p1, p1, v0
+
+    add-float/2addr p1, p3
+
+    div-float v4, p1, p2
+
+    iget-boolean p1, p0, Lcom/huawei/hms/scankit/p/rc;->g:Z
+
+    if-eqz p1, :cond_0
+
+    move v5, p4
 
     goto :goto_0
 
-    :catch_1
-    sget-object p0, Lcom/huawei/hms/scankit/p/Rc;->a:Ljava/lang/String;
-
-    const-string v1, "getAppInfo: RuntimeException"
+    :cond_0
+    move v5, p1
 
     :goto_0
-    invoke-static {p0, v1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
+    new-instance p1, Lcom/huawei/hms/scankit/p/rc;
 
-    :goto_1
-    sput-object v0, Lcom/huawei/hms/scankit/p/Rc;->b:Landroid/os/Bundle;
+    move-object v1, p1
 
-    :cond_2
-    sget-object p0, Lcom/huawei/hms/scankit/p/Rc;->b:Landroid/os/Bundle;
+    invoke-direct/range {v1 .. v6}, Lcom/huawei/hms/scankit/p/rc;-><init>(FFFZI)V
 
-    return-object p0
+    return-object p1
+.end method
+
+.method public a(FFF)Z
+    .locals 1
+
+    invoke-virtual {p0}, Lcom/huawei/hms/scankit/aiscan/common/z;->c()F
+
+    move-result v0
+
+    sub-float/2addr p2, v0
+
+    invoke-static {p2}, Ljava/lang/Math;->abs(F)F
+
+    move-result p2
+
+    const/4 v0, 0x0
+
+    cmpg-float p2, p2, p1
+
+    if-gtz p2, :cond_1
+
+    invoke-virtual {p0}, Lcom/huawei/hms/scankit/aiscan/common/z;->b()F
+
+    move-result p2
+
+    sub-float/2addr p3, p2
+
+    invoke-static {p3}, Ljava/lang/Math;->abs(F)F
+
+    move-result p2
+
+    cmpg-float p2, p2, p1
+
+    if-gtz p2, :cond_1
+
+    iget p2, p0, Lcom/huawei/hms/scankit/p/rc;->e:F
+
+    sub-float/2addr p1, p2
+
+    invoke-static {p1}, Ljava/lang/Math;->abs(F)F
+
+    move-result p1
+
+    const/high16 p2, 0x3f800000    # 1.0f
+
+    cmpg-float p2, p1, p2
+
+    if-lez p2, :cond_0
+
+    iget p2, p0, Lcom/huawei/hms/scankit/p/rc;->e:F
+
+    cmpg-float p1, p1, p2
+
+    if-gtz p1, :cond_1
+
+    :cond_0
+    const/4 v0, 0x1
+
+    :cond_1
+    return v0
+.end method
+
+.method public d()Z
+    .locals 1
+
+    iget-boolean v0, p0, Lcom/huawei/hms/scankit/p/rc;->g:Z
+
+    return v0
+.end method
+
+.method public e()F
+    .locals 1
+
+    iget v0, p0, Lcom/huawei/hms/scankit/p/rc;->e:F
+
+    return v0
 .end method

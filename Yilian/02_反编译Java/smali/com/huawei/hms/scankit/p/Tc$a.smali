@@ -1,81 +1,119 @@
-.class public Lcom/huawei/hms/scankit/p/Tc$a;
+.class public final Lcom/huawei/hms/scankit/p/tc$a;
 .super Ljava/lang/Object;
 .source ""
+
+# interfaces
+.implements Ljava/util/Comparator;
+.implements Ljava/io/Serializable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingClass;
-    value = Lcom/huawei/hms/scankit/p/Tc;
+    value = Lcom/huawei/hms/scankit/p/tc;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x1
+    accessFlags = 0x19
     name = "a"
+.end annotation
+
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Ljava/util/Comparator<",
+        "Lcom/huawei/hms/scankit/p/rc;",
+        ">;",
+        "Ljava/io/Serializable;"
+    }
 .end annotation
 
 
 # instance fields
-.field public a:Ljava/lang/String;
-
-.field public b:Ljava/util/LinkedHashMap;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/LinkedHashMap<",
-            "Ljava/lang/String;",
-            "Ljava/lang/String;",
-            ">;"
-        }
-    .end annotation
-.end field
-
-.field public final synthetic c:Lcom/huawei/hms/scankit/p/Tc;
+.field public final a:F
 
 
 # direct methods
-.method public constructor <init>(Lcom/huawei/hms/scankit/p/Tc;Ljava/lang/String;Ljava/util/LinkedHashMap;)V
+.method public constructor <init>(F)V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Ljava/lang/String;",
-            "Ljava/util/LinkedHashMap<",
-            "Ljava/lang/String;",
-            "Ljava/lang/String;",
-            ">;)V"
-        }
-    .end annotation
-
-    iput-object p1, p0, Lcom/huawei/hms/scankit/p/Tc$a;->c:Lcom/huawei/hms/scankit/p/Tc;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput-object p2, p0, Lcom/huawei/hms/scankit/p/Tc$a;->a:Ljava/lang/String;
-
-    iput-object p3, p0, Lcom/huawei/hms/scankit/p/Tc$a;->b:Ljava/util/LinkedHashMap;
+    iput p1, p0, Lcom/huawei/hms/scankit/p/tc$a;->a:F
 
     return-void
 .end method
 
-.method public synthetic constructor <init>(Lcom/huawei/hms/scankit/p/Tc;Ljava/lang/String;Ljava/util/LinkedHashMap;Lcom/huawei/hms/scankit/p/Sc;)V
+.method public synthetic constructor <init>(FLcom/huawei/hms/scankit/p/sc;)V
     .locals 0
 
-    invoke-direct {p0, p1, p2, p3}, Lcom/huawei/hms/scankit/p/Tc$a;-><init>(Lcom/huawei/hms/scankit/p/Tc;Ljava/lang/String;Ljava/util/LinkedHashMap;)V
+    invoke-direct {p0, p1}, Lcom/huawei/hms/scankit/p/tc$a;-><init>(F)V
 
     return-void
 .end method
 
-.method public static synthetic a(Lcom/huawei/hms/scankit/p/Tc$a;)Ljava/lang/String;
-    .locals 0
 
-    iget-object p0, p0, Lcom/huawei/hms/scankit/p/Tc$a;->a:Ljava/lang/String;
+# virtual methods
+.method public a(Lcom/huawei/hms/scankit/p/rc;Lcom/huawei/hms/scankit/p/rc;)I
+    .locals 2
 
-    return-object p0
+    invoke-virtual {p2}, Lcom/huawei/hms/scankit/aiscan/common/z;->a()I
+
+    move-result v0
+
+    invoke-virtual {p1}, Lcom/huawei/hms/scankit/aiscan/common/z;->a()I
+
+    move-result v1
+
+    invoke-static {v0, v1}, La;->a(II)I
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    invoke-virtual {p1}, Lcom/huawei/hms/scankit/p/rc;->e()F
+
+    move-result p1
+
+    iget v0, p0, Lcom/huawei/hms/scankit/p/tc$a;->a:F
+
+    sub-float/2addr p1, v0
+
+    invoke-static {p1}, Ljava/lang/Math;->abs(F)F
+
+    move-result p1
+
+    invoke-virtual {p2}, Lcom/huawei/hms/scankit/p/rc;->e()F
+
+    move-result p2
+
+    iget v0, p0, Lcom/huawei/hms/scankit/p/tc$a;->a:F
+
+    sub-float/2addr p2, v0
+
+    invoke-static {p2}, Ljava/lang/Math;->abs(F)F
+
+    move-result p2
+
+    invoke-static {p1, p2}, Ljava/lang/Float;->compare(FF)I
+
+    move-result p1
+
+    return p1
+
+    :cond_0
+    return v0
 .end method
 
-.method public static synthetic b(Lcom/huawei/hms/scankit/p/Tc$a;)Ljava/util/LinkedHashMap;
+.method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
     .locals 0
 
-    iget-object p0, p0, Lcom/huawei/hms/scankit/p/Tc$a;->b:Ljava/util/LinkedHashMap;
+    check-cast p1, Lcom/huawei/hms/scankit/p/rc;
 
-    return-object p0
+    check-cast p2, Lcom/huawei/hms/scankit/p/rc;
+
+    invoke-virtual {p0, p1, p2}, Lcom/huawei/hms/scankit/p/tc$a;->a(Lcom/huawei/hms/scankit/p/rc;Lcom/huawei/hms/scankit/p/rc;)I
+
+    move-result p1
+
+    return p1
 .end method

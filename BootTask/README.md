@@ -5,10 +5,67 @@
 - 包名：`com.boottask`
 - 最低版本：Android 2.2（API 8，实际按 4.4 编写）—— 兼容一切 4.x，**包括 4.4.2 车机**
 - 构建方式：v1.6 起全部 Java/D8 + apktool 合并进单 dex（`build.sh` Linux / `build_win.sh` Windows，v1.6.26 起类清单已改 glob）
-- 成品：`dist/BootTask_v1.6.55.apk`（**纯 v1 签名**，SHA-1 摘要，无 v2/v3 签名块）；
-  **`dist/BootTask_v1.6.55-system.apk`**（**平台 testkey 签名 + sharedUserId=android.uid.system —— 给 test-keys 固件车机的「无损 root」包**，见 v1.6.50-system / v1.6.52 / v1.6.53 三节）；历史版本同目录留档
+- 成品：`dist/BootTask_v1.6.56.apk`（**纯 v1 签名**，SHA-1 摘要，无 v2/v3 签名块）；
+  **`dist/BootTask_v1.6.56-system.apk`**（**平台 testkey 签名 + sharedUserId=android.uid.system —— 给 test-keys 固件车机的「无损 root」包**，见 v1.6.50-system / v1.6.52 / v1.6.53 / v1.6.55 / v1.6.56 各节）；历史版本同目录留档
 - **v1.6.28 起文件功能已整体拆出**：文件管理 / 扫码传 APK / 卸载软件 → 独立 App
   「车机文件管家」（`FileMgr/`，包名 `com.carfiles`），本 App 不再含文件功能
+
+### v1.6.56（合并远程 1.6.55 + P1 禁用自启权限名修复 + 修构建重复类）
+
+**版本号撞车**：本地权限修复与远程「添加规则一行多选项 / 选择应用 3 列 GridView」都叫
+1.6.55（本地 vc66 / 远程 vc67），dist 双包同名。本版合并两条线后统一为
+**1.6.56（vc68）**；`dist/BootTask_v1.6.55*.apk` 保留远程发布的产物，最新交付请用 1.6.56 双包。
+
+**P1 问题**（MuMu 实测 `-system` 包时发现）：`SystemTools.hasChangeEnabledState()` 查
+`CHANGE_COMPONENT_ENABLED_STATE_USER`，但 4.4 框架只有 `CHANGE_COMPONENT_ENABLED_STATE`
+（`_USER` 后缀是 9+ 的名字，`pm list permissions` 0 条）——查不存在的权限名永远 DENIED，
+`-system` 包虽已 uid=1000、无线 ADB 实测可写 `adb_wifi_enabled=1`，「禁用开机自启」仍弹
+「缺少系统权限」框。Manifest 也申错了名字。
+
+**P1 修复**：`hasChangeEnabledState()` 改双重判定——① `myUid()==1000`（-system 包共享 system
+uid，框架对 system uid 全放行）② 真名 `CHANGE_COMPONENT_ENABLED_STATE` 已授予（U 盘
+appsinstall 装系统 App 路径）；Manifest/提示文案同步更正。
+
+**构建修复（本轮发现，远程 v1.6.55 的遗留 bug）**：远程新增
+`src/com/boottask/AppPickActivity.java` 时**漏删** `smali/com/boottask/AppPickActivity.smali`，
+D8 直接报 `Type com.boottask.AppPickActivity is defined multiple times: ...AppPickActivity.class,
+...base.dex` → 构建失败。本版删除该 smali 旧类，保留 Java 新版（3 列 GridView）。
+
+**MuMu 实测（1.6.56-system，testkey 签名 c8a2e9bc…，uid=1000）**：覆盖安装成功、
+`versionName=1.6.56-system` / vc68 / `userId=1000`；主界面角标 v1.6.56-system；
+「WRITE_SECURE_SETTINGS：已授权（系统 App）」+ 无线 ADB 保持已开启；禁用自启页状态行
+「已授权（系统 App）」（上一轮 1.6.55 的 btcheck 端到端实锤：`pm list packages -d` 出现
+com.btcheck、`enabled=3` DISABLED_USER）；新版「添加规则」触发 4 项 / 动作 6 项一行多选项、
+「选择应用」AppPickActivity 3 列 GridView 正常渲染、点选 Dev Tools 回填
+`com.android.development`；**0 崩溃 0 ANR 0 VerifyError 0 ActivityNotFoundException**。
+另：覆盖安装瞬间 logcat 会出现一次 `Unable to get package info for com.boottask`
+（pm install -r 的竞态，非功能崩溃），清空日志后重启复测为 0。
+
+**双包摘要**：普通版 `5f30fa3d…`，系统版 `fbfa515a…`（sha256，见 `dist/`）。
+普通版 boottask.p12；系统版 AOSP 平台 testkey + `sharedUserId="android.uid.system"`。
+
+**`-system` 包车机安装性判定（问：能装到车机吗）**：能装与否取决于**车机固件的平台签名
+是否 AOSP testkey**（SHA-256 `c8a2e9bc…ab8`）——车机 `eng/test-keys` 只说明「用 testkey
+体系编译」，不保证是公开 testkey。判定/安装路径见 v1.6.50-system 节：签名一致 → U 盘
+appsinstall 装上即 uid=1000 全功能；不一致 → 安装时 INSTALL_FAILED_SHARED_USER_INCOMPATIBLE
+直接拒绝、车机零改动（安全退路）。装前可用 diagnostic 快照抓 `ro.build.tags` + 对比
+framework 证书指纹；本版 MuMu 平台签名实测 = testkey（C8:A2:E9:BC…），与 -system 包一致，
+故 MuMu 上完整验证了 uid=1000 链路。
+
+### v1.6.55（「添加规则」/「选择应用」页面：一行展示多个选项）
+
+**动机**：车机屏点选太费劲，RadioGroup 每项纵向堆叠，页面过长要来回滑。
+
+- 「添加规则」：触发事件（4 项）每行 2 个（2 行），执行动作（6 项）每行 3 个（2 行）；
+  两段选项各省一行半；RadioButton 触点仍 ≥ 44dp。
+- 「选择应用」页：smali ListView（单列） → Java GridView（3 列/行，按 label 排序、按包去重），
+  不再有长列表滑动。
+- 内部：RadioButton 打 tag = 数组下标，递归解析被选中的（容器换成行后指 ID 映射失效）；
+  `AppPickActivity` 新写 Java（删 smali）。page 现在是一屏能看全的尺寸。
+
+**验证**：构建 0 error；versionCode 67/68（普通版/system 版）。**实机待验**：
+「添加规则」两组单选各行都能点、可切到「USB 连接手机」等全集；「选择应用」页 3 列应用列表、
+点选返回上页。
 
 ### v1.6.54（「添加规则」页重写：下拉 → RadioGroup 单选）
 
@@ -25,30 +82,6 @@ ExecService 拉起、TvAGToast、未选应用校验、arg 校验全部沿用原�
 **构建验证**：versionCode 65 / 1.6.54；dist 双包（普通版 sha256 `76ecb8ab…` / 系统版 `06d584ac…`）；
 `EditActivity` 已在 dex 确认、`添加规则`/`保存规则`/`usb_phone`/`打开应用` 字符串全命中；
 **实机待验**：触发与动作各 4/6 项单选可切换、参数/应用行显隐正确、保存后 `rules.xml` 落盘正常。
-
-### v1.6.55（P1：禁用自启权限名查错——4.4 无 _USER 变体，-system 包 uid=1000 也被误拦）
-
-**问题**（MuMu 实测 `-system` 包时发现）：`SystemTools.hasChangeEnabledState()` 查
-`CHANGE_COMPONENT_ENABLED_STATE_USER`，但 4.4 框架只有 `CHANGE_COMPONENT_ENABLED_STATE`
-（`_USER` 后缀是 9+ 的名字，`pm list permissions` 0 条）——查不存在的权限名永远 DENIED，
-`-system` 包虽已 uid=1000、无线 ADB 实测可写 `adb_wifi_enabled=1`，「禁用开机自启」仍弹
-「缺少系统权限」框。Manifest 也申错了名字。
-
-**修复**：`hasChangeEnabledState()` 改双重判定——① `myUid()==1000`（-system 包共享 system
-uid，框架对 system uid 全放行）② 真名 `CHANGE_COMPONENT_ENABLED_STATE` 已授予（U 盘
-appsinstall 装系统 App 路径）；Manifest/提示文案同步更正。版本 1.6.55（vc66）双包。
-
-**MuMu 实测（1.6.55-system，testkey 签名 c8a2e9bc…，uid=1000）**：禁用自启页状态行
-「已授权（系统 App）」；装 btcheck 勾选→应用→确认→`pm list packages -d` 出现 com.btcheck、
-`enabled=3`（DISABLED_USER）——禁用链路端到端实锤。0 崩溃。
-
-**`-system` 包车机安装性判定（问：能装到车机吗）**：能装与否取决于**车机固件的平台签名
-是否 AOSP testkey**（SHA-256 `c8a2e9bc…ab8`）——车机 `eng/test-keys` 只说明「用 testkey
-体系编译」，不保证是公开 testkey。判定/安装路径见 v1.6.50-system 节：签名一致 → U 盘
-appsinstall 装上即 uid=1000 全功能；不一致 → 安装时 INSTALL_FAILED_SHARED_USER_INCOMPATIBLE
-直接拒绝、车机零改动（安全退路）。装前可用 diagnostic 快照抓 `ro.build.tags` + 对比
-framework 证书指纹；本版 MuMu 平台签名实测 = testkey（C8:A2:E9:BC…），与 -system 包一致，
-故 MuMu 上完整验证了 uid=1000 链路。
 
 ### v1.6.53（MuMu 实测复查的四项修复：P1×1 / P3×2 / P2×1）
 

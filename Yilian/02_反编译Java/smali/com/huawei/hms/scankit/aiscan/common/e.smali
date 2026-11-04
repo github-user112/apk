@@ -1,176 +1,343 @@
-.class public final Lcom/huawei/hms/scankit/aiscan/common/e;
+.class public Lcom/huawei/hms/scankit/aiscan/common/E;
 .super Ljava/lang/Object;
 .source ""
 
 
-# instance fields
-.field public final a:[B
-
-.field public b:I
-
-.field public final c:Ljava/lang/String;
-
-.field public final d:Ljava/util/List;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/List<",
-            "[B>;"
-        }
-    .end annotation
-.end field
-
-.field public final e:Ljava/lang/String;
-
-.field public f:Ljava/lang/Integer;
-
-.field public g:Ljava/lang/Integer;
-
-.field public h:Ljava/lang/Object;
-
-.field public final i:I
-
-.field public final j:I
-
-
 # direct methods
-.method public constructor <init>([BLjava/lang/String;Ljava/util/List;Ljava/lang/String;)V
-    .locals 7
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "([B",
-            "Ljava/lang/String;",
-            "Ljava/util/List<",
-            "[B>;",
-            "Ljava/lang/String;",
-            ")V"
-        }
-    .end annotation
+.method public static a([Lcom/huawei/hms/scankit/aiscan/common/z;[Lcom/huawei/hms/scankit/aiscan/common/z;)F
+    .locals 11
 
-    const/4 v5, -0x1
+    array-length v0, p0
 
-    const/4 v6, -0x1
+    const/4 v1, 0x0
 
-    move-object v0, p0
+    const v2, 0x7f7fffff    # Float.MAX_VALUE
 
-    move-object v1, p1
+    const/4 v3, 0x1
 
-    move-object v2, p2
+    const/4 v4, 0x0
 
-    move-object v3, p3
+    const/4 v5, 0x1
 
-    move-object v4, p4
+    const v6, 0x7f7fffff    # Float.MAX_VALUE
 
-    invoke-direct/range {v0 .. v6}, Lcom/huawei/hms/scankit/aiscan/common/e;-><init>([BLjava/lang/String;Ljava/util/List;Ljava/lang/String;II)V
+    const/4 v7, 0x1
 
-    return-void
-.end method
+    const v8, 0x7f7fffff    # Float.MAX_VALUE
 
-.method public constructor <init>([BLjava/lang/String;Ljava/util/List;Ljava/lang/String;II)V
-    .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "([B",
-            "Ljava/lang/String;",
-            "Ljava/util/List<",
-            "[B>;",
-            "Ljava/lang/String;",
-            "II)V"
-        }
-    .end annotation
+    :goto_0
+    if-ge v4, v0, :cond_4
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    aget-object v9, p0, v4
 
-    iput-object p1, p0, Lcom/huawei/hms/scankit/aiscan/common/e;->a:[B
+    invoke-virtual {v9}, Lcom/huawei/hms/scankit/aiscan/common/z;->b()F
 
-    if-nez p1, :cond_0
+    move-result v10
 
-    const/4 p1, 0x0
+    cmpl-float v10, v10, v5
+
+    if-lez v10, :cond_0
+
+    invoke-virtual {v9}, Lcom/huawei/hms/scankit/aiscan/common/z;->b()F
+
+    move-result v5
+
+    :cond_0
+    invoke-virtual {v9}, Lcom/huawei/hms/scankit/aiscan/common/z;->b()F
+
+    move-result v10
+
+    cmpg-float v10, v10, v6
+
+    if-gez v10, :cond_1
+
+    invoke-virtual {v9}, Lcom/huawei/hms/scankit/aiscan/common/z;->b()F
+
+    move-result v6
+
+    :cond_1
+    invoke-virtual {v9}, Lcom/huawei/hms/scankit/aiscan/common/z;->c()F
+
+    move-result v10
+
+    cmpl-float v10, v10, v7
+
+    if-lez v10, :cond_2
+
+    invoke-virtual {v9}, Lcom/huawei/hms/scankit/aiscan/common/z;->c()F
+
+    move-result v7
+
+    :cond_2
+    invoke-virtual {v9}, Lcom/huawei/hms/scankit/aiscan/common/z;->c()F
+
+    move-result v10
+
+    cmpg-float v10, v10, v8
+
+    if-gez v10, :cond_3
+
+    invoke-virtual {v9}, Lcom/huawei/hms/scankit/aiscan/common/z;->c()F
+
+    move-result v8
+
+    :cond_3
+    add-int/lit8 v4, v4, 0x1
 
     goto :goto_0
 
-    :cond_0
-    array-length p1, p1
+    :cond_4
+    array-length p0, p1
 
-    mul-int/lit8 p1, p1, 0x8
+    const v0, 0x7f7fffff    # Float.MAX_VALUE
+
+    const/4 v4, 0x1
+
+    :goto_1
+    if-ge v1, p0, :cond_9
+
+    aget-object v9, p1, v1
+
+    invoke-virtual {v9}, Lcom/huawei/hms/scankit/aiscan/common/z;->b()F
+
+    move-result v10
+
+    cmpl-float v10, v10, v3
+
+    if-lez v10, :cond_5
+
+    invoke-virtual {v9}, Lcom/huawei/hms/scankit/aiscan/common/z;->b()F
+
+    move-result v3
+
+    :cond_5
+    invoke-virtual {v9}, Lcom/huawei/hms/scankit/aiscan/common/z;->b()F
+
+    move-result v10
+
+    cmpg-float v10, v10, v2
+
+    if-gez v10, :cond_6
+
+    invoke-virtual {v9}, Lcom/huawei/hms/scankit/aiscan/common/z;->b()F
+
+    move-result v2
+
+    :cond_6
+    invoke-virtual {v9}, Lcom/huawei/hms/scankit/aiscan/common/z;->c()F
+
+    move-result v10
+
+    cmpl-float v10, v10, v4
+
+    if-lez v10, :cond_7
+
+    invoke-virtual {v9}, Lcom/huawei/hms/scankit/aiscan/common/z;->c()F
+
+    move-result v4
+
+    :cond_7
+    invoke-virtual {v9}, Lcom/huawei/hms/scankit/aiscan/common/z;->c()F
+
+    move-result v10
+
+    cmpg-float v10, v10, v0
+
+    if-gez v10, :cond_8
+
+    invoke-virtual {v9}, Lcom/huawei/hms/scankit/aiscan/common/z;->c()F
+
+    move-result v0
+
+    :cond_8
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_1
+
+    :cond_9
+    cmpg-float p0, v3, v5
+
+    if-gez p0, :cond_a
+
+    move p0, v3
+
+    goto :goto_2
+
+    :cond_a
+    move p0, v5
+
+    :goto_2
+    cmpl-float p1, v2, v6
+
+    if-lez p1, :cond_b
+
+    move p1, v2
+
+    goto :goto_3
+
+    :cond_b
+    move p1, v6
+
+    :goto_3
+    sub-float/2addr p0, p1
+
+    cmpg-float p1, v4, v7
+
+    if-gez p1, :cond_c
+
+    move p1, v4
+
+    goto :goto_4
+
+    :cond_c
+    move p1, v7
+
+    :goto_4
+    cmpl-float v1, v0, v8
+
+    if-lez v1, :cond_d
+
+    move v1, v0
+
+    goto :goto_5
+
+    :cond_d
+    move v1, v8
+
+    :goto_5
+    sub-float/2addr p1, v1
+
+    const/4 v1, 0x0
+
+    cmpg-float v9, p0, v1
+
+    if-gez v9, :cond_e
+
+    const/4 p0, 0x0
+
+    :cond_e
+    cmpg-float v9, p1, v1
+
+    if-gez v9, :cond_f
+
+    const/4 p1, 0x0
+
+    :cond_f
+    mul-float p0, p0, p1
+
+    sub-float/2addr v5, v6
+
+    sub-float/2addr v7, v8
+
+    mul-float v7, v7, v5
+
+    sub-float/2addr v3, v2
+
+    sub-float/2addr v4, v0
+
+    mul-float v4, v4, v3
+
+    add-float/2addr v4, v7
+
+    sub-float/2addr v4, p0
+
+    div-float/2addr p0, v4
+
+    return p0
+.end method
+
+.method public static a(Ljava/util/List;)Ljava/util/List;
+    .locals 7
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "Lcom/huawei/hms/scankit/aiscan/common/x;",
+            ">;)",
+            "Ljava/util/List<",
+            "Lcom/huawei/hms/scankit/aiscan/common/x;",
+            ">;"
+        }
+    .end annotation
+
+    const/4 v0, 0x0
 
     :goto_0
-    iput p1, p0, Lcom/huawei/hms/scankit/aiscan/common/e;->b:I
+    invoke-interface {p0}, Ljava/util/List;->size()I
 
-    iput-object p2, p0, Lcom/huawei/hms/scankit/aiscan/common/e;->c:Ljava/lang/String;
+    move-result v1
 
-    iput-object p3, p0, Lcom/huawei/hms/scankit/aiscan/common/e;->d:Ljava/util/List;
+    add-int/lit8 v1, v1, -0x1
 
-    iput-object p4, p0, Lcom/huawei/hms/scankit/aiscan/common/e;->e:Ljava/lang/String;
+    if-ge v0, v1, :cond_2
 
-    iput p6, p0, Lcom/huawei/hms/scankit/aiscan/common/e;->i:I
+    invoke-interface {p0}, Ljava/util/List;->size()I
 
-    iput p5, p0, Lcom/huawei/hms/scankit/aiscan/common/e;->j:I
+    move-result v1
 
-    return-void
-.end method
+    add-int/lit8 v1, v1, -0x1
 
+    :goto_1
+    if-le v1, v0, :cond_1
 
-# virtual methods
-.method public a()I
-    .locals 1
+    invoke-interface {p0, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
-    iget v0, p0, Lcom/huawei/hms/scankit/aiscan/common/e;->b:I
+    move-result-object v2
 
-    return v0
-.end method
+    check-cast v2, Lcom/huawei/hms/scankit/aiscan/common/x;
 
-.method public a(I)V
-    .locals 0
+    invoke-interface {p0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
 
-    iput p1, p0, Lcom/huawei/hms/scankit/aiscan/common/e;->b:I
+    move-result-object v3
 
-    return-void
-.end method
+    check-cast v3, Lcom/huawei/hms/scankit/aiscan/common/x;
 
-.method public a(Ljava/lang/Integer;)V
-    .locals 0
+    invoke-virtual {v2}, Lcom/huawei/hms/scankit/aiscan/common/x;->i()Ljava/lang/String;
 
-    iput-object p1, p0, Lcom/huawei/hms/scankit/aiscan/common/e;->g:Ljava/lang/Integer;
+    move-result-object v4
 
-    return-void
-.end method
+    invoke-virtual {v3}, Lcom/huawei/hms/scankit/aiscan/common/x;->i()Ljava/lang/String;
 
-.method public a(Ljava/lang/Object;)V
-    .locals 0
+    move-result-object v5
 
-    iput-object p1, p0, Lcom/huawei/hms/scankit/aiscan/common/e;->h:Ljava/lang/Object;
+    invoke-virtual {v4, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    return-void
-.end method
+    move-result v4
 
-.method public b()Ljava/lang/Object;
-    .locals 1
+    if-eqz v4, :cond_0
 
-    iget-object v0, p0, Lcom/huawei/hms/scankit/aiscan/common/e;->h:Ljava/lang/Object;
+    invoke-virtual {v2}, Lcom/huawei/hms/scankit/aiscan/common/x;->h()[Lcom/huawei/hms/scankit/aiscan/common/z;
 
-    return-object v0
-.end method
+    move-result-object v2
 
-.method public b(Ljava/lang/Integer;)V
-    .locals 0
+    invoke-virtual {v3}, Lcom/huawei/hms/scankit/aiscan/common/x;->h()[Lcom/huawei/hms/scankit/aiscan/common/z;
 
-    iput-object p1, p0, Lcom/huawei/hms/scankit/aiscan/common/e;->f:Ljava/lang/Integer;
+    move-result-object v3
 
-    return-void
-.end method
+    invoke-static {v2, v3}, Lcom/huawei/hms/scankit/aiscan/common/E;->a([Lcom/huawei/hms/scankit/aiscan/common/z;[Lcom/huawei/hms/scankit/aiscan/common/z;)F
 
-.method public c()[B
-    .locals 1
+    move-result v2
 
-    iget-object v0, p0, Lcom/huawei/hms/scankit/aiscan/common/e;->a:[B
+    float-to-double v2, v2
 
-    return-object v0
-.end method
+    const-wide/high16 v4, 0x3fe0000000000000L    # 0.5
 
-.method public d()Ljava/lang/String;
-    .locals 1
+    cmpl-double v6, v2, v4
 
-    iget-object v0, p0, Lcom/huawei/hms/scankit/aiscan/common/e;->c:Ljava/lang/String;
+    if-lez v6, :cond_0
 
-    return-object v0
+    invoke-interface {p0, v1}, Ljava/util/List;->remove(I)Ljava/lang/Object;
+
+    :cond_0
+    add-int/lit8 v1, v1, -0x1
+
+    goto :goto_1
+
+    :cond_1
+    add-int/lit8 v0, v0, 0x1
+
+    goto :goto_0
+
+    :cond_2
+    return-object p0
 .end method

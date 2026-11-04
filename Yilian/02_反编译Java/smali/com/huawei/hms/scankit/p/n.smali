@@ -1,355 +1,348 @@
-.class public abstract Lcom/huawei/hms/scankit/p/n;
+.class public Lcom/huawei/hms/scankit/p/N;
 .super Ljava/lang/Object;
 .source ""
 
 
+# instance fields
+.field public a:Ljava/util/List;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/List<",
+            "Lcom/huawei/hms/scankit/p/J;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field public b:Ljava/lang/String;
+
+.field public c:Ljava/lang/String;
+
+.field public d:Ljava/lang/String;
+
+
 # direct methods
-.method public static a(Ljava/lang/String;J)J
-    .locals 2
-
-    :try_start_0
-    new-instance v0, Ljava/text/SimpleDateFormat;
-
-    invoke-static {}, Ljava/util/Locale;->getDefault()Ljava/util/Locale;
-
-    move-result-object v1
-
-    invoke-direct {v0, p0, v1}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;Ljava/util/Locale;)V
-
-    invoke-static {p1, p2}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
-
-    move-result-object p0
-
-    invoke-virtual {v0, p0}, Ljava/text/SimpleDateFormat;->format(Ljava/lang/Object;)Ljava/lang/String;
-
-    move-result-object p0
-
-    invoke-virtual {v0, p0}, Ljava/text/SimpleDateFormat;->parse(Ljava/lang/String;)Ljava/util/Date;
-
-    move-result-object p0
-
-    invoke-virtual {p0}, Ljava/util/Date;->getTime()J
-
-    move-result-wide p0
-    :try_end_0
-    .catch Ljava/text/ParseException; {:try_start_0 .. :try_end_0} :catch_0
-
-    goto :goto_0
-
-    :catch_0
-    const-string p0, "hmsSdk/stringUtil"
-
-    const-string p1, "getMillisOfDate(): Time conversion Exception !"
-
-    invoke-static {p0, p1}, Lcom/huawei/hms/scankit/p/T;->c(Ljava/lang/String;Ljava/lang/String;)V
-
-    const-wide/16 p0, 0x0
-
-    :goto_0
-    return-wide p0
-.end method
-
-.method public static a(Ljava/lang/String;)Landroid/util/Pair;
-    .locals 5
+.method public constructor <init>(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    .locals 0
     .annotation system Ldalvik/annotation/Signature;
         value = {
             "(",
+            "Ljava/util/List<",
+            "Lcom/huawei/hms/scankit/p/J;",
+            ">;",
             "Ljava/lang/String;",
-            ")",
-            "Landroid/util/Pair<",
             "Ljava/lang/String;",
             "Ljava/lang/String;",
-            ">;"
+            ")V"
         }
     .end annotation
 
-    const-string v0, "_default_config_tag"
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    iput-object p1, p0, Lcom/huawei/hms/scankit/p/N;->a:Ljava/util/List;
 
-    move-result v0
+    iput-object p2, p0, Lcom/huawei/hms/scankit/p/N;->b:Ljava/lang/String;
 
-    if-nez v0, :cond_1
+    iput-object p3, p0, Lcom/huawei/hms/scankit/p/N;->c:Ljava/lang/String;
 
-    const-string v0, "-"
+    iput-object p4, p0, Lcom/huawei/hms/scankit/p/N;->d:Ljava/lang/String;
 
-    invoke-virtual {p0, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
-
-    move-result-object v0
-
-    array-length v1, v0
-
-    const/4 v2, 0x2
-
-    const/4 v3, 0x0
-
-    const/4 v4, 0x1
-
-    if-le v1, v2, :cond_0
-
-    array-length v1, v0
-
-    sub-int/2addr v1, v4
-
-    aget-object v0, v0, v1
-
-    invoke-virtual {v0}, Ljava/lang/String;->length()I
-
-    move-result v1
-
-    invoke-virtual {p0}, Ljava/lang/String;->length()I
-
-    move-result v2
-
-    sub-int/2addr v2, v1
-
-    sub-int/2addr v2, v4
-
-    invoke-virtual {p0, v3, v2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
-
-    move-result-object p0
-
-    goto :goto_0
-
-    :cond_0
-    aget-object p0, v0, v3
-
-    aget-object v0, v0, v4
-
-    :goto_0
-    new-instance v1, Landroid/util/Pair;
-
-    invoke-direct {v1, p0, v0}, Landroid/util/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
-
-    return-object v1
-
-    :cond_1
-    new-instance v0, Landroid/util/Pair;
-
-    const-string v1, ""
-
-    invoke-direct {v0, p0, v1}, Landroid/util/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
-
-    return-object v0
+    return-void
 .end method
 
-.method public static a(I)Ljava/lang/String;
-    .locals 1
+.method private a(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)V
+    .locals 12
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/List<",
+            "Lcom/huawei/hms/scankit/p/J;",
+            ">;",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            ")V"
+        }
+    .end annotation
 
-    if-eqz p0, :cond_3
-
-    const/4 v0, 0x1
-
-    if-eq p0, v0, :cond_2
-
-    const/4 v0, 0x2
-
-    if-eq p0, v0, :cond_1
-
-    const/4 v0, 0x3
-
-    if-eq p0, v0, :cond_0
-
-    const-string p0, "alltype"
-
-    return-object p0
-
-    :cond_0
-    const-string p0, "diffprivacy"
-
-    return-object p0
-
-    :cond_1
-    const-string p0, "preins"
-
-    return-object p0
-
-    :cond_2
-    const-string p0, "maint"
-
-    return-object p0
-
-    :cond_3
-    const-string p0, "oper"
-
-    return-object p0
-.end method
-
-.method public static a(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    .locals 1
-
-    const-string v0, "_default_config_tag"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-interface {p1}, Ljava/util/List;->isEmpty()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    goto :goto_0
+    return-void
 
     :cond_0
-    const-string v0, "-"
-
-    invoke-static {p0, v0, p1}, Le/a/c/a/a;->f(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-
-    :goto_0
-    return-object p0
-.end method
-
-.method public static a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    .locals 1
-
-    const-string v0, "_default_config_tag"
-
-    invoke-virtual {v0, p0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-interface {p1}, Ljava/util/List;->size()I
 
     move-result v0
 
-    if-eqz v0, :cond_0
+    div-int/lit16 v0, v0, 0x1f4
 
-    const-string p0, "_default_config_tag#"
+    add-int/lit8 v0, v0, 0x1
 
-    invoke-static {p0, p2}, Le/a/c/a/a;->e(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-
-    goto :goto_0
-
-    :cond_0
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string p0, "-"
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    const-string p0, "#"
-
-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
+    const/4 v1, 0x0
 
     :goto_0
-    return-object p0
-.end method
+    if-ge v1, v0, :cond_4
 
-.method public static a(Ljava/util/Set;)Ljava/util/Set;
-    .locals 6
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Ljava/util/Set<",
-            "Ljava/lang/String;",
-            ">;)",
-            "Ljava/util/Set<",
-            "Ljava/lang/String;",
-            ">;"
-        }
-    .end annotation
+    mul-int/lit16 v2, v1, 0x1f4
 
-    if-eqz p0, :cond_3
-
-    invoke-interface {p0}, Ljava/util/Set;->size()I
-
-    move-result v0
-
-    if-nez v0, :cond_0
-
-    goto :goto_1
-
-    :cond_0
-    new-instance v0, Ljava/util/HashSet;
-
-    invoke-direct {v0}, Ljava/util/HashSet;-><init>()V
-
-    invoke-interface {p0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
-
-    move-result-object p0
-
-    :goto_0
-    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v1
-
-    if-eqz v1, :cond_2
-
-    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v1
-
-    check-cast v1, Ljava/lang/String;
-
-    const-string v2, "_default_config_tag"
-
-    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-interface {p1}, Ljava/util/List;->size()I
 
     move-result v3
 
-    if-nez v3, :cond_1
+    add-int/lit16 v4, v2, 0x1f4
 
-    const-string v2, "-"
+    invoke-static {v3, v4}, Ljava/lang/Math;->min(II)I
 
-    const-string v3, "oper"
+    move-result v3
 
-    invoke-static {v1, v2, v3}, Le/a/c/a/a;->f(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    invoke-interface {p1, v2, v3}, Ljava/util/List;->subList(II)Ljava/util/List;
+
+    move-result-object v2
+
+    invoke-static {}, Ljava/util/UUID;->randomUUID()Ljava/util/UUID;
 
     move-result-object v3
 
-    const-string v4, "maint"
+    invoke-virtual {v3}, Ljava/util/UUID;->toString()Ljava/lang/String;
 
-    invoke-static {v1, v2, v4}, Le/a/c/a/a;->f(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    move-result-object v3
 
-    move-result-object v4
+    const-string v4, "-"
 
-    new-instance v5, Ljava/lang/StringBuilder;
+    const-string v5, ""
 
-    invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-virtual {v3, v4, v5}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
 
-    invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    move-result-object v11
 
-    invoke-virtual {v5, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
-    const-string v1, "diffprivacy"
+    move-result-wide v3
 
-    invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {p3, p2}, Lcom/huawei/hms/scankit/p/c;->m(Ljava/lang/String;Ljava/lang/String;)I
 
-    invoke-virtual {v5}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    move-result v5
 
-    move-result-object v1
+    int-to-long v5, v5
 
-    invoke-virtual {v0, v3}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+    const-wide/32 v7, 0x5265c00
 
-    invoke-virtual {v0, v4}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+    mul-long v5, v5, v7
 
-    invoke-virtual {v0, v1}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+    new-instance v10, Ljava/util/ArrayList;
+
+    invoke-direct {v10}, Ljava/util/ArrayList;-><init>()V
+
+    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v2
+
+    :cond_1
+    :goto_1
+    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v7
+
+    if-eqz v7, :cond_2
+
+    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v7
+
+    check-cast v7, Lcom/huawei/hms/scankit/p/J;
+
+    invoke-virtual {v7}, Lcom/huawei/hms/scankit/p/J;->c()Ljava/lang/String;
+
+    move-result-object v8
+
+    invoke-static {v8, v3, v4, v5, v6}, Lcom/huawei/hms/scankit/p/k;->a(Ljava/lang/String;JJ)Z
+
+    move-result v8
+
+    if-nez v8, :cond_1
+
+    invoke-virtual {v10, v7}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    goto :goto_1
+
+    :cond_2
+    invoke-virtual {v10}, Ljava/util/ArrayList;->size()I
+
+    move-result v2
+
+    if-lez v2, :cond_3
+
+    new-instance v2, Lcom/huawei/hms/scankit/p/O;
+
+    iget-object v9, p0, Lcom/huawei/hms/scankit/p/N;->d:Ljava/lang/String;
+
+    move-object v6, v2
+
+    move-object v7, p3
+
+    move-object v8, p2
+
+    invoke-direct/range {v6 .. v11}, Lcom/huawei/hms/scankit/p/O;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V
+
+    invoke-virtual {v2}, Lcom/huawei/hms/scankit/p/O;->a()V
+
+    goto :goto_2
+
+    :cond_3
+    const-string v2, "DataOrganizeHandler"
+
+    const-string v3, "No data to report handler"
+
+    invoke-static {v2, v3}, Lcom/huawei/hms/scankit/p/T;->c(Ljava/lang/String;Ljava/lang/String;)V
+
+    :goto_2
+    add-int/lit8 v1, v1, 0x1
 
     goto :goto_0
 
+    :cond_4
+    return-void
+.end method
+
+
+# virtual methods
+.method public a()V
+    .locals 13
+
+    iget-object v0, p0, Lcom/huawei/hms/scankit/p/N;->c:Ljava/lang/String;
+
+    const-string v1, "_default_config_tag"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_6
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0}, Ljava/util/ArrayList;-><init>()V
+
+    new-instance v2, Ljava/util/ArrayList;
+
+    invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
+
+    new-instance v3, Ljava/util/ArrayList;
+
+    invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
+
+    new-instance v4, Ljava/util/ArrayList;
+
+    invoke-direct {v4}, Ljava/util/ArrayList;-><init>()V
+
+    iget-object v5, p0, Lcom/huawei/hms/scankit/p/N;->a:Ljava/util/List;
+
+    invoke-interface {v5}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v5
+
+    :cond_0
+    :goto_0
+    invoke-interface {v5}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v6
+
+    const-string v7, "diffprivacy"
+
+    const-string v8, "preins"
+
+    const-string v9, "maint"
+
+    const-string v10, "oper"
+
+    if-eqz v6, :cond_5
+
+    invoke-interface {v5}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v6
+
+    check-cast v6, Lcom/huawei/hms/scankit/p/J;
+
+    invoke-virtual {v6}, Lcom/huawei/hms/scankit/p/J;->b()Ljava/lang/String;
+
+    move-result-object v11
+
+    invoke-static {v11}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v12
+
+    if-nez v12, :cond_4
+
+    invoke-virtual {v10, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v10
+
+    if-eqz v10, :cond_1
+
+    goto :goto_1
+
     :cond_1
-    invoke-virtual {v0, v2}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+    invoke-virtual {v9, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v9
+
+    if-eqz v9, :cond_2
+
+    invoke-virtual {v0, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
     goto :goto_0
 
     :cond_2
-    return-object v0
+    invoke-virtual {v8, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_3
+
+    invoke-virtual {v2, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    goto :goto_0
 
     :cond_3
+    invoke-virtual {v7, v11}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v7
+
+    if-eqz v7, :cond_0
+
+    invoke-virtual {v3, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    goto :goto_0
+
+    :cond_4
     :goto_1
-    new-instance p0, Ljava/util/HashSet;
+    invoke-virtual {v4, v6}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
 
-    invoke-direct {p0}, Ljava/util/HashSet;-><init>()V
+    goto :goto_0
 
-    return-object p0
+    :cond_5
+    invoke-direct {p0, v4, v10, v1}, Lcom/huawei/hms/scankit/p/N;->a(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)V
+
+    invoke-direct {p0, v0, v9, v1}, Lcom/huawei/hms/scankit/p/N;->a(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)V
+
+    invoke-direct {p0, v2, v8, v1}, Lcom/huawei/hms/scankit/p/N;->a(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)V
+
+    invoke-direct {p0, v3, v7, v1}, Lcom/huawei/hms/scankit/p/N;->a(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)V
+
+    goto :goto_2
+
+    :cond_6
+    iget-object v0, p0, Lcom/huawei/hms/scankit/p/N;->a:Ljava/util/List;
+
+    iget-object v1, p0, Lcom/huawei/hms/scankit/p/N;->c:Ljava/lang/String;
+
+    iget-object v2, p0, Lcom/huawei/hms/scankit/p/N;->b:Ljava/lang/String;
+
+    invoke-direct {p0, v0, v1, v2}, Lcom/huawei/hms/scankit/p/N;->a(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;)V
+
+    :goto_2
+    return-void
 .end method

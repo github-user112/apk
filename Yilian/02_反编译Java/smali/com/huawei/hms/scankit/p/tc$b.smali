@@ -1,80 +1,71 @@
-.class public final Lcom/huawei/hms/scankit/p/tc$b;
-.super Ljava/lang/Object;
+.class public Lcom/huawei/hms/scankit/p/Tc$b;
+.super Ljava/util/TimerTask;
 .source ""
-
-# interfaces
-.implements Ljava/util/Comparator;
-.implements Ljava/io/Serializable;
 
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingClass;
-    value = Lcom/huawei/hms/scankit/p/tc;
+    value = Lcom/huawei/hms/scankit/p/Tc;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x19
+    accessFlags = 0x1
     name = "b"
 .end annotation
 
-.annotation system Ldalvik/annotation/Signature;
-    value = {
-        "Ljava/lang/Object;",
-        "Ljava/util/Comparator<",
-        "Lcom/huawei/hms/scankit/p/rc;",
-        ">;",
-        "Ljava/io/Serializable;"
-    }
-.end annotation
+
+# instance fields
+.field public final synthetic a:Lcom/huawei/hms/scankit/p/Tc;
 
 
 # direct methods
-.method public constructor <init>()V
+.method public constructor <init>(Lcom/huawei/hms/scankit/p/Tc;)V
     .locals 0
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    iput-object p1, p0, Lcom/huawei/hms/scankit/p/Tc$b;->a:Lcom/huawei/hms/scankit/p/Tc;
+
+    invoke-direct {p0}, Ljava/util/TimerTask;-><init>()V
 
     return-void
 .end method
 
-.method public synthetic constructor <init>(Lcom/huawei/hms/scankit/p/sc;)V
+.method public synthetic constructor <init>(Lcom/huawei/hms/scankit/p/Tc;Lcom/huawei/hms/scankit/p/Sc;)V
     .locals 0
 
-    invoke-direct {p0}, Lcom/huawei/hms/scankit/p/tc$b;-><init>()V
+    invoke-direct {p0, p1}, Lcom/huawei/hms/scankit/p/Tc$b;-><init>(Lcom/huawei/hms/scankit/p/Tc;)V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public a(Lcom/huawei/hms/scankit/p/rc;Lcom/huawei/hms/scankit/p/rc;)I
-    .locals 0
+.method public run()V
+    .locals 2
 
-    invoke-virtual {p1}, Lcom/huawei/hms/scankit/p/rc;->e()F
+    :try_start_0
+    iget-object v0, p0, Lcom/huawei/hms/scankit/p/Tc$b;->a:Lcom/huawei/hms/scankit/p/Tc;
 
-    move-result p1
+    const/4 v1, 0x1
 
-    invoke-virtual {p2}, Lcom/huawei/hms/scankit/p/rc;->e()F
+    invoke-static {v0, v1}, Lcom/huawei/hms/scankit/p/Tc;->a(Lcom/huawei/hms/scankit/p/Tc;Z)Z
 
-    move-result p2
+    invoke-static {}, Lcom/huawei/hms/scankit/p/sa;->b()V
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    invoke-static {p1, p2}, Ljava/lang/Float;->compare(FF)I
+    goto :goto_0
 
-    move-result p1
+    :catch_0
+    move-exception v0
 
-    return p1
-.end method
+    invoke-virtual {v0}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
 
-.method public bridge synthetic compare(Ljava/lang/Object;Ljava/lang/Object;)I
-    .locals 0
+    move-result-object v0
 
-    check-cast p1, Lcom/huawei/hms/scankit/p/rc;
+    const-string v1, "ScanHiAnalytics"
 
-    check-cast p2, Lcom/huawei/hms/scankit/p/rc;
+    invoke-static {v1, v0}, Lcom/huawei/hms/scankit/util/a;->b(Ljava/lang/String;Ljava/lang/String;)V
 
-    invoke-virtual {p0, p1, p2}, Lcom/huawei/hms/scankit/p/tc$b;->a(Lcom/huawei/hms/scankit/p/rc;Lcom/huawei/hms/scankit/p/rc;)I
-
-    move-result p1
-
-    return p1
+    :goto_0
+    return-void
 .end method

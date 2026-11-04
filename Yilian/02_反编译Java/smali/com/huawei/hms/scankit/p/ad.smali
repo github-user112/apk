@@ -1,327 +1,290 @@
-.class public final Lcom/huawei/hms/scankit/p/ad;
+.class public final Lcom/huawei/hms/scankit/p/Ad;
 .super Ljava/lang/Object;
 .source ""
 
-
-# static fields
-.field public static final a:Ljava/util/regex/Pattern;
-
-.field public static final b:Ljava/util/regex/Pattern;
-
-.field public static final c:Ljava/util/regex/Pattern;
-
-.field public static final d:Ljava/util/regex/Pattern;
+# interfaces
+.implements Lcom/huawei/hms/scankit/p/Gd;
 
 
 # direct methods
-.method public static constructor <clinit>()V
-    .locals 1
-
-    const-string v0, "(\\d{4})(\\d{2})(\\d{2})T(\\d{2})(\\d{2})(\\d{2})Z"
-
-    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v0
-
-    sput-object v0, Lcom/huawei/hms/scankit/p/ad;->a:Ljava/util/regex/Pattern;
-
-    const-string v0, "(\\d{4})(\\d{2})(\\d{2})T(\\d{2})(\\d{2})(\\d{2})"
-
-    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v0
-
-    sput-object v0, Lcom/huawei/hms/scankit/p/ad;->b:Ljava/util/regex/Pattern;
-
-    const-string v0, "(\\d{4})(\\d{2})(\\d{2})"
-
-    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v0
-
-    sput-object v0, Lcom/huawei/hms/scankit/p/ad;->c:Ljava/util/regex/Pattern;
-
-    const-string v0, "(\\d{4})(\\d{2})(\\d{2})\\d{6}Z"
-
-    invoke-static {v0}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v0
-
-    sput-object v0, Lcom/huawei/hms/scankit/p/ad;->d:Ljava/util/regex/Pattern;
-
-    return-void
-.end method
-
-.method public static a(Lcom/huawei/hms/ml/scan/HmsScan$EventTime;III)V
+.method public constructor <init>()V
     .locals 0
 
-    iput p1, p0, Lcom/huawei/hms/ml/scan/HmsScan$EventTime;->year:I
-
-    iput p2, p0, Lcom/huawei/hms/ml/scan/HmsScan$EventTime;->month:I
-
-    iput p3, p0, Lcom/huawei/hms/ml/scan/HmsScan$EventTime;->day:I
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
 .end method
 
-.method public static a(Ljava/lang/String;Lcom/huawei/hms/ml/scan/HmsScan$EventTime;)V
-    .locals 11
+.method public static a(CC)C
+    .locals 3
 
-    sget-object v0, Lcom/huawei/hms/scankit/p/ad;->a:Ljava/util/regex/Pattern;
-
-    invoke-virtual {v0, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
-    move-result-object v0
-
-    sget-object v1, Lcom/huawei/hms/scankit/p/ad;->b:Ljava/util/regex/Pattern;
-
-    invoke-virtual {v1, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
-    move-result-object v1
-
-    sget-object v2, Lcom/huawei/hms/scankit/p/ad;->c:Ljava/util/regex/Pattern;
-
-    invoke-virtual {v2, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
-    move-result-object v2
-
-    sget-object v3, Lcom/huawei/hms/scankit/p/ad;->d:Ljava/util/regex/Pattern;
-
-    invoke-virtual {v3, p0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
-    move-result-object v3
-
-    :try_start_0
-    invoke-virtual {v0}, Ljava/util/regex/Matcher;->matches()Z
-
-    move-result v4
-
-    const/4 v5, 0x6
-
-    const/4 v6, 0x5
-
-    const/4 v7, 0x4
-
-    const/4 v8, 0x3
-
-    const/4 v9, 0x2
-
-    const/4 v10, 0x1
-
-    if-eqz v4, :cond_0
-
-    invoke-virtual {v0, v10}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-static {v1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
-
-    move-result v1
-
-    invoke-virtual {v0, v9}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-static {v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
-
-    move-result v2
-
-    invoke-virtual {v0, v8}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-static {v3}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
-
-    move-result v3
-
-    invoke-static {p1, v1, v2, v3}, Lcom/huawei/hms/scankit/p/ad;->a(Lcom/huawei/hms/ml/scan/HmsScan$EventTime;III)V
-
-    invoke-virtual {v0, v7}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-static {v1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
-
-    move-result v1
-
-    invoke-virtual {v0, v6}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-static {v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
-
-    move-result v2
-
-    invoke-virtual {v0, v5}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+    invoke-static {p0}, Lcom/huawei/hms/scankit/p/Jd;->b(C)Z
 
     move-result v0
 
-    invoke-static {p1, v1, v2, v0}, Lcom/huawei/hms/scankit/p/ad;->b(Lcom/huawei/hms/ml/scan/HmsScan$EventTime;III)V
+    if-eqz v0, :cond_0
 
-    iput-boolean v10, p1, Lcom/huawei/hms/ml/scan/HmsScan$EventTime;->isUTCTime:Z
+    invoke-static {p1}, Lcom/huawei/hms/scankit/p/Jd;->b(C)Z
 
-    :goto_0
-    iput-object p0, p1, Lcom/huawei/hms/ml/scan/HmsScan$EventTime;->originalValue:Ljava/lang/String;
+    move-result v0
 
-    goto/16 :goto_1
+    if-eqz v0, :cond_0
+
+    add-int/lit8 p0, p0, -0x30
+
+    mul-int/lit8 p0, p0, 0xa
+
+    add-int/lit8 p1, p1, -0x30
+
+    add-int/2addr p1, p0
+
+    add-int/lit16 p1, p1, 0x82
+
+    int-to-char p0, p1
+
+    return p0
 
     :cond_0
-    invoke-virtual {v1}, Ljava/util/regex/Matcher;->matches()Z
+    :try_start_0
+    new-instance v0, Ljava/lang/IllegalArgumentException;
 
-    move-result v0
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    if-eqz v0, :cond_1
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
 
-    invoke-virtual {v1, v10}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+    const-string v2, "not digits: "
 
-    move-result-object v0
+    :try_start_1
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+    invoke-virtual {v1, p0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    move-result v0
+    invoke-virtual {v1, p1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    invoke-virtual {v1, v9}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-static {v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
-
-    move-result v2
-
-    invoke-virtual {v1, v8}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v3
-
-    invoke-static {v3}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
-
-    move-result v3
-
-    invoke-static {p1, v0, v2, v3}, Lcom/huawei/hms/scankit/p/ad;->a(Lcom/huawei/hms/ml/scan/HmsScan$EventTime;III)V
-
-    invoke-virtual {v1, v7}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
-
-    move-result v0
-
-    invoke-virtual {v1, v6}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-static {v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
-
-    move-result v2
-
-    invoke-virtual {v1, v5}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-static {v1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
-
-    move-result v1
-
-    invoke-static {p1, v0, v2, v1}, Lcom/huawei/hms/scankit/p/ad;->b(Lcom/huawei/hms/ml/scan/HmsScan$EventTime;III)V
-
-    goto :goto_0
-
-    :cond_1
-    invoke-virtual {v2}, Ljava/util/regex/Matcher;->matches()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_2
-
-    invoke-virtual {v2, v10}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
-
-    move-result v0
-
-    invoke-virtual {v2, v9}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-static {v1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
-
-    move-result v1
-
-    invoke-virtual {v2, v8}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-static {v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
-
-    move-result v2
-
-    invoke-static {p1, v0, v1, v2}, Lcom/huawei/hms/scankit/p/ad;->a(Lcom/huawei/hms/ml/scan/HmsScan$EventTime;III)V
-
-    goto :goto_0
-
-    :cond_2
-    invoke-virtual {v3}, Ljava/util/regex/Matcher;->matches()Z
-
-    move-result p0
-
-    if-eqz p0, :cond_3
-
-    invoke-virtual {v3, v10}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
 
-    invoke-static {p0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+    invoke-direct {v0, p0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
-    move-result p0
+    throw v0
+    :try_end_1
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
 
-    invoke-virtual {v3, v9}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+    :catch_0
+    move-exception p0
+
+    throw p0
+.end method
+
+
+# virtual methods
+.method public a()I
+    .locals 1
+
+    const/4 v0, 0x0
+
+    return v0
+.end method
+
+.method public a(Lcom/huawei/hms/scankit/p/Hd;)V
+    .locals 6
+
+    invoke-virtual {p1}, Lcom/huawei/hms/scankit/p/Hd;->d()Ljava/lang/String;
 
     move-result-object v0
 
-    invoke-static {v0}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+    iget v1, p1, Lcom/huawei/hms/scankit/p/Hd;->f:I
+
+    invoke-static {v0, v1}, Lcom/huawei/hms/scankit/p/Jd;->a(Ljava/lang/CharSequence;I)I
 
     move-result v0
 
-    invoke-virtual {v3, v8}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
+    const/4 v1, 0x2
 
-    move-result-object v1
+    const/4 v2, 0x1
 
-    invoke-static {v1}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+    if-lt v0, v1, :cond_0
 
-    move-result v1
+    invoke-virtual {p1}, Lcom/huawei/hms/scankit/p/Hd;->d()Ljava/lang/String;
 
-    invoke-static {p1, p0, v0, v1}, Lcom/huawei/hms/scankit/p/ad;->a(Lcom/huawei/hms/ml/scan/HmsScan$EventTime;III)V
+    move-result-object v0
+
+    iget v3, p1, Lcom/huawei/hms/scankit/p/Hd;->f:I
+
+    invoke-virtual {v0, v3}, Ljava/lang/String;->charAt(I)C
+
+    move-result v0
+
+    invoke-virtual {p1}, Lcom/huawei/hms/scankit/p/Hd;->d()Ljava/lang/String;
+
+    move-result-object v3
+
+    iget v4, p1, Lcom/huawei/hms/scankit/p/Hd;->f:I
+
+    add-int/2addr v4, v2
+
+    invoke-virtual {v3, v4}, Ljava/lang/String;->charAt(I)C
+
+    move-result v2
+
+    invoke-static {v0, v2}, Lcom/huawei/hms/scankit/p/Ad;->a(CC)C
+
+    move-result v0
+
+    invoke-virtual {p1, v0}, Lcom/huawei/hms/scankit/p/Hd;->a(C)V
+
+    iget v0, p1, Lcom/huawei/hms/scankit/p/Hd;->f:I
+
+    add-int/2addr v0, v1
+
+    :goto_0
+    iput v0, p1, Lcom/huawei/hms/scankit/p/Hd;->f:I
+
+    goto/16 :goto_2
+
+    :cond_0
+    invoke-virtual {p1}, Lcom/huawei/hms/scankit/p/Hd;->c()C
+
+    move-result v0
+
+    invoke-virtual {p1}, Lcom/huawei/hms/scankit/p/Hd;->d()Ljava/lang/String;
+
+    move-result-object v3
+
+    iget v4, p1, Lcom/huawei/hms/scankit/p/Hd;->f:I
+
+    invoke-virtual {p0}, Lcom/huawei/hms/scankit/p/Ad;->a()I
+
+    move-result v5
+
+    invoke-static {v3, v4, v5}, Lcom/huawei/hms/scankit/p/Jd;->a(Ljava/lang/CharSequence;II)I
+
+    move-result v3
+
+    invoke-virtual {p0}, Lcom/huawei/hms/scankit/p/Ad;->a()I
+
+    move-result v4
+
+    if-eq v3, v4, :cond_6
+
+    if-eq v3, v2, :cond_5
+
+    if-eq v3, v1, :cond_4
+
+    const/4 v0, 0x3
+
+    if-eq v3, v0, :cond_3
+
+    const/4 v0, 0x4
+
+    if-eq v3, v0, :cond_2
+
+    const/4 v0, 0x5
+
+    if-ne v3, v0, :cond_1
+
+    const/16 v1, 0xe7
+
+    invoke-virtual {p1, v1}, Lcom/huawei/hms/scankit/p/Hd;->a(C)V
+
+    invoke-virtual {p1, v0}, Lcom/huawei/hms/scankit/p/Hd;->b(I)V
+
+    return-void
+
+    :cond_1
+    :try_start_0
+    new-instance p1, Ljava/lang/IllegalStateException;
+
+    new-instance v0, Ljava/lang/StringBuilder;
+
+    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
     :try_end_0
-    .catch Ljava/lang/NullPointerException; {:try_start_0 .. :try_end_0} :catch_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    const-string v1, "Illegal mode: "
+
+    :try_start_1
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {p1, v0}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+    :try_end_1
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
+
+    :catch_0
+    move-exception p1
+
+    throw p1
+
+    :cond_2
+    const/16 v1, 0xf0
 
     goto :goto_1
 
-    :catch_0
-    const-string p0, "exception"
-
-    const-string p1, "NullPointerException"
-
-    invoke-static {p0, p1}, Lcom/huawei/hms/scankit/util/a;->b(Ljava/lang/String;Ljava/lang/String;)V
-
     :cond_3
+    const/16 v1, 0xee
+
     :goto_1
+    invoke-virtual {p1, v1}, Lcom/huawei/hms/scankit/p/Hd;->a(C)V
+
+    invoke-virtual {p1, v0}, Lcom/huawei/hms/scankit/p/Hd;->b(I)V
+
+    goto :goto_2
+
+    :cond_4
+    const/16 v0, 0xef
+
+    invoke-virtual {p1, v0}, Lcom/huawei/hms/scankit/p/Hd;->a(C)V
+
+    invoke-virtual {p1, v1}, Lcom/huawei/hms/scankit/p/Hd;->b(I)V
+
+    goto :goto_2
+
+    :cond_5
+    const/16 v0, 0xe6
+
+    invoke-virtual {p1, v0}, Lcom/huawei/hms/scankit/p/Hd;->a(C)V
+
+    invoke-virtual {p1, v2}, Lcom/huawei/hms/scankit/p/Hd;->b(I)V
+
     return-void
-.end method
 
-.method public static b(Lcom/huawei/hms/ml/scan/HmsScan$EventTime;III)V
-    .locals 0
+    :cond_6
+    invoke-static {v0}, Lcom/huawei/hms/scankit/p/Jd;->c(C)Z
 
-    iput p1, p0, Lcom/huawei/hms/ml/scan/HmsScan$EventTime;->hours:I
+    move-result v1
 
-    iput p2, p0, Lcom/huawei/hms/ml/scan/HmsScan$EventTime;->minutes:I
+    if-eqz v1, :cond_7
 
-    iput p3, p0, Lcom/huawei/hms/ml/scan/HmsScan$EventTime;->seconds:I
+    const/16 v1, 0xeb
 
+    invoke-virtual {p1, v1}, Lcom/huawei/hms/scankit/p/Hd;->a(C)V
+
+    add-int/lit8 v0, v0, -0x80
+
+    :cond_7
+    add-int/2addr v0, v2
+
+    int-to-char v0, v0
+
+    invoke-virtual {p1, v0}, Lcom/huawei/hms/scankit/p/Hd;->a(C)V
+
+    iget v0, p1, Lcom/huawei/hms/scankit/p/Hd;->f:I
+
+    add-int/2addr v0, v2
+
+    goto :goto_0
+
+    :goto_2
     return-void
 .end method

@@ -1,25 +1,53 @@
-.class public Lcom/huawei/hms/scankit/p/ua;
-.super Ljava/lang/Object;
+.class public final Lcom/huawei/hms/scankit/p/Ua;
+.super Lcom/huawei/hms/scankit/aiscan/common/g;
 .source ""
 
 
+# instance fields
+.field public final e:Z
+
+.field public final f:I
+
+.field public final g:I
+
+
 # direct methods
-.method public static a()V
-    .locals 1
+.method public constructor <init>(Lcom/huawei/hms/scankit/p/bb;[Lcom/huawei/hms/scankit/aiscan/common/z;ZII)V
+    .locals 0
 
-    const/4 v0, 0x3
+    invoke-direct {p0, p1, p2}, Lcom/huawei/hms/scankit/aiscan/common/g;-><init>(Lcom/huawei/hms/scankit/p/bb;[Lcom/huawei/hms/scankit/aiscan/common/z;)V
 
-    invoke-static {v0}, Lcom/huawei/hms/scankit/p/ua;->a(I)V
+    iput-boolean p3, p0, Lcom/huawei/hms/scankit/p/Ua;->e:Z
+
+    iput p4, p0, Lcom/huawei/hms/scankit/p/Ua;->f:I
+
+    iput p5, p0, Lcom/huawei/hms/scankit/p/Ua;->g:I
 
     return-void
 .end method
 
-.method public static a(I)V
+
+# virtual methods
+.method public e()I
     .locals 1
 
-    sget-object v0, Lcom/huawei/hms/scankit/p/T;->a:Lcom/huawei/hms/scankit/p/U;
+    iget v0, p0, Lcom/huawei/hms/scankit/p/Ua;->f:I
 
-    invoke-virtual {v0, p0}, Lcom/huawei/hms/scankit/p/U;->a(I)V
+    return v0
+.end method
 
-    return-void
+.method public f()I
+    .locals 1
+
+    iget v0, p0, Lcom/huawei/hms/scankit/p/Ua;->g:I
+
+    return v0
+.end method
+
+.method public g()Z
+    .locals 1
+
+    iget-boolean v0, p0, Lcom/huawei/hms/scankit/p/Ua;->e:Z
+
+    return v0
 .end method

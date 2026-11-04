@@ -1,141 +1,241 @@
-.class public final Lcom/huawei/hms/scankit/p/td;
-.super Lcom/huawei/hms/scankit/p/yd;
+.class public final Lcom/huawei/hms/scankit/p/Td;
+.super Lcom/huawei/hms/scankit/p/Xd;
 .source ""
 
 
-# instance fields
-.field public final c:S
-
-.field public final d:S
-
-
 # direct methods
-.method public constructor <init>(Lcom/huawei/hms/scankit/p/yd;II)V
+.method public constructor <init>()V
     .locals 0
 
-    invoke-direct {p0, p1}, Lcom/huawei/hms/scankit/p/yd;-><init>(Lcom/huawei/hms/scankit/p/yd;)V
-
-    int-to-short p1, p2
-
-    iput-short p1, p0, Lcom/huawei/hms/scankit/p/td;->c:S
-
-    int-to-short p1, p3
-
-    iput-short p1, p0, Lcom/huawei/hms/scankit/p/td;->d:S
+    invoke-direct {p0}, Lcom/huawei/hms/scankit/p/Xd;-><init>()V
 
     return-void
 .end method
 
 
 # virtual methods
-.method public a(Lcom/huawei/hms/scankit/p/ab;[B)V
-    .locals 5
+.method public a(Ljava/lang/String;Lcom/huawei/hms/scankit/aiscan/common/BarcodeFormat;IILjava/util/Map;)Lcom/huawei/hms/scankit/p/bb;
+    .locals 1
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Lcom/huawei/hms/scankit/aiscan/common/BarcodeFormat;",
+            "II",
+            "Ljava/util/Map<",
+            "Lcom/huawei/hms/scankit/p/ke;",
+            "*>;)",
+            "Lcom/huawei/hms/scankit/p/bb;"
+        }
+    .end annotation
 
-    const/4 v0, 0x0
+    sget-object v0, Lcom/huawei/hms/scankit/aiscan/common/BarcodeFormat;->g:Lcom/huawei/hms/scankit/aiscan/common/BarcodeFormat;
 
-    :goto_0
-    iget-short v1, p0, Lcom/huawei/hms/scankit/p/td;->d:S
+    if-ne p2, v0, :cond_0
 
-    if-ge v0, v1, :cond_4
+    invoke-super/range {p0 .. p5}, Lcom/huawei/hms/scankit/p/Vd;->a(Ljava/lang/String;Lcom/huawei/hms/scankit/aiscan/common/BarcodeFormat;IILjava/util/Map;)Lcom/huawei/hms/scankit/p/bb;
 
-    const/16 v2, 0x3e
+    move-result-object p1
 
-    const/16 v3, 0x1f
+    return-object p1
+
+    :cond_0
+    new-instance p1, Ljava/lang/IllegalArgumentException;
+
+    new-instance p3, Ljava/lang/StringBuilder;
+
+    invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string p4, "Can only encode EAN_8, but got "
+
+    invoke-virtual {p3, p4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p3, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-direct {p1, p2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+.end method
+
+.method public a(Ljava/lang/String;)[Z
+    .locals 8
+
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result v0
+
+    const/4 v1, 0x7
+
+    if-eq v0, v1, :cond_2
+
+    const/16 v2, 0x8
+
+    if-ne v0, v2, :cond_1
+
+    :try_start_0
+    invoke-static {p1}, Lcom/huawei/hms/scankit/p/Fb;->a(Ljava/lang/CharSequence;)Z
+
+    move-result v0
 
     if-eqz v0, :cond_0
 
-    if-ne v0, v3, :cond_3
-
-    if-gt v1, v2, :cond_3
+    goto :goto_0
 
     :cond_0
-    const/4 v1, 0x5
+    new-instance p1, Ljava/lang/IllegalArgumentException;
+    :try_end_0
+    .catch Lcom/huawei/hms/scankit/aiscan/common/a; {:try_start_0 .. :try_end_0} :catch_0
 
-    invoke-virtual {p1, v3, v1}, Lcom/huawei/hms/scankit/p/ab;->a(II)V
+    const-string v0, "Contents do not pass checksum"
 
-    iget-short v4, p0, Lcom/huawei/hms/scankit/p/td;->d:S
+    :try_start_1
+    invoke-direct {p1, v0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
-    if-le v4, v2, :cond_1
+    throw p1
+    :try_end_1
+    .catch Lcom/huawei/hms/scankit/aiscan/common/a; {:try_start_1 .. :try_end_1} :catch_0
 
-    add-int/lit8 v4, v4, -0x1f
+    :catch_0
+    new-instance p1, Ljava/lang/IllegalArgumentException;
 
-    const/16 v1, 0x10
+    const-string v0, "Illegal contents"
 
-    :goto_1
-    invoke-virtual {p1, v4, v1}, Lcom/huawei/hms/scankit/p/ab;->a(II)V
+    invoke-direct {p1, v0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
 
-    goto :goto_2
+    throw p1
 
     :cond_1
-    if-nez v0, :cond_2
+    new-instance p1, Ljava/lang/IllegalArgumentException;
 
-    invoke-static {v4, v3}, Ljava/lang/Math;->min(II)I
+    const-string v1, "Requested contents should be 8 digits long, but got "
+
+    invoke-static {v1, v0}, Le/a/c/a/a;->K(Ljava/lang/String;I)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {p1, v0}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+
+    throw p1
+
+    :cond_2
+    :try_start_2
+    invoke-static {p1}, Lcom/huawei/hms/scankit/p/Fb;->b(Ljava/lang/CharSequence;)I
+
+    move-result v0
+    :try_end_2
+    .catch Lcom/huawei/hms/scankit/aiscan/common/a; {:try_start_2 .. :try_end_2} :catch_1
+
+    invoke-static {p1, v0}, Le/a/c/a/a;->K(Ljava/lang/String;I)Ljava/lang/String;
+
+    move-result-object p1
+
+    :goto_0
+    const/16 v0, 0x43
+
+    new-array v0, v0, [Z
+
+    sget-object v2, Lcom/huawei/hms/scankit/p/Fb;->a:[I
+
+    const/4 v3, 0x0
+
+    const/4 v4, 0x1
+
+    invoke-static {v0, v3, v2, v4}, Lcom/huawei/hms/scankit/p/Vd;->a([ZI[IZ)I
 
     move-result v2
 
-    invoke-virtual {p1, v2, v1}, Lcom/huawei/hms/scankit/p/ab;->a(II)V
+    add-int/2addr v2, v3
 
-    goto :goto_2
+    const/4 v5, 0x0
 
-    :cond_2
-    add-int/lit8 v4, v4, -0x1f
+    :goto_1
+    const/4 v6, 0x3
+
+    const/16 v7, 0xa
+
+    if-gt v5, v6, :cond_3
+
+    invoke-virtual {p1, v5}, Ljava/lang/String;->charAt(I)C
+
+    move-result v6
+
+    invoke-static {v6, v7}, Ljava/lang/Character;->digit(CI)I
+
+    move-result v6
+
+    sget-object v7, Lcom/huawei/hms/scankit/p/Fb;->d:[[I
+
+    aget-object v6, v7, v6
+
+    invoke-static {v0, v2, v6, v3}, Lcom/huawei/hms/scankit/p/Vd;->a([ZI[IZ)I
+
+    move-result v6
+
+    add-int/2addr v2, v6
+
+    add-int/lit8 v5, v5, 0x1
 
     goto :goto_1
 
     :cond_3
+    sget-object v5, Lcom/huawei/hms/scankit/p/Fb;->b:[I
+
+    invoke-static {v0, v2, v5, v3}, Lcom/huawei/hms/scankit/p/Vd;->a([ZI[IZ)I
+
+    move-result v3
+
+    add-int/2addr v3, v2
+
+    const/4 v2, 0x4
+
     :goto_2
-    iget-short v1, p0, Lcom/huawei/hms/scankit/p/td;->c:S
+    if-gt v2, v1, :cond_4
 
-    add-int/2addr v1, v0
+    invoke-virtual {p1, v2}, Ljava/lang/String;->charAt(I)C
 
-    aget-byte v1, p2, v1
+    move-result v5
 
-    const/16 v2, 0x8
+    invoke-static {v5, v7}, Ljava/lang/Character;->digit(CI)I
 
-    invoke-virtual {p1, v1, v2}, Lcom/huawei/hms/scankit/p/ab;->a(II)V
+    move-result v5
 
-    add-int/lit8 v0, v0, 0x1
+    sget-object v6, Lcom/huawei/hms/scankit/p/Fb;->d:[[I
 
-    goto :goto_0
+    aget-object v5, v6, v5
+
+    invoke-static {v0, v3, v5, v4}, Lcom/huawei/hms/scankit/p/Vd;->a([ZI[IZ)I
+
+    move-result v5
+
+    add-int/2addr v3, v5
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_2
 
     :cond_4
-    return-void
-.end method
+    sget-object p1, Lcom/huawei/hms/scankit/p/Fb;->a:[I
 
-.method public toString()Ljava/lang/String;
-    .locals 3
-
-    const-string v0, "<"
-
-    invoke-static {v0}, Le/a/c/a/a;->o(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
-
-    iget-short v1, p0, Lcom/huawei/hms/scankit/p/td;->c:S
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    const-string v1, "::"
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-short v1, p0, Lcom/huawei/hms/scankit/p/td;->c:S
-
-    iget-short v2, p0, Lcom/huawei/hms/scankit/p/td;->d:S
-
-    add-int/2addr v1, v2
-
-    add-int/lit8 v1, v1, -0x1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(I)Ljava/lang/StringBuilder;
-
-    const/16 v1, 0x3e
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
+    invoke-static {v0, v3, p1, v4}, Lcom/huawei/hms/scankit/p/Vd;->a([ZI[IZ)I
 
     return-object v0
+
+    :catch_1
+    move-exception p1
+
+    new-instance v0, Ljava/lang/IllegalArgumentException;
+
+    invoke-direct {v0, p1}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/Throwable;)V
+
+    goto :goto_4
+
+    :goto_3
+    throw v0
+
+    :goto_4
+    goto :goto_3
 .end method

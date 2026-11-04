@@ -1,48 +1,38 @@
-.class public final enum Lcom/huawei/hms/scankit/p/ic;
-.super Lcom/huawei/hms/scankit/p/lc;
+.class public Lcom/huawei/hms/scankit/p/Ic;
+.super Ljava/text/SimpleDateFormat;
 .source ""
 
 
 # annotations
-.annotation system Ldalvik/annotation/EnclosingClass;
-    value = Lcom/huawei/hms/scankit/p/lc;
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/huawei/hms/scankit/p/Kc;->a(ZI)Lcom/huawei/hms/scankit/p/Kc$a;
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x4009
+    accessFlags = 0x1
     name = null
 .end annotation
 
 
+# instance fields
+.field public final synthetic a:Lcom/huawei/hms/scankit/p/Kc;
+
+
 # direct methods
-.method public constructor <init>(Ljava/lang/String;I)V
-    .locals 1
-
-    const/4 v0, 0x0
-
-    invoke-direct {p0, p1, p2, v0}, Lcom/huawei/hms/scankit/p/lc;-><init>(Ljava/lang/String;ILcom/huawei/hms/scankit/p/dc;)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public a(II)Z
+.method public constructor <init>(Lcom/huawei/hms/scankit/p/Kc;Ljava/lang/String;)V
     .locals 0
 
-    mul-int p1, p1, p2
+    iput-object p1, p0, Lcom/huawei/hms/scankit/p/Ic;->a:Lcom/huawei/hms/scankit/p/Kc;
 
-    rem-int/lit8 p1, p1, 0x6
+    invoke-direct {p0, p2}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;)V
 
-    if-nez p1, :cond_0
+    const-string p1, "UTC"
 
-    const/4 p1, 0x1
+    invoke-static {p1}, Ljava/util/TimeZone;->getTimeZone(Ljava/lang/String;)Ljava/util/TimeZone;
 
-    goto :goto_0
+    move-result-object p1
 
-    :cond_0
-    const/4 p1, 0x0
+    invoke-virtual {p0, p1}, Ljava/text/SimpleDateFormat;->setTimeZone(Ljava/util/TimeZone;)V
 
-    :goto_0
-    return p1
+    return-void
 .end method

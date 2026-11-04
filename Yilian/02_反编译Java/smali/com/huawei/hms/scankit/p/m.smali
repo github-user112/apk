@@ -1,452 +1,190 @@
-.class public final Lcom/huawei/hms/scankit/p/m;
+.class public Lcom/huawei/hms/scankit/p/M;
 .super Ljava/lang/Object;
 .source ""
 
 
+# static fields
+.field public static a:Lcom/huawei/hms/scankit/p/M;
+
+
+# instance fields
+.field public final b:Ljava/lang/Object;
+
+.field public c:Ljava/lang/String;
+
+
 # direct methods
-.method public static a(Ljava/io/File;)Ljava/lang/String;
-    .locals 8
-
-    const-string v0, "StreamUtil"
-
-    const-string v1, ""
-
-    const/4 v2, 0x0
-
-    :try_start_0
-    new-instance v3, Ljava/io/FileInputStream;
-
-    invoke-direct {v3, p0}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
-    :try_end_0
-    .catch Ljava/io/FileNotFoundException; {:try_start_0 .. :try_end_0} :catch_3
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_2
-    .catchall {:try_start_0 .. :try_end_0} :catchall_1
-
-    const/16 p0, 0x400
-
-    :try_start_1
-    new-array v2, p0, [B
-
-    new-array p0, p0, [B
-
-    const/4 v4, 0x0
-
-    const/4 v5, 0x0
-
-    :goto_0
-    invoke-virtual {v3, p0}, Ljava/io/FileInputStream;->read([B)I
-
-    move-result v6
-
-    const/4 v7, -0x1
-
-    if-eq v6, v7, :cond_2
-
-    if-gtz v6, :cond_0
-
-    goto :goto_0
-
-    :cond_0
-    array-length v7, v2
-
-    sub-int/2addr v7, v5
-
-    if-lt v7, v6, :cond_1
-
-    invoke-static {p0, v4, v2, v5, v6}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
-
-    goto :goto_1
-
-    :cond_1
-    array-length v7, v2
-
-    add-int/2addr v7, v6
-
-    shl-int/lit8 v7, v7, 0x1
-
-    new-array v7, v7, [B
-
-    invoke-static {v2, v4, v7, v4, v5}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
-
-    invoke-static {p0, v4, v7, v5, v6}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
-    :try_end_1
-    .catch Ljava/io/FileNotFoundException; {:try_start_1 .. :try_end_1} :catch_1
-    .catch Ljava/io/IOException; {:try_start_1 .. :try_end_1} :catch_0
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
-
-    move-object v2, v7
-
-    :goto_1
-    add-int/2addr v5, v6
-
-    goto :goto_0
-
-    :cond_2
-    if-nez v5, :cond_3
-
-    invoke-static {v3}, Lcom/huawei/hms/scankit/p/m;->a(Ljava/io/Closeable;)V
-
-    return-object v1
-
-    :cond_3
-    :try_start_2
-    new-instance p0, Ljava/lang/String;
-
-    if-gtz v5, :cond_4
-
-    new-array v2, v4, [B
-
-    goto :goto_2
-
-    :cond_4
-    new-array v6, v5, [B
-
-    invoke-static {v2, v4, v6, v4, v5}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
-    :try_end_2
-    .catch Ljava/io/FileNotFoundException; {:try_start_2 .. :try_end_2} :catch_1
-    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_0
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
-
-    move-object v2, v6
-
-    :goto_2
-    const-string v4, "UTF-8"
-
-    :try_start_3
-    invoke-direct {p0, v2, v4}, Ljava/lang/String;-><init>([BLjava/lang/String;)V
-    :try_end_3
-    .catch Ljava/io/FileNotFoundException; {:try_start_3 .. :try_end_3} :catch_1
-    .catch Ljava/io/IOException; {:try_start_3 .. :try_end_3} :catch_0
-    .catchall {:try_start_3 .. :try_end_3} :catchall_0
-
-    invoke-static {v3}, Lcom/huawei/hms/scankit/p/m;->a(Ljava/io/Closeable;)V
-
-    return-object p0
-
-    :catchall_0
-    move-exception p0
-
-    move-object v2, v3
-
-    goto :goto_5
-
-    :catch_0
-    move-object v2, v3
-
-    goto :goto_3
-
-    :catch_1
-    move-object v2, v3
-
-    goto :goto_4
-
-    :catchall_1
-    move-exception p0
-
-    goto :goto_5
-
-    :catch_2
-    :goto_3
-    const-string p0, "getInfoFromFile(): stream.read or new string exception"
-
-    :try_start_4
-    invoke-static {v0, p0}, Lcom/huawei/hms/scankit/p/T;->c(Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_4
-    .catchall {:try_start_4 .. :try_end_4} :catchall_1
-
-    invoke-static {v2}, Lcom/huawei/hms/scankit/p/m;->a(Ljava/io/Closeable;)V
-
-    return-object v1
-
-    :catch_3
-    :goto_4
-    const-string p0, "getInfoFromFile(): No files need to be read"
-
-    :try_start_5
-    invoke-static {v0, p0}, Lcom/huawei/hms/scankit/p/T;->c(Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_5
-    .catchall {:try_start_5 .. :try_end_5} :catchall_1
-
-    invoke-static {v2}, Lcom/huawei/hms/scankit/p/m;->a(Ljava/io/Closeable;)V
-
-    return-object v1
-
-    :goto_5
-    invoke-static {v2}, Lcom/huawei/hms/scankit/p/m;->a(Ljava/io/Closeable;)V
-
-    goto :goto_7
-
-    :goto_6
-    throw p0
-
-    :goto_7
-    goto :goto_6
-.end method
-
-.method public static a(Ljava/io/InputStream;)Ljava/lang/String;
-    .locals 4
-
-    new-instance v0, Ljava/io/ByteArrayOutputStream;
-
-    invoke-direct {v0}, Ljava/io/ByteArrayOutputStream;-><init>()V
-
-    const/16 v1, 0x400
-
-    :try_start_0
-    new-array v1, v1, [B
-
-    :goto_0
-    invoke-virtual {p0, v1}, Ljava/io/InputStream;->read([B)I
-
-    move-result v2
-
-    const/4 v3, -0x1
-
-    if-eq v2, v3, :cond_0
-
-    const/4 v3, 0x0
-
-    invoke-virtual {v0, v1, v3, v2}, Ljava/io/ByteArrayOutputStream;->write([BII)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    goto :goto_0
-
-    :cond_0
-    const-string p0, "UTF-8"
-
-    :try_start_1
-    invoke-virtual {v0, p0}, Ljava/io/ByteArrayOutputStream;->toString(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object p0
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
-
-    invoke-static {v0}, Lcom/huawei/hms/scankit/p/m;->a(Ljava/io/Closeable;)V
-
-    return-object p0
-
-    :catchall_0
-    move-exception p0
-
-    invoke-static {v0}, Lcom/huawei/hms/scankit/p/m;->a(Ljava/io/Closeable;)V
-
-    goto :goto_2
-
-    :goto_1
-    throw p0
-
-    :goto_2
-    goto :goto_1
-.end method
-
-.method public static a(Ljava/io/Closeable;)V
+.method public static constructor <clinit>()V
     .locals 1
 
-    if-eqz p0, :cond_0
+    new-instance v0, Lcom/huawei/hms/scankit/p/M;
 
-    :try_start_0
-    invoke-interface {p0}, Ljava/io/Closeable;->close()V
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    invoke-direct {v0}, Lcom/huawei/hms/scankit/p/M;-><init>()V
 
-    goto :goto_0
+    sput-object v0, Lcom/huawei/hms/scankit/p/M;->a:Lcom/huawei/hms/scankit/p/M;
 
-    :catch_0
-    const-string p0, "StreamUtil"
-
-    const-string v0, "closeQuietly(): Exception when closing the closeable!"
-
-    invoke-static {p0, v0}, Lcom/huawei/hms/scankit/p/T;->c(Ljava/lang/String;Ljava/lang/String;)V
-
-    :cond_0
-    :goto_0
     return-void
 .end method
 
-.method public static a(Ljava/io/File;Ljava/lang/String;)V
-    .locals 3
-
-    const-string v0, "StreamUtil"
-
-    const/4 v1, 0x0
-
-    :try_start_0
-    new-instance v2, Ljava/io/FileOutputStream;
-
-    invoke-direct {v2, p0}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
-    :try_end_0
-    .catch Ljava/io/FileNotFoundException; {:try_start_0 .. :try_end_0} :catch_3
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_2
-    .catchall {:try_start_0 .. :try_end_0} :catchall_1
-
-    const-string p0, "UTF-8"
-
-    :try_start_1
-    invoke-virtual {p1, p0}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
-
-    move-result-object p0
-
-    invoke-virtual {v2, p0}, Ljava/io/FileOutputStream;->write([B)V
-
-    invoke-virtual {v2}, Ljava/io/FileOutputStream;->flush()V
-    :try_end_1
-    .catch Ljava/io/FileNotFoundException; {:try_start_1 .. :try_end_1} :catch_1
-    .catch Ljava/io/IOException; {:try_start_1 .. :try_end_1} :catch_0
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
-
-    goto :goto_3
-
-    :catchall_0
-    move-exception p0
-
-    move-object v1, v2
-
-    goto :goto_4
-
-    :catch_0
-    move-object v1, v2
-
-    goto :goto_0
-
-    :catch_1
-    move-object v1, v2
-
-    goto :goto_1
-
-    :catchall_1
-    move-exception p0
-
-    goto :goto_4
-
-    :catch_2
-    :goto_0
-    const-string p0, "saveInfoToFile(): io exc from write info to file!"
-
-    goto :goto_2
-
-    :catch_3
-    :goto_1
-    const-string p0, "saveInfoToFile(): No files need to be read"
-
-    :goto_2
-    move-object v2, v1
-
-    :try_start_2
-    invoke-static {v0, p0}, Lcom/huawei/hms/scankit/p/T;->c(Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
-
-    :goto_3
-    invoke-static {v2}, Lcom/huawei/hms/scankit/p/m;->a(Ljava/io/Closeable;)V
-
-    return-void
-
-    :goto_4
-    invoke-static {v1}, Lcom/huawei/hms/scankit/p/m;->a(Ljava/io/Closeable;)V
-
-    throw p0
-.end method
-
-.method public static a(Ljava/io/OutputStream;)V
+.method public constructor <init>()V
     .locals 1
 
-    if-eqz p0, :cond_0
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    :try_start_0
-    invoke-virtual {p0}, Ljava/io/OutputStream;->close()V
-    :try_end_0
-    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_0
+    new-instance v0, Ljava/lang/Object;
 
-    goto :goto_0
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
 
-    :catch_0
-    const-string p0, "StreamUtil"
+    iput-object v0, p0, Lcom/huawei/hms/scankit/p/M;->b:Ljava/lang/Object;
 
-    const-string v0, "closeStream(): Exception: close OutputStream error!"
-
-    invoke-static {p0, v0}, Lcom/huawei/hms/scankit/p/T;->c(Ljava/lang/String;Ljava/lang/String;)V
-
-    :cond_0
-    :goto_0
     return-void
 .end method
 
-.method public static a(Ljava/net/HttpURLConnection;)V
-    .locals 2
+.method private b()Ljava/lang/String;
+    .locals 5
 
-    const-string v0, "StreamUtil"
+    invoke-static {}, Lcom/huawei/hms/scankit/p/aa;->a()Lcom/huawei/hms/scankit/p/aa;
 
-    :try_start_0
-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/huawei/hms/scankit/p/aa;->c()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {}, Lcom/huawei/hms/scankit/p/b;->a()Landroid/content/Context;
 
     move-result-object v1
 
-    invoke-virtual {v1}, Ljava/io/InputStream;->close()V
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    const-string v2, "global_v2"
 
-    goto :goto_0
+    const-string v3, "common_prop"
 
-    :catch_0
-    const-string v1, "closeQuietly(): Exception when connHttp.getInputStream()!,There may be no network, or no INTERNET permission"
+    const-string v4, ""
 
-    invoke-static {v0, v1}, Lcom/huawei/hms/scankit/p/T;->c(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v1, v2, v3, v4}, Lcom/huawei/hms/scankit/p/da;->b(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    :goto_0
-    invoke-virtual {p0}, Ljava/net/HttpURLConnection;->disconnect()V
+    move-result-object v1
 
-    const-string p0, " connHttp disconnect"
+    invoke-static {}, Lcom/huawei/hms/scankit/p/s;->a()Lcom/huawei/hms/scankit/p/s;
 
-    invoke-static {v0, p0}, Lcom/huawei/hms/scankit/p/T;->a(Ljava/lang/String;Ljava/lang/String;)V
+    move-result-object v2
+
+    sget-object v3, Lcom/huawei/hms/scankit/p/s$a;->a:Lcom/huawei/hms/scankit/p/s$a;
+
+    invoke-virtual {v2, v3}, Lcom/huawei/hms/scankit/p/s;->a(Lcom/huawei/hms/scankit/p/s$a;)Lcom/huawei/hms/scankit/p/w;
+
+    move-result-object v2
+
+    invoke-interface {v2, v0, v1}, Lcom/huawei/hms/scankit/p/w;->a(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method private c()V
+    .locals 4
+
+    invoke-static {}, Lcom/huawei/hms/scankit/p/aa;->a()Lcom/huawei/hms/scankit/p/aa;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/huawei/hms/scankit/p/aa;->c()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {}, Lcom/huawei/hms/scankit/p/s;->a()Lcom/huawei/hms/scankit/p/s;
+
+    move-result-object v1
+
+    sget-object v2, Lcom/huawei/hms/scankit/p/s$a;->a:Lcom/huawei/hms/scankit/p/s$a;
+
+    invoke-virtual {v1, v2}, Lcom/huawei/hms/scankit/p/s;->a(Lcom/huawei/hms/scankit/p/s$a;)Lcom/huawei/hms/scankit/p/w;
+
+    move-result-object v1
+
+    iget-object v2, p0, Lcom/huawei/hms/scankit/p/M;->c:Ljava/lang/String;
+
+    invoke-interface {v1, v0, v2}, Lcom/huawei/hms/scankit/p/w;->b(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {}, Lcom/huawei/hms/scankit/p/b;->a()Landroid/content/Context;
+
+    move-result-object v1
+
+    const-string v2, "global_v2"
+
+    const-string v3, "common_prop"
+
+    invoke-static {v1, v2, v3, v0}, Lcom/huawei/hms/scankit/p/da;->a(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     return-void
 .end method
 
-.method public static a([B)[B
-    .locals 4
 
-    new-instance v0, Ljava/io/ByteArrayOutputStream;
+# virtual methods
+.method public a()Ljava/lang/String;
+    .locals 2
 
-    invoke-direct {v0}, Ljava/io/ByteArrayOutputStream;-><init>()V
+    iget-object v0, p0, Lcom/huawei/hms/scankit/p/M;->b:Ljava/lang/Object;
 
-    new-instance v1, Ljava/util/zip/Deflater;
+    monitor-enter v0
 
-    invoke-direct {v1}, Ljava/util/zip/Deflater;-><init>()V
+    :try_start_0
+    iget-object v1, p0, Lcom/huawei/hms/scankit/p/M;->c:Ljava/lang/String;
 
-    invoke-virtual {v1, p0}, Ljava/util/zip/Deflater;->setInput([B)V
+    invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
-    invoke-virtual {v1}, Ljava/util/zip/Deflater;->finish()V
+    move-result v1
 
-    const/16 p0, 0x400
+    if-eqz v1, :cond_0
 
-    new-array p0, p0, [B
+    invoke-direct {p0}, Lcom/huawei/hms/scankit/p/M;->b()Ljava/lang/String;
 
-    :goto_0
-    invoke-virtual {v1}, Ljava/util/zip/Deflater;->finished()Z
+    move-result-object v1
 
-    move-result v2
-
-    if-nez v2, :cond_0
-
-    invoke-virtual {v1, p0}, Ljava/util/zip/Deflater;->deflate([B)I
-
-    move-result v2
-
-    const/4 v3, 0x0
-
-    invoke-virtual {v0, p0, v3, v2}, Ljava/io/ByteArrayOutputStream;->write([BII)V
-
-    goto :goto_0
+    iput-object v1, p0, Lcom/huawei/hms/scankit/p/M;->c:Ljava/lang/String;
 
     :cond_0
-    invoke-virtual {v0}, Ljava/io/ByteArrayOutputStream;->toByteArray()[B
+    iget-object v1, p0, Lcom/huawei/hms/scankit/p/M;->c:Ljava/lang/String;
 
-    move-result-object p0
+    monitor-exit v0
 
-    invoke-virtual {v1}, Ljava/util/zip/Deflater;->end()V
+    return-object v1
 
-    invoke-static {v0}, Lcom/huawei/hms/scankit/p/m;->a(Ljava/io/OutputStream;)V
+    :catchall_0
+    move-exception v1
 
-    return-object p0
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw v1
+.end method
+
+.method public a(Ljava/lang/String;)V
+    .locals 1
+
+    iget-object v0, p0, Lcom/huawei/hms/scankit/p/M;->b:Ljava/lang/Object;
+
+    monitor-enter v0
+
+    :try_start_0
+    iput-object p1, p0, Lcom/huawei/hms/scankit/p/M;->c:Ljava/lang/String;
+
+    invoke-direct {p0}, Lcom/huawei/hms/scankit/p/M;->c()V
+
+    monitor-exit v0
+
+    return-void
+
+    :catchall_0
+    move-exception p1
+
+    monitor-exit v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    throw p1
 .end method

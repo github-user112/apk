@@ -1,48 +1,45 @@
-.class public final enum Lcom/huawei/hms/scankit/p/gc;
-.super Lcom/huawei/hms/scankit/p/lc;
+.class public Lcom/huawei/hms/scankit/p/Gc;
+.super Ljava/util/LinkedHashMap;
 .source ""
 
 
 # annotations
-.annotation system Ldalvik/annotation/EnclosingClass;
-    value = Lcom/huawei/hms/scankit/p/lc;
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lcom/huawei/hms/scankit/p/Hc;->c()V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
-    accessFlags = 0x4009
+    accessFlags = 0x1
     name = null
 .end annotation
 
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/util/LinkedHashMap<",
+        "Ljava/lang/String;",
+        "Ljava/lang/String;",
+        ">;"
+    }
+.end annotation
+
+
+# instance fields
+.field public final synthetic a:Lcom/huawei/hms/scankit/p/Hc;
+
 
 # direct methods
-.method public constructor <init>(Ljava/lang/String;I)V
-    .locals 1
-
-    const/4 v0, 0x0
-
-    invoke-direct {p0, p1, p2, v0}, Lcom/huawei/hms/scankit/p/lc;-><init>(Ljava/lang/String;ILcom/huawei/hms/scankit/p/dc;)V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public a(II)Z
+.method public constructor <init>(Lcom/huawei/hms/scankit/p/Hc;)V
     .locals 0
 
-    add-int/2addr p1, p2
+    iput-object p1, p0, Lcom/huawei/hms/scankit/p/Gc;->a:Lcom/huawei/hms/scankit/p/Hc;
 
-    rem-int/lit8 p1, p1, 0x3
+    invoke-direct {p0}, Ljava/util/LinkedHashMap;-><init>()V
 
-    if-nez p1, :cond_0
+    iget-object p1, p0, Lcom/huawei/hms/scankit/p/Gc;->a:Lcom/huawei/hms/scankit/p/Hc;
 
-    const/4 p1, 0x1
+    iget-object p1, p1, Lcom/huawei/hms/scankit/p/Qc;->f:Ljava/util/LinkedHashMap;
 
-    goto :goto_0
+    invoke-virtual {p0, p1}, Ljava/util/LinkedHashMap;->putAll(Ljava/util/Map;)V
 
-    :cond_0
-    const/4 p1, 0x0
-
-    :goto_0
-    return p1
+    return-void
 .end method

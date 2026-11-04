@@ -1,505 +1,447 @@
-.class public final enum Lcom/huawei/hms/scankit/p/wc;
-.super Ljava/lang/Enum;
+.class public final Lcom/huawei/hms/scankit/p/Wc;
+.super Lcom/huawei/hms/scankit/p/gd;
 .source ""
 
 
-# annotations
-.annotation system Ldalvik/annotation/Signature;
-    value = {
-        "Ljava/lang/Enum<",
-        "Lcom/huawei/hms/scankit/p/wc;",
-        ">;"
-    }
-.end annotation
-
-
 # static fields
-.field public static final enum a:Lcom/huawei/hms/scankit/p/wc;
-
-.field public static final enum b:Lcom/huawei/hms/scankit/p/wc;
-
-.field public static final enum c:Lcom/huawei/hms/scankit/p/wc;
-
-.field public static final enum d:Lcom/huawei/hms/scankit/p/wc;
-
-.field public static final enum e:Lcom/huawei/hms/scankit/p/wc;
-
-.field public static final enum f:Lcom/huawei/hms/scankit/p/wc;
-
-.field public static final enum g:Lcom/huawei/hms/scankit/p/wc;
-
-.field public static final enum h:Lcom/huawei/hms/scankit/p/wc;
-
-.field public static final enum i:Lcom/huawei/hms/scankit/p/wc;
-
-.field public static final enum j:Lcom/huawei/hms/scankit/p/wc;
-
-.field public static final synthetic k:[Lcom/huawei/hms/scankit/p/wc;
-
-
-# instance fields
-.field public final l:[I
-
-.field public final m:I
+.field public static final g:Ljava/util/regex/Pattern;
 
 
 # direct methods
 .method public static constructor <clinit>()V
-    .locals 14
+    .locals 2
 
-    new-instance v0, Lcom/huawei/hms/scankit/p/wc;
+    const-string v0, "(?:BIZCARD:)([\\s\\S]+)"
 
-    const/4 v1, 0x3
+    const/4 v1, 0x2
 
-    new-array v2, v1, [I
+    invoke-static {v0, v1}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;I)Ljava/util/regex/Pattern;
 
-    fill-array-data v2, :array_0
+    move-result-object v0
 
-    const-string v3, "TERMINATOR"
-
-    const/4 v4, 0x0
-
-    invoke-direct {v0, v3, v4, v2, v4}, Lcom/huawei/hms/scankit/p/wc;-><init>(Ljava/lang/String;I[II)V
-
-    sput-object v0, Lcom/huawei/hms/scankit/p/wc;->a:Lcom/huawei/hms/scankit/p/wc;
-
-    new-instance v0, Lcom/huawei/hms/scankit/p/wc;
-
-    new-array v2, v1, [I
-
-    fill-array-data v2, :array_1
-
-    const-string v3, "NUMERIC"
-
-    const/4 v5, 0x1
-
-    invoke-direct {v0, v3, v5, v2, v5}, Lcom/huawei/hms/scankit/p/wc;-><init>(Ljava/lang/String;I[II)V
-
-    sput-object v0, Lcom/huawei/hms/scankit/p/wc;->b:Lcom/huawei/hms/scankit/p/wc;
-
-    new-instance v0, Lcom/huawei/hms/scankit/p/wc;
-
-    new-array v2, v1, [I
-
-    fill-array-data v2, :array_2
-
-    const-string v3, "ALPHANUMERIC"
-
-    const/4 v6, 0x2
-
-    invoke-direct {v0, v3, v6, v2, v6}, Lcom/huawei/hms/scankit/p/wc;-><init>(Ljava/lang/String;I[II)V
-
-    sput-object v0, Lcom/huawei/hms/scankit/p/wc;->c:Lcom/huawei/hms/scankit/p/wc;
-
-    new-instance v0, Lcom/huawei/hms/scankit/p/wc;
-
-    new-array v2, v1, [I
-
-    fill-array-data v2, :array_3
-
-    const-string v3, "STRUCTURED_APPEND"
-
-    invoke-direct {v0, v3, v1, v2, v1}, Lcom/huawei/hms/scankit/p/wc;-><init>(Ljava/lang/String;I[II)V
-
-    sput-object v0, Lcom/huawei/hms/scankit/p/wc;->d:Lcom/huawei/hms/scankit/p/wc;
-
-    new-instance v0, Lcom/huawei/hms/scankit/p/wc;
-
-    new-array v2, v1, [I
-
-    fill-array-data v2, :array_4
-
-    const-string v3, "BYTE"
-
-    const/4 v7, 0x4
-
-    invoke-direct {v0, v3, v7, v2, v7}, Lcom/huawei/hms/scankit/p/wc;-><init>(Ljava/lang/String;I[II)V
-
-    sput-object v0, Lcom/huawei/hms/scankit/p/wc;->e:Lcom/huawei/hms/scankit/p/wc;
-
-    new-instance v0, Lcom/huawei/hms/scankit/p/wc;
-
-    new-array v2, v1, [I
-
-    fill-array-data v2, :array_5
-
-    const-string v3, "ECI"
-
-    const/4 v8, 0x5
-
-    const/4 v9, 0x7
-
-    invoke-direct {v0, v3, v8, v2, v9}, Lcom/huawei/hms/scankit/p/wc;-><init>(Ljava/lang/String;I[II)V
-
-    sput-object v0, Lcom/huawei/hms/scankit/p/wc;->f:Lcom/huawei/hms/scankit/p/wc;
-
-    new-instance v0, Lcom/huawei/hms/scankit/p/wc;
-
-    new-array v2, v1, [I
-
-    fill-array-data v2, :array_6
-
-    const-string v3, "KANJI"
-
-    const/4 v10, 0x6
-
-    const/16 v11, 0x8
-
-    invoke-direct {v0, v3, v10, v2, v11}, Lcom/huawei/hms/scankit/p/wc;-><init>(Ljava/lang/String;I[II)V
-
-    sput-object v0, Lcom/huawei/hms/scankit/p/wc;->g:Lcom/huawei/hms/scankit/p/wc;
-
-    new-instance v0, Lcom/huawei/hms/scankit/p/wc;
-
-    new-array v2, v1, [I
-
-    fill-array-data v2, :array_7
-
-    const-string v3, "FNC1_FIRST_POSITION"
-
-    invoke-direct {v0, v3, v9, v2, v8}, Lcom/huawei/hms/scankit/p/wc;-><init>(Ljava/lang/String;I[II)V
-
-    sput-object v0, Lcom/huawei/hms/scankit/p/wc;->h:Lcom/huawei/hms/scankit/p/wc;
-
-    new-instance v0, Lcom/huawei/hms/scankit/p/wc;
-
-    new-array v2, v1, [I
-
-    fill-array-data v2, :array_8
-
-    const-string v3, "FNC1_SECOND_POSITION"
-
-    const/16 v12, 0x9
-
-    invoke-direct {v0, v3, v11, v2, v12}, Lcom/huawei/hms/scankit/p/wc;-><init>(Ljava/lang/String;I[II)V
-
-    sput-object v0, Lcom/huawei/hms/scankit/p/wc;->i:Lcom/huawei/hms/scankit/p/wc;
-
-    new-instance v0, Lcom/huawei/hms/scankit/p/wc;
-
-    new-array v2, v1, [I
-
-    fill-array-data v2, :array_9
-
-    const-string v3, "HANZI"
-
-    const/16 v13, 0xd
-
-    invoke-direct {v0, v3, v12, v2, v13}, Lcom/huawei/hms/scankit/p/wc;-><init>(Ljava/lang/String;I[II)V
-
-    sput-object v0, Lcom/huawei/hms/scankit/p/wc;->j:Lcom/huawei/hms/scankit/p/wc;
-
-    const/16 v2, 0xa
-
-    new-array v2, v2, [Lcom/huawei/hms/scankit/p/wc;
-
-    sget-object v3, Lcom/huawei/hms/scankit/p/wc;->a:Lcom/huawei/hms/scankit/p/wc;
-
-    aput-object v3, v2, v4
-
-    sget-object v3, Lcom/huawei/hms/scankit/p/wc;->b:Lcom/huawei/hms/scankit/p/wc;
-
-    aput-object v3, v2, v5
-
-    sget-object v3, Lcom/huawei/hms/scankit/p/wc;->c:Lcom/huawei/hms/scankit/p/wc;
-
-    aput-object v3, v2, v6
-
-    sget-object v3, Lcom/huawei/hms/scankit/p/wc;->d:Lcom/huawei/hms/scankit/p/wc;
-
-    aput-object v3, v2, v1
-
-    sget-object v1, Lcom/huawei/hms/scankit/p/wc;->e:Lcom/huawei/hms/scankit/p/wc;
-
-    aput-object v1, v2, v7
-
-    sget-object v1, Lcom/huawei/hms/scankit/p/wc;->f:Lcom/huawei/hms/scankit/p/wc;
-
-    aput-object v1, v2, v8
-
-    sget-object v1, Lcom/huawei/hms/scankit/p/wc;->g:Lcom/huawei/hms/scankit/p/wc;
-
-    aput-object v1, v2, v10
-
-    sget-object v1, Lcom/huawei/hms/scankit/p/wc;->h:Lcom/huawei/hms/scankit/p/wc;
-
-    aput-object v1, v2, v9
-
-    sget-object v1, Lcom/huawei/hms/scankit/p/wc;->i:Lcom/huawei/hms/scankit/p/wc;
-
-    aput-object v1, v2, v11
-
-    aput-object v0, v2, v12
-
-    sput-object v2, Lcom/huawei/hms/scankit/p/wc;->k:[Lcom/huawei/hms/scankit/p/wc;
+    sput-object v0, Lcom/huawei/hms/scankit/p/Wc;->g:Ljava/util/regex/Pattern;
 
     return-void
-
-    nop
-
-    :array_0
-    .array-data 4
-        0x0
-        0x0
-        0x0
-    .end array-data
-
-    :array_1
-    .array-data 4
-        0xa
-        0xc
-        0xe
-    .end array-data
-
-    :array_2
-    .array-data 4
-        0x9
-        0xb
-        0xd
-    .end array-data
-
-    :array_3
-    .array-data 4
-        0x0
-        0x0
-        0x0
-    .end array-data
-
-    :array_4
-    .array-data 4
-        0x8
-        0x10
-        0x10
-    .end array-data
-
-    :array_5
-    .array-data 4
-        0x0
-        0x0
-        0x0
-    .end array-data
-
-    :array_6
-    .array-data 4
-        0x8
-        0xa
-        0xc
-    .end array-data
-
-    :array_7
-    .array-data 4
-        0x0
-        0x0
-        0x0
-    .end array-data
-
-    :array_8
-    .array-data 4
-        0x0
-        0x0
-        0x0
-    .end array-data
-
-    :array_9
-    .array-data 4
-        0x8
-        0xa
-        0xc
-    .end array-data
 .end method
 
-.method public constructor <init>(Ljava/lang/String;I[II)V
+.method public constructor <init>()V
     .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "([II)V"
-        }
-    .end annotation
 
-    invoke-direct {p0, p1, p2}, Ljava/lang/Enum;-><init>(Ljava/lang/String;I)V
-
-    iput-object p3, p0, Lcom/huawei/hms/scankit/p/wc;->l:[I
-
-    iput p4, p0, Lcom/huawei/hms/scankit/p/wc;->m:I
+    invoke-direct {p0}, Lcom/huawei/hms/scankit/p/gd;-><init>()V
 
     return-void
 .end method
 
-.method public static a(I)Lcom/huawei/hms/scankit/p/wc;
-    .locals 1
+.method public static a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/huawei/hms/ml/scan/HmsScan$PeopleName;
+    .locals 9
 
-    if-eqz p0, :cond_9
+    new-instance v8, Lcom/huawei/hms/ml/scan/HmsScan$PeopleName;
 
-    const/4 v0, 0x1
+    const-string v1, ""
 
-    if-eq p0, v0, :cond_8
+    const-string v2, ""
 
-    const/4 v0, 0x2
+    const-string v3, ""
 
-    if-eq p0, v0, :cond_7
+    const-string v4, ""
 
-    const/4 v0, 0x3
+    const-string v5, ""
 
-    if-eq p0, v0, :cond_6
+    const-string v6, ""
 
-    const/4 v0, 0x4
+    const-string v7, ""
 
-    if-eq p0, v0, :cond_5
+    move-object v0, v8
 
-    const/4 v0, 0x5
+    invoke-direct/range {v0 .. v7}, Lcom/huawei/hms/ml/scan/HmsScan$PeopleName;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    if-eq p0, v0, :cond_4
+    iput-object p0, v8, Lcom/huawei/hms/ml/scan/HmsScan$PeopleName;->givenName:Ljava/lang/String;
 
-    const/4 v0, 0x7
+    iput-object p1, v8, Lcom/huawei/hms/ml/scan/HmsScan$PeopleName;->familyName:Ljava/lang/String;
 
-    if-eq p0, v0, :cond_3
+    iput-object p2, v8, Lcom/huawei/hms/ml/scan/HmsScan$PeopleName;->fullName:Ljava/lang/String;
 
-    const/16 v0, 0x8
+    return-object v8
+.end method
 
-    if-eq p0, v0, :cond_2
+.method public static a([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+    .locals 4
 
-    const/16 v0, 0x9
+    array-length v0, p0
 
-    if-eq p0, v0, :cond_1
+    const/4 v1, 0x0
 
-    const/16 v0, 0xd
+    :goto_0
+    if-ge v1, v0, :cond_1
 
-    if-ne p0, v0, :cond_0
+    aget-object v2, p0, v1
 
-    sget-object p0, Lcom/huawei/hms/scankit/p/wc;->j:Lcom/huawei/hms/scankit/p/wc;
+    invoke-virtual {v2, p1}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
+
+    move-result v3
+
+    if-eqz v3, :cond_0
+
+    invoke-virtual {p1}, Ljava/lang/String;->length()I
+
+    move-result p0
+
+    invoke-virtual {v2, p0}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p0}, Lcom/huawei/hms/scankit/p/gd;->b(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
 
     return-object p0
 
     :cond_0
-    :try_start_0
-    new-instance p0, Ljava/lang/IllegalArgumentException;
+    add-int/lit8 v1, v1, 0x1
 
-    invoke-direct {p0}, Ljava/lang/IllegalArgumentException;-><init>()V
-
-    throw p0
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
-
-    :catch_0
-    move-exception p0
-
-    throw p0
+    goto :goto_0
 
     :cond_1
-    sget-object p0, Lcom/huawei/hms/scankit/p/wc;->i:Lcom/huawei/hms/scankit/p/wc;
-
-    return-object p0
-
-    :cond_2
-    sget-object p0, Lcom/huawei/hms/scankit/p/wc;->g:Lcom/huawei/hms/scankit/p/wc;
-
-    return-object p0
-
-    :cond_3
-    sget-object p0, Lcom/huawei/hms/scankit/p/wc;->f:Lcom/huawei/hms/scankit/p/wc;
-
-    return-object p0
-
-    :cond_4
-    sget-object p0, Lcom/huawei/hms/scankit/p/wc;->h:Lcom/huawei/hms/scankit/p/wc;
-
-    return-object p0
-
-    :cond_5
-    sget-object p0, Lcom/huawei/hms/scankit/p/wc;->e:Lcom/huawei/hms/scankit/p/wc;
-
-    return-object p0
-
-    :cond_6
-    sget-object p0, Lcom/huawei/hms/scankit/p/wc;->d:Lcom/huawei/hms/scankit/p/wc;
-
-    return-object p0
-
-    :cond_7
-    sget-object p0, Lcom/huawei/hms/scankit/p/wc;->c:Lcom/huawei/hms/scankit/p/wc;
-
-    return-object p0
-
-    :cond_8
-    sget-object p0, Lcom/huawei/hms/scankit/p/wc;->b:Lcom/huawei/hms/scankit/p/wc;
-
-    return-object p0
-
-    :cond_9
-    sget-object p0, Lcom/huawei/hms/scankit/p/wc;->a:Lcom/huawei/hms/scankit/p/wc;
+    const-string p0, ""
 
     return-object p0
 .end method
 
-.method public static valueOf(Ljava/lang/String;)Lcom/huawei/hms/scankit/p/wc;
-    .locals 1
+.method public static b(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)[Lcom/huawei/hms/ml/scan/HmsScan$TelPhoneNumber;
+    .locals 4
 
-    const-class v0, Lcom/huawei/hms/scankit/p/wc;
+    const/4 v0, 0x0
 
-    invoke-static {v0, p0}, Ljava/lang/Enum;->valueOf(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Enum;
+    new-array v0, v0, [Lcom/huawei/hms/ml/scan/HmsScan$TelPhoneNumber;
+
+    new-instance v1, Ljava/util/ArrayList;
+
+    const/4 v2, 0x3
+
+    invoke-direct {v1, v2}, Ljava/util/ArrayList;-><init>(I)V
+
+    if-eqz p0, :cond_0
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v2
+
+    if-nez v2, :cond_0
+
+    new-instance v2, Lcom/huawei/hms/ml/scan/HmsScan$TelPhoneNumber;
+
+    sget v3, Lcom/huawei/hms/ml/scan/HmsScan$TelPhoneNumber;->OFFICE_USE_TYPE:I
+
+    invoke-direct {v2, v3, p0}, Lcom/huawei/hms/ml/scan/HmsScan$TelPhoneNumber;-><init>(ILjava/lang/String;)V
+
+    invoke-virtual {v1, v2}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    :cond_0
+    if-eqz p1, :cond_1
+
+    invoke-virtual {p1}, Ljava/lang/String;->isEmpty()Z
+
+    move-result p0
+
+    if-nez p0, :cond_1
+
+    new-instance p0, Lcom/huawei/hms/ml/scan/HmsScan$TelPhoneNumber;
+
+    sget v2, Lcom/huawei/hms/ml/scan/HmsScan$TelPhoneNumber;->FAX_USE_TYPE:I
+
+    invoke-direct {p0, v2, p1}, Lcom/huawei/hms/ml/scan/HmsScan$TelPhoneNumber;-><init>(ILjava/lang/String;)V
+
+    invoke-virtual {v1, p0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    :cond_1
+    if-eqz p2, :cond_2
+
+    invoke-virtual {p2}, Ljava/lang/String;->isEmpty()Z
+
+    move-result p0
+
+    if-nez p0, :cond_2
+
+    new-instance p0, Lcom/huawei/hms/ml/scan/HmsScan$TelPhoneNumber;
+
+    sget p1, Lcom/huawei/hms/ml/scan/HmsScan$TelPhoneNumber;->CELLPHONE_NUMBER_USE_TYPE:I
+
+    invoke-direct {p0, p1, p2}, Lcom/huawei/hms/ml/scan/HmsScan$TelPhoneNumber;-><init>(ILjava/lang/String;)V
+
+    invoke-virtual {v1, p0}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
+
+    :cond_2
+    invoke-virtual {v1, v0}, Ljava/util/ArrayList;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
 
     move-result-object p0
 
-    check-cast p0, Lcom/huawei/hms/scankit/p/wc;
+    check-cast p0, [Lcom/huawei/hms/ml/scan/HmsScan$TelPhoneNumber;
 
     return-object p0
 .end method
 
-.method public static values()[Lcom/huawei/hms/scankit/p/wc;
-    .locals 1
+.method public static c(Ljava/lang/String;)[Lcom/huawei/hms/ml/scan/HmsScan$AddressInfo;
+    .locals 4
 
-    sget-object v0, Lcom/huawei/hms/scankit/p/wc;->k:[Lcom/huawei/hms/scankit/p/wc;
+    const/4 v0, 0x0
 
-    invoke-virtual {v0}, [Lcom/huawei/hms/scankit/p/wc;->clone()Ljava/lang/Object;
+    if-eqz p0, :cond_0
 
-    move-result-object v0
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
 
-    check-cast v0, [Lcom/huawei/hms/scankit/p/wc;
+    move-result v1
 
-    return-object v0
+    if-nez v1, :cond_0
+
+    const/4 v1, 0x1
+
+    new-array v2, v1, [Ljava/lang/String;
+
+    aput-object p0, v2, v0
+
+    new-instance p0, Lcom/huawei/hms/ml/scan/HmsScan$AddressInfo;
+
+    sget v3, Lcom/huawei/hms/ml/scan/HmsScan$AddressInfo;->OTHER_USE_TYPE:I
+
+    invoke-direct {p0, v2, v3}, Lcom/huawei/hms/ml/scan/HmsScan$AddressInfo;-><init>([Ljava/lang/String;I)V
+
+    new-array v1, v1, [Lcom/huawei/hms/ml/scan/HmsScan$AddressInfo;
+
+    aput-object p0, v1, v0
+
+    return-object v1
+
+    :cond_0
+    new-array p0, v0, [Lcom/huawei/hms/ml/scan/HmsScan$AddressInfo;
+
+    return-object p0
+.end method
+
+.method public static d(Ljava/lang/String;)[Lcom/huawei/hms/ml/scan/HmsScan$EmailContent;
+    .locals 4
+
+    const/4 v0, 0x0
+
+    if-eqz p0, :cond_0
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    new-instance v1, Lcom/huawei/hms/ml/scan/HmsScan$EmailContent;
+
+    sget v2, Lcom/huawei/hms/ml/scan/HmsScan$EmailContent;->OTHER_USE_TYPE:I
+
+    const-string v3, ""
+
+    invoke-direct {v1, p0, v3, v3, v2}, Lcom/huawei/hms/ml/scan/HmsScan$EmailContent;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;I)V
+
+    const/4 p0, 0x1
+
+    new-array p0, p0, [Lcom/huawei/hms/ml/scan/HmsScan$EmailContent;
+
+    aput-object v1, p0, v0
+
+    return-object p0
+
+    :cond_0
+    new-array p0, v0, [Lcom/huawei/hms/ml/scan/HmsScan$EmailContent;
+
+    return-object p0
 .end method
 
 
 # virtual methods
-.method public a()I
-    .locals 1
+.method public b(Lcom/huawei/hms/scankit/aiscan/common/x;)Lcom/huawei/hms/ml/scan/HmsScan;
+    .locals 17
 
-    iget v0, p0, Lcom/huawei/hms/scankit/p/wc;->m:I
+    invoke-static/range {p1 .. p1}, Lcom/huawei/hms/scankit/p/gd;->a(Lcom/huawei/hms/scankit/aiscan/common/x;)Ljava/lang/String;
 
-    return v0
-.end method
+    move-result-object v0
 
-.method public a(Lcom/huawei/hms/scankit/p/zc;)I
-    .locals 1
+    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
-    invoke-virtual {p1}, Lcom/huawei/hms/scankit/p/zc;->e()I
+    move-result v1
 
-    move-result p1
+    const/4 v2, 0x0
 
-    const/16 v0, 0x9
+    if-eqz v1, :cond_0
 
-    if-gt p1, v0, :cond_0
-
-    const/4 p1, 0x0
-
-    goto :goto_0
+    return-object v2
 
     :cond_0
-    const/16 v0, 0x1a
+    sget-object v1, Lcom/huawei/hms/scankit/p/Wc;->g:Ljava/util/regex/Pattern;
 
-    if-gt p1, v0, :cond_1
+    invoke-virtual {v1, v0}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
 
-    const/4 p1, 0x1
+    move-result-object v0
 
-    goto :goto_0
+    invoke-virtual {v0}, Ljava/util/regex/Matcher;->matches()Z
+
+    move-result v1
+
+    if-nez v1, :cond_1
+
+    return-object v2
 
     :cond_1
-    const/4 p1, 0x2
+    const/4 v1, 0x1
 
-    :goto_0
-    iget-object v0, p0, Lcom/huawei/hms/scankit/p/wc;->l:[I
+    invoke-virtual {v0, v1}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
 
-    aget p1, v0, p1
+    move-result-object v0
 
-    return p1
+    const-string v1, "(?<=(?<!\\\\)(?:\\\\\\\\){0,100});"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "N:"
+
+    invoke-static {v0, v1}, Lcom/huawei/hms/scankit/p/Wc;->a([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "X:"
+
+    invoke-static {v0, v2}, Lcom/huawei/hms/scankit/p/Wc;->a([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    new-instance v3, Ljava/lang/StringBuilder;
+
+    invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v3, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    const-string v4, " "
+
+    invoke-virtual {v3, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Ljava/lang/String;->trim()Ljava/lang/String;
+
+    move-result-object v7
+
+    const-string v3, "T:"
+
+    invoke-static {v0, v3}, Lcom/huawei/hms/scankit/p/Wc;->a([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v10
+
+    const-string v3, "C:"
+
+    invoke-static {v0, v3}, Lcom/huawei/hms/scankit/p/Wc;->a([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v11
+
+    const-string v3, "A:"
+
+    invoke-static {v0, v3}, Lcom/huawei/hms/scankit/p/Wc;->a([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    const-string v4, "B:"
+
+    invoke-static {v0, v4}, Lcom/huawei/hms/scankit/p/Wc;->a([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    const-string v5, "M:"
+
+    invoke-static {v0, v5}, Lcom/huawei/hms/scankit/p/Wc;->a([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
+    const-string v6, "F:"
+
+    invoke-static {v0, v6}, Lcom/huawei/hms/scankit/p/Wc;->a([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v6
+
+    const-string v8, "E:"
+
+    invoke-static {v0, v8}, Lcom/huawei/hms/scankit/p/Wc;->a([Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    new-instance v15, Lcom/huawei/hms/ml/scan/HmsScan$ContactDetail;
+
+    invoke-static {v1, v2, v7}, Lcom/huawei/hms/scankit/p/Wc;->a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/huawei/hms/ml/scan/HmsScan$PeopleName;
+
+    move-result-object v9
+
+    invoke-static {v4, v6, v5}, Lcom/huawei/hms/scankit/p/Wc;->b(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)[Lcom/huawei/hms/ml/scan/HmsScan$TelPhoneNumber;
+
+    move-result-object v12
+
+    invoke-static {v0}, Lcom/huawei/hms/scankit/p/Wc;->d(Ljava/lang/String;)[Lcom/huawei/hms/ml/scan/HmsScan$EmailContent;
+
+    move-result-object v13
+
+    invoke-static {v3}, Lcom/huawei/hms/scankit/p/Wc;->c(Ljava/lang/String;)[Lcom/huawei/hms/ml/scan/HmsScan$AddressInfo;
+
+    move-result-object v14
+
+    const/4 v0, 0x0
+
+    new-array v0, v0, [Ljava/lang/String;
+
+    const/16 v16, 0x0
+
+    move-object v8, v15
+
+    move-object v1, v15
+
+    move-object v15, v0
+
+    invoke-direct/range {v8 .. v16}, Lcom/huawei/hms/ml/scan/HmsScan$ContactDetail;-><init>(Lcom/huawei/hms/ml/scan/HmsScan$PeopleName;Ljava/lang/String;Ljava/lang/String;[Lcom/huawei/hms/ml/scan/HmsScan$TelPhoneNumber;[Lcom/huawei/hms/ml/scan/HmsScan$EmailContent;[Lcom/huawei/hms/ml/scan/HmsScan$AddressInfo;[Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v0, Lcom/huawei/hms/ml/scan/HmsScan;
+
+    invoke-virtual/range {p1 .. p1}, Lcom/huawei/hms/scankit/aiscan/common/x;->i()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-virtual/range {p1 .. p1}, Lcom/huawei/hms/scankit/aiscan/common/x;->b()Lcom/huawei/hms/scankit/aiscan/common/BarcodeFormat;
+
+    move-result-object v2
+
+    invoke-static {v2}, Lcom/huawei/hms/scankit/p/gd;->a(Lcom/huawei/hms/scankit/aiscan/common/BarcodeFormat;)I
+
+    move-result v6
+
+    sget v8, Lcom/huawei/hms/ml/scan/HmsScan;->CONTACT_DETAIL_FORM:I
+
+    invoke-virtual/range {p1 .. p1}, Lcom/huawei/hms/scankit/aiscan/common/x;->g()[B
+
+    move-result-object v9
+
+    invoke-virtual/range {p1 .. p1}, Lcom/huawei/hms/scankit/aiscan/common/x;->h()[Lcom/huawei/hms/scankit/aiscan/common/z;
+
+    move-result-object v2
+
+    invoke-static {v2}, Lcom/huawei/hms/scankit/p/gd;->a([Lcom/huawei/hms/scankit/aiscan/common/z;)[Landroid/graphics/Point;
+
+    move-result-object v10
+
+    new-instance v12, Lcom/huawei/hms/scankit/F;
+
+    invoke-direct {v12, v1}, Lcom/huawei/hms/scankit/F;-><init>(Ljava/lang/Object;)V
+
+    const/4 v11, 0x0
+
+    move-object v4, v0
+
+    invoke-direct/range {v4 .. v12}, Lcom/huawei/hms/ml/scan/HmsScan;-><init>(Ljava/lang/String;ILjava/lang/String;I[B[Landroid/graphics/Point;Lcom/huawei/hms/ml/scan/HmsScanAnalyzerOptions;Lcom/huawei/hms/scankit/F;)V
+
+    return-object v0
 .end method

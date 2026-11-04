@@ -1,1385 +1,1660 @@
-.class public Lcom/tencent/bugly/proguard/w;
-.super Lcom/tencent/bugly/beta/download/DownloadTask;
+.class public Lcom/tencent/bugly/proguard/W;
+.super Ljava/lang/Object;
 .source ""
 
-# interfaces
-.implements Ljava/lang/Runnable;
+
+# static fields
+.field public static a:Lcom/tencent/bugly/proguard/W;
 
 
 # instance fields
-.field public k:Ljava/io/File;
+.field public final b:Lcom/tencent/bugly/proguard/J;
 
-.field public l:J
+.field public final c:Landroid/content/Context;
 
-.field public m:J
+.field public d:Lcom/tencent/bugly/proguard/T;
+
+.field public e:Ljava/util/Map;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/Map<",
+            "Ljava/lang/Integer;",
+            "Ljava/lang/Long;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field public f:J
+
+.field public g:J
+
+.field public h:Ljava/util/concurrent/LinkedBlockingQueue;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/concurrent/LinkedBlockingQueue<",
+            "Ljava/lang/Runnable;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field public i:Ljava/util/concurrent/LinkedBlockingQueue;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/concurrent/LinkedBlockingQueue<",
+            "Ljava/lang/Runnable;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field public final j:Ljava/lang/Object;
+
+.field public k:J
+
+.field public l:I
 
 
 # direct methods
-.method public constructor <init>(Ljava/lang/String;Ljava/lang/String;JJLjava/lang/String;)V
+.method public constructor <init>(Landroid/content/Context;)V
     .locals 2
 
-    const-string v0, ""
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    invoke-direct {p0, p1, v0, v0, p7}, Lcom/tencent/bugly/beta/download/DownloadTask;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    new-instance v0, Ljava/util/HashMap;
+
+    invoke-direct {v0}, Ljava/util/HashMap;-><init>()V
+
+    iput-object v0, p0, Lcom/tencent/bugly/proguard/W;->e:Ljava/util/Map;
+
+    new-instance v0, Ljava/util/concurrent/LinkedBlockingQueue;
+
+    invoke-direct {v0}, Ljava/util/concurrent/LinkedBlockingQueue;-><init>()V
+
+    iput-object v0, p0, Lcom/tencent/bugly/proguard/W;->h:Ljava/util/concurrent/LinkedBlockingQueue;
+
+    new-instance v0, Ljava/util/concurrent/LinkedBlockingQueue;
+
+    invoke-direct {v0}, Ljava/util/concurrent/LinkedBlockingQueue;-><init>()V
+
+    iput-object v0, p0, Lcom/tencent/bugly/proguard/W;->i:Ljava/util/concurrent/LinkedBlockingQueue;
+
+    new-instance v0, Ljava/lang/Object;
+
+    invoke-direct {v0}, Ljava/lang/Object;-><init>()V
+
+    iput-object v0, p0, Lcom/tencent/bugly/proguard/W;->j:Ljava/lang/Object;
 
     const-wide/16 v0, 0x0
 
-    iput-wide v0, p0, Lcom/tencent/bugly/proguard/w;->l:J
-
-    iput-wide v0, p0, Lcom/tencent/bugly/proguard/w;->m:J
-
-    new-instance p1, Ljava/io/File;
-
-    invoke-direct {p1, p2}, Ljava/io/File;-><init>(Ljava/lang/String;)V
-
-    iput-object p1, p0, Lcom/tencent/bugly/proguard/w;->k:Ljava/io/File;
-
-    invoke-virtual {p1}, Ljava/io/File;->getParent()Ljava/lang/String;
-
-    move-result-object p1
-
-    iput-object p1, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->b:Ljava/lang/String;
-
-    iget-object p1, p0, Lcom/tencent/bugly/proguard/w;->k:Ljava/io/File;
-
-    invoke-virtual {p1}, Ljava/io/File;->getName()Ljava/lang/String;
-
-    move-result-object p1
-
-    iput-object p1, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->c:Ljava/lang/String;
-
-    iput-wide p3, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->e:J
-
-    iput-wide p5, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->f:J
-
-    invoke-virtual {p0}, Lcom/tencent/bugly/proguard/w;->getStatus()I
-
-    return-void
-.end method
-
-.method public constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-    .locals 0
-
-    invoke-direct {p0, p1, p2, p3, p4}, Lcom/tencent/bugly/beta/download/DownloadTask;-><init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
-
-    const-wide/16 p1, 0x0
-
-    iput-wide p1, p0, Lcom/tencent/bugly/proguard/w;->l:J
-
-    iput-wide p1, p0, Lcom/tencent/bugly/proguard/w;->m:J
-
-    invoke-virtual {p0}, Lcom/tencent/bugly/proguard/w;->getStatus()I
-
-    return-void
-.end method
-
-.method private a(Ljava/net/HttpURLConnection;)Ljava/lang/String;
-    .locals 7
-
-    :try_start_0
-    iget-object v0, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->c:Ljava/lang/String;
-
-    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_0
-
-    iget-object p1, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->c:Ljava/lang/String;
-
-    return-object p1
-
-    :cond_0
-    invoke-virtual {p1}, Ljava/net/HttpURLConnection;->getHeaderFields()Ljava/util/Map;
-
-    move-result-object p1
-
-    const/4 v0, 0x1
-
-    if-eqz p1, :cond_6
-
-    invoke-interface {p1}, Ljava/util/Map;->keySet()Ljava/util/Set;
-
-    move-result-object v1
-
-    invoke-interface {v1}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
-
-    move-result-object v1
-
-    :cond_1
-    :goto_0
-    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v2
-
-    if-eqz v2, :cond_6
-
-    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v2
-
-    check-cast v2, Ljava/lang/String;
-
-    if-nez v2, :cond_2
-
-    goto :goto_0
-
-    :cond_2
-    invoke-interface {p1, v2}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
-
-    move-result-object v3
-
-    check-cast v3, Ljava/util/List;
-
-    if-nez v3, :cond_3
-
-    goto :goto_0
-
-    :cond_3
-    invoke-interface {v3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
-
-    move-result-object v3
-
-    :cond_4
-    :goto_1
-    invoke-interface {v3}, Ljava/util/Iterator;->hasNext()Z
-
-    move-result v4
-
-    if-eqz v4, :cond_1
-
-    invoke-interface {v3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
-
-    move-result-object v4
-
-    check-cast v4, Ljava/lang/String;
-    :try_end_0
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
-
-    if-nez v4, :cond_5
-
-    goto :goto_1
-
-    :cond_5
-    const-string v5, "content-disposition"
-
-    :try_start_1
-    invoke-virtual {v2}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
-
-    move-result-object v6
-
-    invoke-virtual {v5, v6}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v5
-    :try_end_1
-    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
-
-    if-eqz v5, :cond_4
-
-    const-string v5, ".*filename=(.*)"
-
-    :try_start_2
-    invoke-static {v5}, Ljava/util/regex/Pattern;->compile(Ljava/lang/String;)Ljava/util/regex/Pattern;
-
-    move-result-object v5
-
-    invoke-virtual {v4}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
-
-    move-result-object v4
-
-    invoke-virtual {v5, v4}, Ljava/util/regex/Pattern;->matcher(Ljava/lang/CharSequence;)Ljava/util/regex/Matcher;
-
-    move-result-object v4
-
-    invoke-virtual {v4}, Ljava/util/regex/Matcher;->find()Z
-
-    move-result v5
-
-    if-eqz v5, :cond_4
-
-    invoke-virtual {v4, v0}, Ljava/util/regex/Matcher;->group(I)Ljava/lang/String;
-
-    move-result-object p1
-
-    return-object p1
-
-    :cond_6
-    invoke-virtual {p0}, Lcom/tencent/bugly/beta/download/DownloadTask;->getDownloadUrl()Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-virtual {p0}, Lcom/tencent/bugly/beta/download/DownloadTask;->getDownloadUrl()Ljava/lang/String;
-
-    move-result-object v1
-
-    const/16 v2, 0x2f
-
-    invoke-virtual {v1, v2}, Ljava/lang/String;->lastIndexOf(I)I
-
-    move-result v1
-
-    add-int/2addr v1, v0
-
-    invoke-virtual {p1, v1}, Ljava/lang/String;->substring(I)Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
-
-    move-result v0
-    :try_end_2
-    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
-
-    if-nez v0, :cond_7
-
-    return-object p1
-
-    :catch_0
-    move-exception p1
-
-    invoke-virtual {p1}, Ljava/lang/Exception;->printStackTrace()V
-
-    :cond_7
-    new-instance p1, Ljava/lang/StringBuilder;
-
-    invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
-
-    invoke-static {}, Ljava/util/UUID;->randomUUID()Ljava/util/UUID;
-
-    move-result-object v0
-
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
-
-    const-string v0, ".apk"
-
-    invoke-virtual {p1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    return-object p1
-.end method
-
-
-# virtual methods
-.method public a()V
-    .locals 5
-
-    const/4 v0, 0x1
-
-    iput v0, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->i:I
-
-    invoke-virtual {p0}, Lcom/tencent/bugly/proguard/w;->b()V
-
-    sget-object v1, Lcom/tencent/bugly/proguard/v;->a:Lcom/tencent/bugly/proguard/v;
-
-    iget-object v1, v1, Lcom/tencent/bugly/proguard/v;->b:Ljava/util/concurrent/ConcurrentHashMap;
-
-    invoke-virtual {p0}, Lcom/tencent/bugly/beta/download/DownloadTask;->getDownloadUrl()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
-
-    sget-object v1, Lcom/tencent/bugly/beta/download/BetaReceiver;->netListeners:Ljava/util/concurrent/ConcurrentHashMap;
-
-    invoke-virtual {p0}, Lcom/tencent/bugly/beta/download/DownloadTask;->getDownloadUrl()Ljava/lang/String;
-
-    move-result-object v2
-
-    invoke-virtual {v1, v2}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
-
-    new-instance v1, Lcom/tencent/bugly/beta/global/d;
-
-    const/4 v2, 0x2
-
-    new-array v2, v2, [Ljava/lang/Object;
-
-    iget-object v3, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->d:Ljava/util/List;
-
-    const/4 v4, 0x0
-
-    aput-object v3, v2, v4
-
-    aput-object p0, v2, v0
-
-    const/16 v0, 0x8
-
-    invoke-direct {v1, v0, v2}, Lcom/tencent/bugly/beta/global/d;-><init>(I[Ljava/lang/Object;)V
-
-    invoke-static {v1}, Lcom/tencent/bugly/beta/utils/e;->a(Ljava/lang/Runnable;)V
-
-    return-void
-.end method
-
-.method public a(ILjava/lang/String;)V
-    .locals 4
-
-    const/4 v0, 0x5
-
-    iput v0, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->i:I
-
-    sget-object v0, Lcom/tencent/bugly/beta/ui/BetaNotifyManager;->instance:Lcom/tencent/bugly/beta/ui/BetaNotifyManager;
-
-    invoke-virtual {v0}, Lcom/tencent/bugly/beta/ui/BetaNotifyManager;->postDownloadNotify()V
-
-    sget-object v0, Lcom/tencent/bugly/proguard/v;->a:Lcom/tencent/bugly/proguard/v;
-
-    iget-object v0, v0, Lcom/tencent/bugly/proguard/v;->b:Ljava/util/concurrent/ConcurrentHashMap;
-
-    invoke-virtual {p0}, Lcom/tencent/bugly/beta/download/DownloadTask;->getDownloadUrl()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
-
-    new-instance v0, Lcom/tencent/bugly/beta/global/d;
-
-    const/4 v1, 0x4
-
-    new-array v1, v1, [Ljava/lang/Object;
-
-    iget-object v2, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->d:Ljava/util/List;
-
-    const/4 v3, 0x0
-
-    aput-object v2, v1, v3
-
-    const/4 v2, 0x1
-
-    aput-object p0, v1, v2
-
-    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
-
-    move-result-object p1
-
-    const/4 v2, 0x2
-
-    aput-object p1, v1, v2
-
-    const/4 p1, 0x3
-
-    aput-object p2, v1, p1
-
-    const/16 p1, 0xa
-
-    invoke-direct {v0, p1, v1}, Lcom/tencent/bugly/beta/global/d;-><init>(I[Ljava/lang/Object;)V
-
-    invoke-static {v0}, Lcom/tencent/bugly/beta/utils/e;->a(Ljava/lang/Runnable;)V
-
-    return-void
-.end method
-
-.method public b()V
-    .locals 6
-
-    iget-wide v0, p0, Lcom/tencent/bugly/proguard/w;->l:J
-
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
-
-    move-result-wide v2
-
-    iget-wide v4, p0, Lcom/tencent/bugly/proguard/w;->m:J
-
-    sub-long/2addr v2, v4
-
-    add-long/2addr v2, v0
-
-    iput-wide v2, p0, Lcom/tencent/bugly/proguard/w;->l:J
-
-    sget-object v0, Lcom/tencent/bugly/proguard/p;->a:Lcom/tencent/bugly/proguard/p;
-
-    invoke-virtual {v0, p0}, Lcom/tencent/bugly/proguard/p;->b(Lcom/tencent/bugly/beta/download/DownloadTask;)Z
-
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
-
-    move-result-wide v0
-
-    iput-wide v0, p0, Lcom/tencent/bugly/proguard/w;->m:J
-
-    sget-object v0, Lcom/tencent/bugly/beta/ui/BetaNotifyManager;->instance:Lcom/tencent/bugly/beta/ui/BetaNotifyManager;
-
-    invoke-virtual {v0}, Lcom/tencent/bugly/beta/ui/BetaNotifyManager;->postDownloadNotify()V
-
-    new-instance v0, Lcom/tencent/bugly/beta/global/d;
-
-    const/4 v1, 0x2
-
-    new-array v1, v1, [Ljava/lang/Object;
-
-    iget-object v2, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->d:Ljava/util/List;
-
-    const/4 v3, 0x0
-
-    aput-object v2, v1, v3
-
-    const/4 v2, 0x1
-
-    aput-object p0, v1, v2
-
-    const/16 v2, 0x9
-
-    invoke-direct {v0, v2, v1}, Lcom/tencent/bugly/beta/global/d;-><init>(I[Ljava/lang/Object;)V
-
-    invoke-static {v0}, Lcom/tencent/bugly/beta/utils/e;->a(Ljava/lang/Runnable;)V
-
-    return-void
-.end method
-
-.method public delete(Z)V
-    .locals 2
-
-    invoke-virtual {p0}, Lcom/tencent/bugly/proguard/w;->stop()V
-
-    if-eqz p1, :cond_1
-
-    invoke-virtual {p0}, Lcom/tencent/bugly/proguard/w;->getSaveFile()Ljava/io/File;
-
-    move-result-object p1
-
-    if-eqz p1, :cond_0
-
-    invoke-virtual {p0}, Lcom/tencent/bugly/proguard/w;->getSaveFile()Ljava/io/File;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/io/File;->exists()Z
-
-    move-result p1
-
-    if-eqz p1, :cond_0
-
-    invoke-virtual {p0}, Lcom/tencent/bugly/proguard/w;->getSaveFile()Ljava/io/File;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/io/File;->isDirectory()Z
-
-    move-result p1
-
-    if-nez p1, :cond_0
-
-    invoke-virtual {p0}, Lcom/tencent/bugly/proguard/w;->getSaveFile()Ljava/io/File;
-
-    move-result-object p1
-
-    invoke-virtual {p1}, Ljava/io/File;->delete()Z
-
-    :cond_0
-    sget-object p1, Lcom/tencent/bugly/proguard/p;->a:Lcom/tencent/bugly/proguard/p;
-
-    invoke-virtual {p1, p0}, Lcom/tencent/bugly/proguard/p;->a(Lcom/tencent/bugly/beta/download/DownloadTask;)I
-
-    :cond_1
-    sget-object p1, Lcom/tencent/bugly/beta/download/BetaReceiver;->netListeners:Ljava/util/concurrent/ConcurrentHashMap;
-
-    invoke-virtual {p0}, Lcom/tencent/bugly/beta/download/DownloadTask;->getDownloadUrl()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {p1, v0}, Ljava/util/concurrent/ConcurrentHashMap;->remove(Ljava/lang/Object;)Ljava/lang/Object;
-
-    const/4 p1, 0x0
-
-    iput-object p1, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->c:Ljava/lang/String;
-
-    const-wide/16 v0, 0x0
-
-    iput-wide v0, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->e:J
-
-    iput-wide v0, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->f:J
-
-    const/4 p1, 0x4
-
-    iput p1, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->i:I
-
-    return-void
-.end method
-
-.method public download()V
-    .locals 4
-
-    invoke-virtual {p0}, Lcom/tencent/bugly/proguard/w;->getStatus()I
-
-    move-result v0
-
-    const/4 v1, 0x1
-
-    if-ne v0, v1, :cond_0
-
-    invoke-virtual {p0}, Lcom/tencent/bugly/proguard/w;->a()V
-
-    return-void
-
-    :cond_0
-    invoke-virtual {p0}, Lcom/tencent/bugly/proguard/w;->getStatus()I
-
-    move-result v0
-
-    const/4 v1, 0x2
-
-    if-ne v0, v1, :cond_1
-
-    return-void
-
-    :cond_1
-    invoke-virtual {p0}, Lcom/tencent/bugly/proguard/w;->getSaveFile()Ljava/io/File;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_3
-
-    invoke-virtual {p0}, Lcom/tencent/bugly/proguard/w;->getSaveFile()Ljava/io/File;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/io/File;->exists()Z
-
-    move-result v0
-
-    if-nez v0, :cond_2
-
-    goto :goto_0
-
-    :cond_2
-    invoke-virtual {p0}, Lcom/tencent/bugly/proguard/w;->getSaveFile()Ljava/io/File;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/io/File;->length()J
-
-    move-result-wide v2
-
-    iput-wide v2, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->e:J
-
-    goto :goto_1
-
-    :cond_3
-    :goto_0
-    const-wide/16 v2, 0x0
-
-    iput-wide v2, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->e:J
-
-    iput-wide v2, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->f:J
-
-    iput-wide v2, p0, Lcom/tencent/bugly/proguard/w;->l:J
-
-    :goto_1
-    iget-boolean v0, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->g:Z
-
-    if-eqz v0, :cond_4
-
-    sget-object v0, Lcom/tencent/bugly/beta/ui/BetaNotifyManager;->instance:Lcom/tencent/bugly/beta/ui/BetaNotifyManager;
-
-    invoke-virtual {v0, p0}, Lcom/tencent/bugly/beta/ui/BetaNotifyManager;->initNotify(Lcom/tencent/bugly/beta/download/DownloadTask;)V
-
-    :cond_4
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
-
-    move-result-wide v2
-
-    iput-wide v2, p0, Lcom/tencent/bugly/proguard/w;->m:J
-
-    iput v1, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->i:I
-
-    sget-object v0, Lcom/tencent/bugly/proguard/v;->a:Lcom/tencent/bugly/proguard/v;
-
-    iget-object v0, v0, Lcom/tencent/bugly/proguard/v;->b:Ljava/util/concurrent/ConcurrentHashMap;
-
-    invoke-virtual {p0}, Lcom/tencent/bugly/beta/download/DownloadTask;->getDownloadUrl()Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1, p0}, Ljava/util/concurrent/ConcurrentHashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
-
-    sget-object v0, Lcom/tencent/bugly/proguard/v;->a:Lcom/tencent/bugly/proguard/v;
-
-    invoke-virtual {v0, p0}, Lcom/tencent/bugly/proguard/v;->a(Ljava/lang/Runnable;)Z
-
-    return-void
-.end method
-
-.method public getCostTime()J
-    .locals 2
-
-    iget-wide v0, p0, Lcom/tencent/bugly/proguard/w;->l:J
-
-    return-wide v0
-.end method
-
-.method public getSaveFile()Ljava/io/File;
-    .locals 1
-
-    iget-object v0, p0, Lcom/tencent/bugly/proguard/w;->k:Ljava/io/File;
-
-    return-object v0
-.end method
-
-.method public getStatus()I
-    .locals 5
-
-    invoke-virtual {p0}, Lcom/tencent/bugly/proguard/w;->getSaveFile()Ljava/io/File;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_0
-
-    invoke-virtual {p0}, Lcom/tencent/bugly/proguard/w;->getSaveFile()Ljava/io/File;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/io/File;->exists()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    invoke-virtual {p0}, Lcom/tencent/bugly/proguard/w;->getSaveFile()Ljava/io/File;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/io/File;->length()J
-
-    move-result-wide v0
-
-    iget-wide v2, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->f:J
-
-    cmp-long v4, v0, v2
-
-    if-nez v4, :cond_0
-
-    sget-object v0, Lcom/tencent/bugly/proguard/v;->a:Lcom/tencent/bugly/proguard/v;
-
-    iget-object v0, v0, Lcom/tencent/bugly/proguard/v;->b:Ljava/util/concurrent/ConcurrentHashMap;
-
-    invoke-virtual {v0, p0}, Ljava/util/concurrent/ConcurrentHashMap;->contains(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_0
-
-    iget-wide v0, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->f:J
-
-    iput-wide v0, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->e:J
-
-    const/4 v0, 0x1
-
-    iput v0, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->i:I
-
-    :cond_0
-    invoke-virtual {p0}, Lcom/tencent/bugly/proguard/w;->getSaveFile()Ljava/io/File;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_1
-
-    invoke-virtual {p0}, Lcom/tencent/bugly/proguard/w;->getSaveFile()Ljava/io/File;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/io/File;->exists()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_1
-
-    invoke-virtual {p0}, Lcom/tencent/bugly/proguard/w;->getSaveFile()Ljava/io/File;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/io/File;->length()J
-
-    move-result-wide v0
-
-    const-wide/16 v2, 0x0
-
-    cmp-long v4, v0, v2
-
-    if-lez v4, :cond_1
-
-    invoke-virtual {p0}, Lcom/tencent/bugly/proguard/w;->getSaveFile()Ljava/io/File;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/io/File;->length()J
-
-    move-result-wide v0
-
-    iget-wide v2, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->f:J
-
-    cmp-long v4, v0, v2
-
-    if-gez v4, :cond_1
-
-    sget-object v0, Lcom/tencent/bugly/proguard/v;->a:Lcom/tencent/bugly/proguard/v;
-
-    iget-object v0, v0, Lcom/tencent/bugly/proguard/v;->b:Ljava/util/concurrent/ConcurrentHashMap;
-
-    invoke-virtual {v0, p0}, Ljava/util/concurrent/ConcurrentHashMap;->contains(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_1
-
-    invoke-virtual {p0}, Lcom/tencent/bugly/proguard/w;->getSaveFile()Ljava/io/File;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/io/File;->length()J
-
-    move-result-wide v0
-
-    iput-wide v0, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->e:J
-
-    const/4 v0, 0x3
-
-    iput v0, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->i:I
-
-    :cond_1
-    invoke-virtual {p0}, Lcom/tencent/bugly/proguard/w;->getSaveFile()Ljava/io/File;
-
-    move-result-object v0
-
-    if-eqz v0, :cond_2
-
-    invoke-virtual {p0}, Lcom/tencent/bugly/proguard/w;->getSaveFile()Ljava/io/File;
-
-    move-result-object v0
-
-    invoke-virtual {v0}, Ljava/io/File;->exists()Z
-
-    move-result v0
-
-    if-nez v0, :cond_3
-
-    :cond_2
-    sget-object v0, Lcom/tencent/bugly/proguard/v;->a:Lcom/tencent/bugly/proguard/v;
-
-    iget-object v0, v0, Lcom/tencent/bugly/proguard/v;->b:Ljava/util/concurrent/ConcurrentHashMap;
-
-    invoke-virtual {v0, p0}, Ljava/util/concurrent/ConcurrentHashMap;->contains(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-nez v0, :cond_3
+    iput-wide v0, p0, Lcom/tencent/bugly/proguard/W;->k:J
 
     const/4 v0, 0x0
 
-    iput v0, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->i:I
+    iput v0, p0, Lcom/tencent/bugly/proguard/W;->l:I
 
-    :cond_3
-    iget v0, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->i:I
+    iput-object p1, p0, Lcom/tencent/bugly/proguard/W;->c:Landroid/content/Context;
+
+    invoke-static {}, Lcom/tencent/bugly/proguard/J;->a()Lcom/tencent/bugly/proguard/J;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lcom/tencent/bugly/proguard/W;->b:Lcom/tencent/bugly/proguard/J;
+
+    return-void
+.end method
+
+.method public static declared-synchronized a()Lcom/tencent/bugly/proguard/W;
+    .locals 2
+
+    const-class v0, Lcom/tencent/bugly/proguard/W;
+
+    monitor-enter v0
+
+    :try_start_0
+    sget-object v1, Lcom/tencent/bugly/proguard/W;->a:Lcom/tencent/bugly/proguard/W;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    monitor-exit v0
+
+    return-object v1
+
+    :catchall_0
+    move-exception v1
+
+    monitor-exit v0
+
+    throw v1
+.end method
+
+.method public static declared-synchronized a(Landroid/content/Context;)Lcom/tencent/bugly/proguard/W;
+    .locals 2
+
+    const-class v0, Lcom/tencent/bugly/proguard/W;
+
+    monitor-enter v0
+
+    :try_start_0
+    sget-object v1, Lcom/tencent/bugly/proguard/W;->a:Lcom/tencent/bugly/proguard/W;
+
+    if-nez v1, :cond_0
+
+    new-instance v1, Lcom/tencent/bugly/proguard/W;
+
+    invoke-direct {v1, p0}, Lcom/tencent/bugly/proguard/W;-><init>(Landroid/content/Context;)V
+
+    sput-object v1, Lcom/tencent/bugly/proguard/W;->a:Lcom/tencent/bugly/proguard/W;
+
+    :cond_0
+    sget-object p0, Lcom/tencent/bugly/proguard/W;->a:Lcom/tencent/bugly/proguard/W;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    monitor-exit v0
+
+    return-object p0
+
+    :catchall_0
+    move-exception p0
+
+    monitor-exit v0
+
+    throw p0
+.end method
+
+.method public static synthetic a(Lcom/tencent/bugly/proguard/W;)Ljava/lang/Object;
+    .locals 0
+
+    iget-object p0, p0, Lcom/tencent/bugly/proguard/W;->j:Ljava/lang/Object;
+
+    return-object p0
+.end method
+
+.method private a(ILjava/util/concurrent/LinkedBlockingQueue;)V
+    .locals 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(I",
+            "Ljava/util/concurrent/LinkedBlockingQueue<",
+            "Ljava/lang/Runnable;",
+            ">;)V"
+        }
+    .end annotation
+
+    if-lez p1, :cond_0
+
+    const/4 v0, 0x3
+
+    new-array v0, v0, [Ljava/lang/Object;
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    const/4 v2, 0x0
+
+    aput-object v1, v0, v2
+
+    invoke-static {}, Landroid/os/Process;->myPid()I
+
+    move-result v1
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    const/4 v2, 0x1
+
+    aput-object v1, v0, v2
+
+    invoke-static {}, Landroid/os/Process;->myTid()I
+
+    move-result v1
+
+    invoke-static {v1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v1
+
+    const/4 v2, 0x2
+
+    aput-object v1, v0, v2
+
+    const-string v1, "[UploadManager] Execute upload tasks of queue which has %d tasks (pid=%d | tid=%d)"
+
+    invoke-static {v1, v0}, Lcom/tencent/bugly/proguard/aa;->a(Ljava/lang/String;[Ljava/lang/Object;)Z
+
+    :cond_0
+    invoke-static {}, Lcom/tencent/bugly/proguard/Z;->c()Lcom/tencent/bugly/proguard/Z;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_1
+
+    new-instance v1, Lcom/tencent/bugly/proguard/W$b;
+
+    invoke-direct {v1, p0, p1, p2}, Lcom/tencent/bugly/proguard/W$b;-><init>(Lcom/tencent/bugly/proguard/W;ILjava/util/concurrent/LinkedBlockingQueue;)V
+
+    invoke-virtual {v0, v1}, Lcom/tencent/bugly/proguard/Z;->a(Ljava/lang/Runnable;)Z
+
+    :cond_1
+    return-void
+.end method
+
+.method private a(Ljava/lang/Runnable;J)V
+    .locals 4
+
+    const/4 v0, 0x0
+
+    if-nez p1, :cond_0
+
+    new-array p1, v0, [Ljava/lang/Object;
+
+    const-string p2, "[UploadManager] Upload task should not be null"
+
+    invoke-static {p2, p1}, Lcom/tencent/bugly/proguard/aa;->e(Ljava/lang/String;[Ljava/lang/Object;)Z
+
+    return-void
+
+    :cond_0
+    const/4 v1, 0x2
+
+    new-array v1, v1, [Ljava/lang/Object;
+
+    invoke-static {}, Landroid/os/Process;->myPid()I
+
+    move-result v2
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    aput-object v2, v1, v0
+
+    invoke-static {}, Landroid/os/Process;->myTid()I
+
+    move-result v2
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    const/4 v3, 0x1
+
+    aput-object v2, v1, v3
+
+    const-string v2, "[UploadManager] Execute synchronized upload task (pid=%d | tid=%d)"
+
+    invoke-static {v2, v1}, Lcom/tencent/bugly/proguard/aa;->a(Ljava/lang/String;[Ljava/lang/Object;)Z
+
+    const-string v1, "BUGLY_SYNC_UPLOAD"
+
+    invoke-static {p1, v1}, Lcom/tencent/bugly/proguard/ha;->a(Ljava/lang/Runnable;Ljava/lang/String;)Ljava/lang/Thread;
+
+    move-result-object v1
+
+    if-nez v1, :cond_1
+
+    new-array p2, v0, [Ljava/lang/Object;
+
+    const-string p3, "[UploadManager] Failed to start a thread to execute synchronized upload task, add it to queue."
+
+    invoke-static {p3, p2}, Lcom/tencent/bugly/proguard/aa;->b(Ljava/lang/String;[Ljava/lang/Object;)Z
+
+    invoke-direct {p0, p1, v3}, Lcom/tencent/bugly/proguard/W;->a(Ljava/lang/Runnable;Z)Z
+
+    return-void
+
+    :cond_1
+    :try_start_0
+    invoke-virtual {v1, p2, p3}, Ljava/lang/Thread;->join(J)V
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_0
+
+    :catchall_0
+    move-exception p2
+
+    new-array p3, v3, [Ljava/lang/Object;
+
+    invoke-virtual {p2}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+
+    move-result-object p2
+
+    aput-object p2, p3, v0
+
+    const-string p2, "[UploadManager] Failed to join upload synchronized task with message: %s. Add it to queue."
+
+    invoke-static {p2, p3}, Lcom/tencent/bugly/proguard/aa;->b(Ljava/lang/String;[Ljava/lang/Object;)Z
+
+    invoke-direct {p0, p1, v3}, Lcom/tencent/bugly/proguard/W;->a(Ljava/lang/Runnable;Z)Z
+
+    invoke-direct {p0, v0}, Lcom/tencent/bugly/proguard/W;->c(I)V
+
+    :goto_0
+    return-void
+.end method
+
+.method private a(Ljava/lang/Runnable;ZZJ)V
+    .locals 4
+
+    const/4 v0, 0x0
+
+    if-nez p1, :cond_0
+
+    new-array v1, v0, [Ljava/lang/Object;
+
+    const-string v2, "[UploadManager] Upload task should not be null"
+
+    invoke-static {v2, v1}, Lcom/tencent/bugly/proguard/aa;->e(Ljava/lang/String;[Ljava/lang/Object;)Z
+
+    :cond_0
+    const/4 v1, 0x2
+
+    new-array v1, v1, [Ljava/lang/Object;
+
+    invoke-static {}, Landroid/os/Process;->myPid()I
+
+    move-result v2
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    aput-object v2, v1, v0
+
+    invoke-static {}, Landroid/os/Process;->myTid()I
+
+    move-result v2
+
+    invoke-static {v2}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v2
+
+    const/4 v3, 0x1
+
+    aput-object v2, v1, v3
+
+    const-string v2, "[UploadManager] Add upload task (pid=%d | tid=%d)"
+
+    invoke-static {v2, v1}, Lcom/tencent/bugly/proguard/aa;->a(Ljava/lang/String;[Ljava/lang/Object;)Z
+
+    if-eqz p3, :cond_1
+
+    invoke-direct {p0, p1, p4, p5}, Lcom/tencent/bugly/proguard/W;->a(Ljava/lang/Runnable;J)V
+
+    goto :goto_0
+
+    :cond_1
+    invoke-direct {p0, p1, p2}, Lcom/tencent/bugly/proguard/W;->a(Ljava/lang/Runnable;Z)Z
+
+    invoke-direct {p0, v0}, Lcom/tencent/bugly/proguard/W;->c(I)V
+
+    :goto_0
+    return-void
+.end method
+
+.method public static a(Ljava/util/concurrent/LinkedBlockingQueue;Ljava/util/concurrent/LinkedBlockingQueue;I)V
+    .locals 4
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/util/concurrent/LinkedBlockingQueue<",
+            "Ljava/lang/Runnable;",
+            ">;",
+            "Ljava/util/concurrent/LinkedBlockingQueue<",
+            "Ljava/lang/Runnable;",
+            ">;I)V"
+        }
+    .end annotation
+
+    const/4 v0, 0x0
+
+    const/4 v1, 0x0
+
+    :goto_0
+    if-ge v1, p2, :cond_1
+
+    invoke-virtual {p0}, Ljava/util/concurrent/LinkedBlockingQueue;->peek()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/Runnable;
+
+    if-nez v2, :cond_0
+
+    goto :goto_2
+
+    :cond_0
+    :try_start_0
+    invoke-virtual {p1, v2}, Ljava/util/concurrent/LinkedBlockingQueue;->put(Ljava/lang/Object;)V
+
+    invoke-virtual {p0}, Ljava/util/concurrent/LinkedBlockingQueue;->poll()Ljava/lang/Object;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_1
+
+    :catchall_0
+    move-exception v2
+
+    const/4 v3, 0x1
+
+    new-array v3, v3, [Ljava/lang/Object;
+
+    invoke-virtual {v2}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+
+    move-result-object v2
+
+    aput-object v2, v3, v0
+
+    const-string v2, "[UploadManager] Failed to add upload task to temp urgent queue: %s"
+
+    invoke-static {v2, v3}, Lcom/tencent/bugly/proguard/aa;->b(Ljava/lang/String;[Ljava/lang/Object;)Z
+
+    :goto_1
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    :goto_2
+    return-void
+.end method
+
+.method private a(Ljava/lang/Runnable;Z)Z
+    .locals 5
+
+    const/4 v0, 0x0
+
+    if-nez p1, :cond_0
+
+    new-array p1, v0, [Ljava/lang/Object;
+
+    const-string p2, "[UploadManager] Upload task should not be null"
+
+    invoke-static {p2, p1}, Lcom/tencent/bugly/proguard/aa;->c(Ljava/lang/String;[Ljava/lang/Object;)Z
+
+    return v0
+
+    :cond_0
+    const-string v1, "[UploadManager] Add upload task to queue (pid=%d | tid=%d)"
+
+    const/4 v2, 0x2
+
+    const/4 v3, 0x1
+
+    :try_start_0
+    new-array v2, v2, [Ljava/lang/Object;
+
+    invoke-static {}, Landroid/os/Process;->myPid()I
+
+    move-result v4
+
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v4
+
+    aput-object v4, v2, v0
+
+    invoke-static {}, Landroid/os/Process;->myTid()I
+
+    move-result v4
+
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v4
+
+    aput-object v4, v2, v3
+
+    invoke-static {v1, v2}, Lcom/tencent/bugly/proguard/aa;->a(Ljava/lang/String;[Ljava/lang/Object;)Z
+
+    iget-object v1, p0, Lcom/tencent/bugly/proguard/W;->j:Ljava/lang/Object;
+
+    monitor-enter v1
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
+
+    if-eqz p2, :cond_1
+
+    :try_start_1
+    iget-object p2, p0, Lcom/tencent/bugly/proguard/W;->h:Ljava/util/concurrent/LinkedBlockingQueue;
+
+    :goto_0
+    invoke-virtual {p2, p1}, Ljava/util/concurrent/LinkedBlockingQueue;->put(Ljava/lang/Object;)V
+
+    goto :goto_1
+
+    :cond_1
+    iget-object p2, p0, Lcom/tencent/bugly/proguard/W;->i:Ljava/util/concurrent/LinkedBlockingQueue;
+
+    goto :goto_0
+
+    :goto_1
+    monitor-exit v1
+
+    return v3
+
+    :catchall_0
+    move-exception p1
+
+    monitor-exit v1
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    :try_start_2
+    throw p1
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
+
+    :catchall_1
+    move-exception p1
+
+    new-array p2, v3, [Ljava/lang/Object;
+
+    invoke-virtual {p1}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
+
+    move-result-object p1
+
+    aput-object p1, p2, v0
+
+    const-string p1, "[UploadManager] Failed to add upload task to queue: %s"
+
+    invoke-static {p1, p2}, Lcom/tencent/bugly/proguard/aa;->b(Ljava/lang/String;[Ljava/lang/Object;)Z
 
     return v0
 .end method
 
-.method public run()V
-    .locals 17
+.method public static synthetic b(Lcom/tencent/bugly/proguard/W;)I
+    .locals 1
 
-    move-object/from16 v1, p0
+    iget v0, p0, Lcom/tencent/bugly/proguard/W;->l:I
+
+    add-int/lit8 v0, v0, -0x1
+
+    iput v0, p0, Lcom/tencent/bugly/proguard/W;->l:I
+
+    return v0
+.end method
+
+.method private b(ILjava/util/concurrent/LinkedBlockingQueue;)V
+    .locals 8
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(I",
+            "Ljava/util/concurrent/LinkedBlockingQueue<",
+            "Ljava/lang/Runnable;",
+            ">;)V"
+        }
+    .end annotation
+
+    invoke-static {}, Lcom/tencent/bugly/proguard/Z;->c()Lcom/tencent/bugly/proguard/Z;
+
+    move-result-object v0
+
+    const/4 v1, 0x2
 
     const/4 v2, 0x0
 
-    :try_start_0
-    new-instance v3, Ljava/net/URL;
+    const/4 v3, 0x1
 
-    invoke-virtual/range {p0 .. p0}, Lcom/tencent/bugly/beta/download/DownloadTask;->getDownloadUrl()Ljava/lang/String;
+    if-lez p1, :cond_0
 
-    move-result-object v0
+    const/4 v4, 0x3
 
-    invoke-direct {v3, v0}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
-    :try_end_0
-    .catch Ljava/net/MalformedURLException; {:try_start_0 .. :try_end_0} :catch_8
+    new-array v4, v4, [Ljava/lang/Object;
 
-    const/4 v0, 0x0
-
-    move-object v4, v0
-
-    move-object v5, v4
-
-    const/4 v0, 0x0
-
-    :goto_0
-    const/16 v6, 0x7d0
-
-    const/4 v7, 0x3
-
-    if-ge v0, v7, :cond_b
-
-    add-int/lit8 v8, v0, 0x1
-
-    :try_start_1
-    invoke-virtual {v3}, Ljava/net/URL;->openConnection()Ljava/net/URLConnection;
-
-    move-result-object v0
-
-    check-cast v0, Ljavax/net/ssl/HttpsURLConnection;
-
-    const/16 v9, 0x1388
-
-    invoke-virtual {v0, v9}, Ljavax/net/ssl/HttpsURLConnection;->setConnectTimeout(I)V
-    :try_end_1
-    .catch Ljava/io/IOException; {:try_start_1 .. :try_end_1} :catch_5
-    .catchall {:try_start_1 .. :try_end_1} :catchall_1
-
-    const-string v9, "GET"
-
-    :try_start_2
-    invoke-virtual {v0, v9}, Ljavax/net/ssl/HttpsURLConnection;->setRequestMethod(Ljava/lang/String;)V
-    :try_end_2
-    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_5
-    .catchall {:try_start_2 .. :try_end_2} :catchall_1
-
-    const-string v9, "Referer"
-
-    :try_start_3
-    invoke-virtual {v3}, Ljava/net/URL;->toString()Ljava/lang/String;
-
-    move-result-object v10
-
-    invoke-virtual {v0, v9, v10}, Ljavax/net/ssl/HttpsURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_3
-    .catch Ljava/io/IOException; {:try_start_3 .. :try_end_3} :catch_5
-    .catchall {:try_start_3 .. :try_end_3} :catchall_1
-
-    const-string v9, "Charset"
-
-    const-string v10, "UTF-8"
-
-    :try_start_4
-    invoke-virtual {v0, v9, v10}, Ljavax/net/ssl/HttpsURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_4
-    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_5
-    .catchall {:try_start_4 .. :try_end_4} :catchall_1
-
-    const-string v9, "Range"
-
-    :try_start_5
-    new-instance v10, Ljava/lang/StringBuilder;
-
-    invoke-direct {v10}, Ljava/lang/StringBuilder;-><init>()V
-    :try_end_5
-    .catch Ljava/io/IOException; {:try_start_5 .. :try_end_5} :catch_5
-    .catchall {:try_start_5 .. :try_end_5} :catchall_1
-
-    const-string v11, "bytes="
-
-    :try_start_6
-    invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    iget-wide v11, v1, Lcom/tencent/bugly/beta/download/DownloadTask;->e:J
-
-    invoke-virtual {v10, v11, v12}, Ljava/lang/StringBuilder;->append(J)Ljava/lang/StringBuilder;
-    :try_end_6
-    .catch Ljava/io/IOException; {:try_start_6 .. :try_end_6} :catch_5
-    .catchall {:try_start_6 .. :try_end_6} :catchall_1
-
-    const-string v11, "-"
-
-    :try_start_7
-    invoke-virtual {v10, v11}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v10}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v10
-
-    invoke-virtual {v0, v9, v10}, Ljavax/net/ssl/HttpsURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_7
-    .catch Ljava/io/IOException; {:try_start_7 .. :try_end_7} :catch_5
-    .catchall {:try_start_7 .. :try_end_7} :catchall_1
-
-    const-string v9, "Connection"
-
-    const-string v10, "Keep-Alive"
-
-    :try_start_8
-    invoke-virtual {v0, v9, v10}, Ljavax/net/ssl/HttpsURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
-
-    invoke-virtual {v0}, Ljavax/net/ssl/HttpsURLConnection;->connect()V
-
-    invoke-direct {v1, v0}, Lcom/tencent/bugly/proguard/w;->a(Ljava/net/HttpURLConnection;)Ljava/lang/String;
-
-    move-result-object v9
-
-    iput-object v9, v1, Lcom/tencent/bugly/beta/download/DownloadTask;->c:Ljava/lang/String;
-
-    new-instance v9, Ljava/io/File;
-
-    iget-object v10, v1, Lcom/tencent/bugly/beta/download/DownloadTask;->b:Ljava/lang/String;
-
-    invoke-direct {v9, v10}, Ljava/io/File;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v9}, Ljava/io/File;->exists()Z
-
-    move-result v10
-
-    if-nez v10, :cond_0
-
-    invoke-virtual {v9}, Ljava/io/File;->mkdirs()Z
-
-    :cond_0
-    new-instance v10, Ljava/io/File;
-
-    iget-object v11, v1, Lcom/tencent/bugly/beta/download/DownloadTask;->c:Ljava/lang/String;
-
-    invoke-direct {v10, v9, v11}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
-
-    iput-object v10, v1, Lcom/tencent/bugly/proguard/w;->k:Ljava/io/File;
-
-    iget-wide v9, v1, Lcom/tencent/bugly/beta/download/DownloadTask;->f:J
-
-    const-wide/16 v11, 0x0
-
-    cmp-long v13, v9, v11
-
-    if-nez v13, :cond_3
-
-    invoke-virtual {v0}, Ljavax/net/ssl/HttpsURLConnection;->getContentLength()I
-
-    move-result v9
-
-    int-to-long v9, v9
-
-    iput-wide v9, v1, Lcom/tencent/bugly/beta/download/DownloadTask;->f:J
-    :try_end_8
-    .catch Ljava/io/IOException; {:try_start_8 .. :try_end_8} :catch_5
-    .catchall {:try_start_8 .. :try_end_8} :catchall_1
-
-    cmp-long v13, v9, v11
-
-    if-gtz v13, :cond_3
-
-    const-string v0, "tLen <= 0 "
-
-    :try_start_9
-    invoke-virtual {v1, v6, v0}, Lcom/tencent/bugly/proguard/w;->a(ILjava/lang/String;)V
-    :try_end_9
-    .catch Ljava/io/IOException; {:try_start_9 .. :try_end_9} :catch_5
-    .catchall {:try_start_9 .. :try_end_9} :catchall_1
-
-    if-eqz v4, :cond_1
-
-    :try_start_a
-    invoke-virtual {v4}, Ljava/io/RandomAccessFile;->close()V
-    :try_end_a
-    .catch Ljava/lang/Exception; {:try_start_a .. :try_end_a} :catch_3
-    .catchall {:try_start_a .. :try_end_a} :catchall_2
-
-    :cond_1
-    if-eqz v5, :cond_2
-
-    :try_start_b
-    invoke-virtual {v5}, Ljava/io/InputStream;->close()V
-    :try_end_b
-    .catch Ljava/lang/Exception; {:try_start_b .. :try_end_b} :catch_0
-
-    goto :goto_1
-
-    :catch_0
-    move-exception v0
-
-    move-object v2, v0
-
-    invoke-virtual {v2}, Ljava/lang/Exception;->printStackTrace()V
-
-    :cond_2
-    :goto_1
-    return-void
-
-    :cond_3
-    :try_start_c
-    sget-object v9, Lcom/tencent/bugly/proguard/p;->a:Lcom/tencent/bugly/proguard/p;
-
-    invoke-virtual {v9, v1}, Lcom/tencent/bugly/proguard/p;->b(Lcom/tencent/bugly/beta/download/DownloadTask;)Z
-
-    invoke-virtual {v0}, Ljavax/net/ssl/HttpsURLConnection;->getInputStream()Ljava/io/InputStream;
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v5
 
-    const v0, 0x4b000
+    aput-object v5, v4, v2
 
-    new-array v0, v0, [B
+    invoke-static {}, Landroid/os/Process;->myPid()I
 
-    new-instance v9, Ljava/io/RandomAccessFile;
+    move-result v5
 
-    iget-object v10, v1, Lcom/tencent/bugly/proguard/w;->k:Ljava/io/File;
-    :try_end_c
-    .catch Ljava/io/IOException; {:try_start_c .. :try_end_c} :catch_5
-    .catchall {:try_start_c .. :try_end_c} :catchall_1
+    invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    const-string v11, "rwd"
+    move-result-object v5
 
-    :try_start_d
-    invoke-direct {v9, v10, v11}, Ljava/io/RandomAccessFile;-><init>(Ljava/io/File;Ljava/lang/String;)V
-    :try_end_d
-    .catch Ljava/io/IOException; {:try_start_d .. :try_end_d} :catch_5
-    .catchall {:try_start_d .. :try_end_d} :catchall_1
+    aput-object v5, v4, v3
 
-    :try_start_e
-    iget-wide v10, v1, Lcom/tencent/bugly/beta/download/DownloadTask;->e:J
+    invoke-static {}, Landroid/os/Process;->myTid()I
 
-    invoke-virtual {v9, v10, v11}, Ljava/io/RandomAccessFile;->seek(J)V
+    move-result v5
 
+    invoke-static {v5}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v5
+
+    aput-object v5, v4, v1
+
+    const-string v5, "[UploadManager] Execute urgent upload tasks of queue which has %d tasks (pid=%d | tid=%d)"
+
+    invoke-static {v5, v4}, Lcom/tencent/bugly/proguard/aa;->a(Ljava/lang/String;[Ljava/lang/Object;)Z
+
+    :cond_0
     const/4 v4, 0x0
 
-    :cond_4
-    invoke-virtual {v5, v0}, Ljava/io/InputStream;->read([B)I
+    :goto_0
+    if-ge v4, p1, :cond_4
 
-    move-result v10
+    invoke-virtual {p2}, Ljava/util/concurrent/LinkedBlockingQueue;->poll()Ljava/lang/Object;
 
-    const/4 v11, -0x1
+    move-result-object v5
 
-    if-eq v10, v11, :cond_8
+    check-cast v5, Ljava/lang/Runnable;
 
-    iget-wide v11, v1, Lcom/tencent/bugly/beta/download/DownloadTask;->e:J
-
-    int-to-long v13, v10
-
-    add-long/2addr v11, v13
-
-    iput-wide v11, v1, Lcom/tencent/bugly/beta/download/DownloadTask;->e:J
-
-    iget-wide v13, v1, Lcom/tencent/bugly/beta/download/DownloadTask;->f:J
-
-    cmp-long v15, v11, v13
-
-    if-lez v15, :cond_5
-
-    invoke-virtual/range {p0 .. p0}, Lcom/tencent/bugly/proguard/w;->a()V
-    :try_end_e
-    .catch Ljava/io/IOException; {:try_start_e .. :try_end_e} :catch_4
-    .catchall {:try_start_e .. :try_end_e} :catchall_0
-
-    const-string v0, "mSavedLength > mTotalLength,\u91cd\u65b0\u4e0b\u8f7d!"
-
-    :try_start_f
-    new-array v4, v2, [Ljava/lang/Object;
-
-    invoke-static {v0, v4}, Lcom/tencent/bugly/proguard/aa;->b(Ljava/lang/String;[Ljava/lang/Object;)Z
-    :try_end_f
-    .catch Ljava/io/IOException; {:try_start_f .. :try_end_f} :catch_4
-    .catchall {:try_start_f .. :try_end_f} :catchall_0
-
-    :try_start_10
-    invoke-virtual {v9}, Ljava/io/RandomAccessFile;->close()V
-    :try_end_10
-    .catch Ljava/lang/Exception; {:try_start_10 .. :try_end_10} :catch_3
-    .catchall {:try_start_10 .. :try_end_10} :catchall_2
-
-    :try_start_11
-    invoke-virtual {v5}, Ljava/io/InputStream;->close()V
-    :try_end_11
-    .catch Ljava/lang/Exception; {:try_start_11 .. :try_end_11} :catch_1
+    if-nez v5, :cond_1
 
     goto :goto_2
 
-    :catch_1
-    move-exception v0
+    :cond_1
+    iget-object v6, p0, Lcom/tencent/bugly/proguard/W;->j:Ljava/lang/Object;
 
-    move-object v2, v0
+    monitor-enter v6
 
-    invoke-virtual {v2}, Ljava/lang/Exception;->printStackTrace()V
+    :try_start_0
+    iget v7, p0, Lcom/tencent/bugly/proguard/W;->l:I
 
-    :goto_2
-    return-void
+    if-lt v7, v1, :cond_2
 
-    :cond_5
-    const/high16 v13, 0x42c80000    # 100.0f
+    if-eqz v0, :cond_2
 
-    long-to-float v11, v11
+    invoke-virtual {v0, v5}, Lcom/tencent/bugly/proguard/Z;->a(Ljava/lang/Runnable;)Z
 
-    :try_start_12
-    iget-wide v14, v1, Lcom/tencent/bugly/beta/download/DownloadTask;->f:J
+    monitor-exit v6
 
-    long-to-float v12, v14
+    goto :goto_1
 
-    div-float/2addr v11, v12
+    :cond_2
+    monitor-exit v6
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
 
-    mul-float v11, v11, v13
+    new-array v6, v3, [Ljava/lang/Object;
 
-    sub-float v12, v11, v4
+    const-string v7, "BUGLY_ASYNC_UPLOAD"
 
-    float-to-double v12, v12
+    aput-object v7, v6, v2
 
-    const-wide/high16 v14, 0x3ff0000000000000L    # 1.0
+    const-string v7, "[UploadManager] Create and start a new thread to execute a upload task: %s"
 
-    cmpl-double v16, v12, v14
+    invoke-static {v7, v6}, Lcom/tencent/bugly/proguard/aa;->c(Ljava/lang/String;[Ljava/lang/Object;)Z
 
-    if-ltz v16, :cond_6
+    new-instance v6, Lcom/tencent/bugly/proguard/W$a;
 
-    invoke-virtual/range {p0 .. p0}, Lcom/tencent/bugly/proguard/w;->b()V
+    invoke-direct {v6, p0, v5}, Lcom/tencent/bugly/proguard/W$a;-><init>(Lcom/tencent/bugly/proguard/W;Ljava/lang/Runnable;)V
 
-    move v4, v11
+    const-string v7, "BUGLY_ASYNC_UPLOAD"
 
-    :cond_6
-    invoke-virtual {v9, v0, v2, v10}, Ljava/io/RandomAccessFile;->write([BII)V
+    invoke-static {v6, v7}, Lcom/tencent/bugly/proguard/ha;->a(Ljava/lang/Runnable;Ljava/lang/String;)Ljava/lang/Thread;
 
-    invoke-virtual/range {p0 .. p0}, Lcom/tencent/bugly/proguard/w;->getSaveFile()Ljava/io/File;
+    move-result-object v6
 
-    move-result-object v10
+    if-eqz v6, :cond_3
 
-    if-eqz v10, :cond_7
+    iget-object v6, p0, Lcom/tencent/bugly/proguard/W;->j:Ljava/lang/Object;
 
-    invoke-virtual/range {p0 .. p0}, Lcom/tencent/bugly/proguard/w;->getSaveFile()Ljava/io/File;
+    monitor-enter v6
 
-    move-result-object v10
+    :try_start_1
+    iget v5, p0, Lcom/tencent/bugly/proguard/W;->l:I
 
-    invoke-virtual {v10}, Ljava/io/File;->exists()Z
+    add-int/2addr v5, v3
 
-    move-result v10
+    iput v5, p0, Lcom/tencent/bugly/proguard/W;->l:I
 
-    if-eqz v10, :cond_7
+    monitor-exit v6
 
-    invoke-virtual/range {p0 .. p0}, Lcom/tencent/bugly/proguard/w;->getStatus()I
-
-    move-result v10
-    :try_end_12
-    .catch Ljava/io/IOException; {:try_start_12 .. :try_end_12} :catch_4
-    .catchall {:try_start_12 .. :try_end_12} :catchall_0
-
-    if-ne v10, v7, :cond_4
-
-    :cond_7
-    :try_start_13
-    invoke-virtual {v9}, Ljava/io/RandomAccessFile;->close()V
-    :try_end_13
-    .catch Ljava/lang/Exception; {:try_start_13 .. :try_end_13} :catch_3
-    .catchall {:try_start_13 .. :try_end_13} :catchall_2
-
-    :try_start_14
-    invoke-virtual {v5}, Ljava/io/InputStream;->close()V
-    :try_end_14
-    .catch Ljava/lang/Exception; {:try_start_14 .. :try_end_14} :catch_2
-
-    goto :goto_3
-
-    :catch_2
-    move-exception v0
-
-    move-object v2, v0
-
-    invoke-virtual {v2}, Ljava/lang/Exception;->printStackTrace()V
-
-    :goto_3
-    return-void
-
-    :cond_8
-    :try_start_15
-    invoke-virtual/range {p0 .. p0}, Lcom/tencent/bugly/proguard/w;->a()V
-    :try_end_15
-    .catch Ljava/io/IOException; {:try_start_15 .. :try_end_15} :catch_4
-    .catchall {:try_start_15 .. :try_end_15} :catchall_0
-
-    :try_start_16
-    invoke-virtual {v9}, Ljava/io/RandomAccessFile;->close()V
-    :try_end_16
-    .catch Ljava/lang/Exception; {:try_start_16 .. :try_end_16} :catch_3
-    .catchall {:try_start_16 .. :try_end_16} :catchall_2
-
-    move v0, v8
-
-    goto :goto_6
-
-    :catch_3
-    move-exception v0
-
-    goto :goto_7
+    goto :goto_1
 
     :catchall_0
-    move-exception v0
+    move-exception p1
 
-    move-object v4, v9
+    monitor-exit v6
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    goto :goto_5
+    throw p1
 
-    :catch_4
-    move-exception v0
+    :cond_3
+    new-array v6, v2, [Ljava/lang/Object;
 
-    move-object v4, v9
+    const-string v7, "[UploadManager] Failed to start a thread to execute asynchronous upload task,will try again next time."
 
-    goto :goto_4
+    invoke-static {v7, v6}, Lcom/tencent/bugly/proguard/aa;->e(Ljava/lang/String;[Ljava/lang/Object;)Z
+
+    invoke-direct {p0, v5, v3}, Lcom/tencent/bugly/proguard/W;->a(Ljava/lang/Runnable;Z)Z
+
+    :goto_1
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_0
 
     :catchall_1
-    move-exception v0
+    move-exception p1
 
-    goto :goto_5
+    :try_start_2
+    monitor-exit v6
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_1
 
-    :catch_5
-    move-exception v0
+    throw p1
 
-    :goto_4
-    :try_start_17
-    invoke-virtual {v0}, Ljava/io/IOException;->printStackTrace()V
+    :cond_4
+    :goto_2
+    return-void
+.end method
 
-    const/16 v7, 0x7e4
+.method private c(I)V
+    .locals 9
 
-    invoke-virtual {v0}, Ljava/io/IOException;->getMessage()Ljava/lang/String;
+    const/4 v0, 0x0
 
-    move-result-object v0
+    if-gez p1, :cond_0
 
-    invoke-virtual {v1, v7, v0}, Lcom/tencent/bugly/proguard/w;->a(ILjava/lang/String;)V
+    new-array p1, v0, [Ljava/lang/Object;
 
-    const-class v0, Lcom/tencent/bugly/proguard/w;
-    :try_end_17
-    .catchall {:try_start_17 .. :try_end_17} :catchall_1
+    const-string v0, "[UploadManager] Number of task to execute should >= 0"
 
-    const-string v7, "IOException,stop download!"
+    invoke-static {v0, p1}, Lcom/tencent/bugly/proguard/aa;->c(Ljava/lang/String;[Ljava/lang/Object;)Z
 
-    :try_start_18
-    new-array v9, v2, [Ljava/lang/Object;
+    return-void
 
-    invoke-static {v0, v7, v9}, Lcom/tencent/bugly/proguard/aa;->a(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Object;)Z
-    :try_end_18
-    .catchall {:try_start_18 .. :try_end_18} :catchall_1
+    :cond_0
+    invoke-static {}, Lcom/tencent/bugly/proguard/Z;->c()Lcom/tencent/bugly/proguard/Z;
 
-    if-eqz v4, :cond_9
+    move-result-object v1
 
-    :try_start_19
-    invoke-virtual {v4}, Ljava/io/RandomAccessFile;->close()V
+    new-instance v2, Ljava/util/concurrent/LinkedBlockingQueue;
 
-    :cond_9
-    move v0, v8
+    invoke-direct {v2}, Ljava/util/concurrent/LinkedBlockingQueue;-><init>()V
 
-    goto/16 :goto_0
+    new-instance v3, Ljava/util/concurrent/LinkedBlockingQueue;
 
-    :goto_5
-    if-eqz v4, :cond_a
+    invoke-direct {v3}, Ljava/util/concurrent/LinkedBlockingQueue;-><init>()V
 
-    invoke-virtual {v4}, Ljava/io/RandomAccessFile;->close()V
+    iget-object v4, p0, Lcom/tencent/bugly/proguard/W;->j:Ljava/lang/Object;
 
-    :cond_a
-    throw v0
+    monitor-enter v4
 
-    :cond_b
-    :goto_6
-    if-lt v0, v7, :cond_d
+    const-string v5, "[UploadManager] Try to poll all upload task need and put them into temp queue (pid=%d | tid=%d)"
 
-    const-class v0, Lcom/tencent/bugly/proguard/w;
-    :try_end_19
-    .catch Ljava/lang/Exception; {:try_start_19 .. :try_end_19} :catch_3
-    .catchall {:try_start_19 .. :try_end_19} :catchall_2
+    const/4 v6, 0x2
 
-    const-string v3, "have retry %d times"
+    :try_start_0
+    new-array v6, v6, [Ljava/lang/Object;
 
-    const/4 v4, 0x1
+    invoke-static {}, Landroid/os/Process;->myPid()I
 
-    :try_start_1a
-    new-array v4, v4, [Ljava/lang/Object;
+    move-result v7
 
     invoke-static {v7}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
     move-result-object v7
 
-    aput-object v7, v4, v2
+    aput-object v7, v6, v0
 
-    invoke-static {v0, v3, v4}, Lcom/tencent/bugly/proguard/aa;->a(Ljava/lang/Class;Ljava/lang/String;[Ljava/lang/Object;)Z
-    :try_end_1a
-    .catch Ljava/lang/Exception; {:try_start_1a .. :try_end_1a} :catch_3
-    .catchall {:try_start_1a .. :try_end_1a} :catchall_2
+    const/4 v7, 0x1
 
-    goto :goto_a
+    invoke-static {}, Landroid/os/Process;->myTid()I
 
-    :catchall_2
-    move-exception v0
+    move-result v8
 
-    goto :goto_8
+    invoke-static {v8}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
 
-    :goto_7
-    :try_start_1b
-    invoke-virtual {v0}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
+    move-result-object v8
 
-    move-result-object v2
+    aput-object v8, v6, v7
 
-    invoke-virtual {v1, v6, v2}, Lcom/tencent/bugly/proguard/w;->a(ILjava/lang/String;)V
+    invoke-static {v5, v6}, Lcom/tencent/bugly/proguard/aa;->a(Ljava/lang/String;[Ljava/lang/Object;)Z
 
-    invoke-virtual {v0}, Ljava/lang/Exception;->printStackTrace()V
-    :try_end_1b
-    .catchall {:try_start_1b .. :try_end_1b} :catchall_2
+    iget-object v5, p0, Lcom/tencent/bugly/proguard/W;->h:Ljava/util/concurrent/LinkedBlockingQueue;
 
-    if-eqz v5, :cond_e
+    invoke-virtual {v5}, Ljava/util/concurrent/LinkedBlockingQueue;->size()I
 
-    goto :goto_b
+    move-result v5
 
-    :goto_8
-    move-object v2, v0
+    iget-object v6, p0, Lcom/tencent/bugly/proguard/W;->i:Ljava/util/concurrent/LinkedBlockingQueue;
 
-    if-eqz v5, :cond_c
+    invoke-virtual {v6}, Ljava/util/concurrent/LinkedBlockingQueue;->size()I
 
-    :try_start_1c
-    invoke-virtual {v5}, Ljava/io/InputStream;->close()V
-    :try_end_1c
-    .catch Ljava/lang/Exception; {:try_start_1c .. :try_end_1c} :catch_6
+    move-result v6
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    goto :goto_9
+    if-nez v5, :cond_1
 
-    :catch_6
-    move-exception v0
+    if-nez v6, :cond_1
 
-    move-object v3, v0
+    const-string p1, "[UploadManager] There is no upload task in queue."
 
-    invoke-virtual {v3}, Ljava/lang/Exception;->printStackTrace()V
+    :try_start_1
+    new-array v0, v0, [Ljava/lang/Object;
 
-    :cond_c
-    :goto_9
-    throw v2
+    invoke-static {p1, v0}, Lcom/tencent/bugly/proguard/aa;->a(Ljava/lang/String;[Ljava/lang/Object;)Z
 
-    :cond_d
-    :goto_a
-    if-eqz v5, :cond_e
+    monitor-exit v4
 
-    :goto_b
-    :try_start_1d
-    invoke-virtual {v5}, Ljava/io/InputStream;->close()V
-    :try_end_1d
-    .catch Ljava/lang/Exception; {:try_start_1d .. :try_end_1d} :catch_7
-
-    goto :goto_c
-
-    :catch_7
-    move-exception v0
-
-    invoke-virtual {v0}, Ljava/lang/Exception;->printStackTrace()V
-
-    :cond_e
-    :goto_c
     return-void
 
-    :catch_8
-    move-exception v0
+    :cond_1
+    if-nez p1, :cond_2
 
-    invoke-virtual {v0}, Ljava/net/MalformedURLException;->getMessage()Ljava/lang/String;
+    goto :goto_0
 
-    move-result-object v3
+    :cond_2
+    if-ge p1, v5, :cond_3
 
-    new-array v2, v2, [Ljava/lang/Object;
+    const/4 v6, 0x0
 
-    invoke-static {v3, v2}, Lcom/tencent/bugly/proguard/aa;->c(Ljava/lang/String;[Ljava/lang/Object;)Z
+    goto :goto_1
 
-    invoke-virtual {v0}, Ljava/net/MalformedURLException;->getMessage()Ljava/lang/String;
+    :cond_3
+    add-int v7, v5, v6
+
+    if-ge p1, v7, :cond_4
+
+    sub-int v6, p1, v5
+
+    :cond_4
+    :goto_0
+    move p1, v5
+
+    :goto_1
+    if-eqz v1, :cond_6
+
+    invoke-virtual {v1}, Lcom/tencent/bugly/proguard/Z;->d()Z
+
+    move-result v1
+
+    if-nez v1, :cond_5
+
+    goto :goto_2
+
+    :cond_5
+    move v0, v6
+
+    :cond_6
+    :goto_2
+    iget-object v1, p0, Lcom/tencent/bugly/proguard/W;->h:Ljava/util/concurrent/LinkedBlockingQueue;
+
+    invoke-static {v1, v2, p1}, Lcom/tencent/bugly/proguard/W;->a(Ljava/util/concurrent/LinkedBlockingQueue;Ljava/util/concurrent/LinkedBlockingQueue;I)V
+
+    iget-object v1, p0, Lcom/tencent/bugly/proguard/W;->i:Ljava/util/concurrent/LinkedBlockingQueue;
+
+    invoke-static {v1, v3, v0}, Lcom/tencent/bugly/proguard/W;->a(Ljava/util/concurrent/LinkedBlockingQueue;Ljava/util/concurrent/LinkedBlockingQueue;I)V
+
+    monitor-exit v4
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    invoke-direct {p0, p1, v2}, Lcom/tencent/bugly/proguard/W;->b(ILjava/util/concurrent/LinkedBlockingQueue;)V
+
+    invoke-direct {p0, v0, v3}, Lcom/tencent/bugly/proguard/W;->a(ILjava/util/concurrent/LinkedBlockingQueue;)V
+
+    return-void
+
+    :catchall_0
+    move-exception p1
+
+    :try_start_2
+    monitor-exit v4
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    throw p1
+.end method
+
+
+# virtual methods
+.method public a(Z)J
+    .locals 11
+
+    invoke-static {}, Lcom/tencent/bugly/proguard/ha;->b()J
+
+    move-result-wide v0
+
+    const/4 v2, 0x3
+
+    if-eqz p1, :cond_0
+
+    const/4 v3, 0x5
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v3, 0x3
+
+    :goto_0
+    iget-object v4, p0, Lcom/tencent/bugly/proguard/W;->b:Lcom/tencent/bugly/proguard/J;
+
+    invoke-virtual {v4, v3}, Lcom/tencent/bugly/proguard/J;->a(I)Ljava/util/List;
+
+    move-result-object v4
+
+    const/4 v5, 0x0
+
+    if-eqz v4, :cond_3
+
+    invoke-interface {v4}, Ljava/util/List;->size()I
+
+    move-result v6
+
+    if-lez v6, :cond_3
+
+    const-wide/16 v6, 0x0
+
+    :try_start_0
+    invoke-interface {v4, v5}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lcom/tencent/bugly/proguard/L;
+
+    iget-wide v8, p1, Lcom/tencent/bugly/proguard/L;->e:J
+
+    cmp-long v10, v8, v0
+
+    if-ltz v10, :cond_2
+
+    iget-object v0, p1, Lcom/tencent/bugly/proguard/L;->g:[B
+
+    invoke-static {v0}, Lcom/tencent/bugly/proguard/ha;->b([B)J
+
+    move-result-wide v6
+
+    if-ne v3, v2, :cond_1
+
+    iput-wide v6, p0, Lcom/tencent/bugly/proguard/W;->f:J
+
+    goto :goto_1
+
+    :cond_1
+    iput-wide v6, p0, Lcom/tencent/bugly/proguard/W;->g:J
+
+    :goto_1
+    invoke-interface {v4, p1}, Ljava/util/List;->remove(Ljava/lang/Object;)Z
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    goto :goto_2
+
+    :catchall_0
+    move-exception p1
+
+    invoke-static {p1}, Lcom/tencent/bugly/proguard/aa;->b(Ljava/lang/Throwable;)Z
+
+    :cond_2
+    :goto_2
+    invoke-interface {v4}, Ljava/util/List;->size()I
+
+    move-result p1
+
+    if-lez p1, :cond_5
+
+    iget-object p1, p0, Lcom/tencent/bugly/proguard/W;->b:Lcom/tencent/bugly/proguard/J;
+
+    invoke-virtual {p1, v4}, Lcom/tencent/bugly/proguard/J;->a(Ljava/util/List;)V
+
+    goto :goto_3
+
+    :cond_3
+    if-eqz p1, :cond_4
+
+    iget-wide v6, p0, Lcom/tencent/bugly/proguard/W;->g:J
+
+    goto :goto_3
+
+    :cond_4
+    iget-wide v6, p0, Lcom/tencent/bugly/proguard/W;->f:J
+
+    :cond_5
+    :goto_3
+    const/4 p1, 0x1
+
+    new-array p1, p1, [Ljava/lang/Object;
+
+    const-wide/16 v0, 0x400
+
+    div-long v0, v6, v0
+
+    invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
 
     move-result-object v0
 
-    const/16 v2, 0x7da
+    aput-object v0, p1, v5
 
-    invoke-virtual {v1, v2, v0}, Lcom/tencent/bugly/proguard/w;->a(ILjava/lang/String;)V
+    const-string v0, "[UploadManager] Local network consume: %d KB"
+
+    invoke-static {v0, p1}, Lcom/tencent/bugly/proguard/aa;->a(Ljava/lang/String;[Ljava/lang/Object;)Z
+
+    return-wide v6
+.end method
+
+.method public a(II[BLjava/lang/String;Ljava/lang/String;Lcom/tencent/bugly/proguard/T;IIZLjava/util/Map;)V
+    .locals 15
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(II[B",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Lcom/tencent/bugly/proguard/T;",
+            "IIZ",
+            "Ljava/util/Map<",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            ">;)V"
+        }
+    .end annotation
+
+    :try_start_0
+    new-instance v0, Lcom/tencent/bugly/proguard/X;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
+
+    move-object v14, p0
+
+    :try_start_1
+    iget-object v2, v14, Lcom/tencent/bugly/proguard/W;->c:Landroid/content/Context;
+
+    const/4 v9, 0x1
+
+    const/4 v12, 0x0
+
+    move-object v1, v0
+
+    move/from16 v3, p1
+
+    move/from16 v4, p2
+
+    move-object/from16 v5, p3
+
+    move-object/from16 v6, p4
+
+    move-object/from16 v7, p5
+
+    move-object/from16 v8, p6
+
+    move/from16 v10, p7
+
+    move/from16 v11, p8
+
+    move-object/from16 v13, p10
+
+    invoke-direct/range {v1 .. v13}, Lcom/tencent/bugly/proguard/X;-><init>(Landroid/content/Context;II[BLjava/lang/String;Ljava/lang/String;Lcom/tencent/bugly/proguard/T;ZIIZLjava/util/Map;)V
+
+    const/4 v1, 0x0
+
+    const-wide/16 v2, 0x0
+
+    move-object/from16 p1, p0
+
+    move-object/from16 p2, v0
+
+    move/from16 p3, p9
+
+    move/from16 p4, v1
+
+    move-wide/from16 p5, v2
+
+    invoke-direct/range {p1 .. p6}, Lcom/tencent/bugly/proguard/W;->a(Ljava/lang/Runnable;ZZJ)V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    goto :goto_1
+
+    :catchall_0
+    move-exception v0
+
+    goto :goto_0
+
+    :catchall_1
+    move-exception v0
+
+    move-object v14, p0
+
+    :goto_0
+    invoke-static {v0}, Lcom/tencent/bugly/proguard/aa;->b(Ljava/lang/Throwable;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
+
+    :cond_0
+    :goto_1
+    return-void
+.end method
+
+.method public a(II[BLjava/lang/String;Ljava/lang/String;Lcom/tencent/bugly/proguard/T;JZ)V
+    .locals 12
+
+    :try_start_0
+    new-instance v0, Lcom/tencent/bugly/proguard/X;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_1
+
+    move-object v11, p0
+
+    :try_start_1
+    iget-object v2, v11, Lcom/tencent/bugly/proguard/W;->c:Landroid/content/Context;
+
+    const/4 v9, 0x1
+
+    move-object v1, v0
+
+    move v3, p1
+
+    move v4, p2
+
+    move-object v5, p3
+
+    move-object/from16 v6, p4
+
+    move-object/from16 v7, p5
+
+    move-object/from16 v8, p6
+
+    move/from16 v10, p9
+
+    invoke-direct/range {v1 .. v10}, Lcom/tencent/bugly/proguard/X;-><init>(Landroid/content/Context;II[BLjava/lang/String;Ljava/lang/String;Lcom/tencent/bugly/proguard/T;ZZ)V
+
+    const/4 v1, 0x1
+
+    const/4 v2, 0x1
+
+    move-object p1, p0
+
+    move-object p2, v0
+
+    move p3, v1
+
+    move/from16 p4, v2
+
+    move-wide/from16 p5, p7
+
+    invoke-direct/range {p1 .. p6}, Lcom/tencent/bugly/proguard/W;->a(Ljava/lang/Runnable;ZZJ)V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    goto :goto_1
+
+    :catchall_0
+    move-exception v0
+
+    goto :goto_0
+
+    :catchall_1
+    move-exception v0
+
+    move-object v11, p0
+
+    :goto_0
+    invoke-static {v0}, Lcom/tencent/bugly/proguard/aa;->b(Ljava/lang/Throwable;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    invoke-virtual {v0}, Ljava/lang/Throwable;->printStackTrace()V
+
+    :cond_0
+    :goto_1
+    return-void
+.end method
+
+.method public a(II[BLjava/lang/String;Ljava/lang/String;Lcom/tencent/bugly/proguard/T;ZLjava/util/Map;)V
+    .locals 11
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(II[B",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Lcom/tencent/bugly/proguard/T;",
+            "Z",
+            "Ljava/util/Map<",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            ">;)V"
+        }
+    .end annotation
+
+    const/4 v7, 0x0
+
+    const/4 v8, 0x0
+
+    move-object v0, p0
+
+    move v1, p1
+
+    move v2, p2
+
+    move-object v3, p3
+
+    move-object v4, p4
+
+    move-object/from16 v5, p5
+
+    move-object/from16 v6, p6
+
+    move/from16 v9, p7
+
+    move-object/from16 v10, p8
+
+    invoke-virtual/range {v0 .. v10}, Lcom/tencent/bugly/proguard/W;->a(II[BLjava/lang/String;Ljava/lang/String;Lcom/tencent/bugly/proguard/T;IIZLjava/util/Map;)V
 
     return-void
 .end method
 
-.method public stop()V
-    .locals 2
+.method public declared-synchronized a(IJ)V
+    .locals 5
 
-    iget v0, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->i:I
+    monitor-enter p0
 
-    const/4 v1, 0x5
+    const/4 v0, 0x1
 
-    if-eq v0, v1, :cond_0
+    const/4 v1, 0x0
 
-    const/4 v0, 0x3
+    if-ltz p1, :cond_0
 
-    iput v0, p0, Lcom/tencent/bugly/beta/download/DownloadTask;->i:I
+    :try_start_0
+    iget-object v2, p0, Lcom/tencent/bugly/proguard/W;->e:Ljava/util/Map;
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v3
+
+    invoke-static {p2, p3}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v4
+
+    invoke-interface {v2, v3, v4}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    new-instance v2, Lcom/tencent/bugly/proguard/L;
+
+    invoke-direct {v2}, Lcom/tencent/bugly/proguard/L;-><init>()V
+
+    iput p1, v2, Lcom/tencent/bugly/proguard/L;->b:I
+
+    iput-wide p2, v2, Lcom/tencent/bugly/proguard/L;->e:J
+
+    const-string v3, ""
+
+    iput-object v3, v2, Lcom/tencent/bugly/proguard/L;->c:Ljava/lang/String;
+
+    const-string v3, ""
+
+    iput-object v3, v2, Lcom/tencent/bugly/proguard/L;->d:Ljava/lang/String;
+
+    new-array v3, v1, [B
+
+    iput-object v3, v2, Lcom/tencent/bugly/proguard/L;->g:[B
+
+    iget-object v3, p0, Lcom/tencent/bugly/proguard/W;->b:Lcom/tencent/bugly/proguard/J;
+
+    invoke-virtual {v3, p1}, Lcom/tencent/bugly/proguard/J;->b(I)V
+
+    iget-object v3, p0, Lcom/tencent/bugly/proguard/W;->b:Lcom/tencent/bugly/proguard/J;
+
+    invoke-virtual {v3, v2}, Lcom/tencent/bugly/proguard/J;->c(Lcom/tencent/bugly/proguard/L;)Z
+
+    const/4 v2, 0x2
+
+    new-array v2, v2, [Ljava/lang/Object;
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p1
+
+    aput-object p1, v2, v1
+
+    invoke-static {p2, p3}, Lcom/tencent/bugly/proguard/ha;->a(J)Ljava/lang/String;
+
+    move-result-object p1
+
+    aput-object p1, v2, v0
+
+    const-string p1, "[UploadManager] Uploading(ID:%d) time: %s"
+
+    invoke-static {p1, v2}, Lcom/tencent/bugly/proguard/aa;->a(Ljava/lang/String;[Ljava/lang/Object;)Z
+
+    goto :goto_0
 
     :cond_0
+    new-array p2, v0, [Ljava/lang/Object;
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p1
+
+    aput-object p1, p2, v1
+
+    const-string p1, "[UploadManager] Unknown uploading ID: %d"
+
+    invoke-static {p1, p2}, Lcom/tencent/bugly/proguard/aa;->b(Ljava/lang/String;[Ljava/lang/Object;)Z
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    :goto_0
+    monitor-exit p0
+
     return-void
+
+    :catchall_0
+    move-exception p1
+
+    monitor-exit p0
+
+    throw p1
+.end method
+
+.method public a(ILcom/tencent/bugly/proguard/ta;Ljava/lang/String;Ljava/lang/String;Lcom/tencent/bugly/proguard/T;JZ)V
+    .locals 10
+
+    move-object v0, p2
+
+    iget v2, v0, Lcom/tencent/bugly/proguard/ta;->i:I
+
+    invoke-static {p2}, Lcom/tencent/bugly/proguard/N;->a(Ljava/lang/Object;)[B
+
+    move-result-object v3
+
+    move-object v0, p0
+
+    move v1, p1
+
+    move-object v4, p3
+
+    move-object v5, p4
+
+    move-object v6, p5
+
+    move-wide/from16 v7, p6
+
+    move/from16 v9, p8
+
+    invoke-virtual/range {v0 .. v9}, Lcom/tencent/bugly/proguard/W;->a(II[BLjava/lang/String;Ljava/lang/String;Lcom/tencent/bugly/proguard/T;JZ)V
+
+    return-void
+.end method
+
+.method public a(ILcom/tencent/bugly/proguard/ta;Ljava/lang/String;Ljava/lang/String;Lcom/tencent/bugly/proguard/T;Z)V
+    .locals 11
+
+    move-object v0, p2
+
+    iget v2, v0, Lcom/tencent/bugly/proguard/ta;->i:I
+
+    invoke-static {p2}, Lcom/tencent/bugly/proguard/N;->a(Ljava/lang/Object;)[B
+
+    move-result-object v3
+
+    const/4 v7, 0x0
+
+    const/4 v8, 0x0
+
+    const/4 v10, 0x0
+
+    move-object v0, p0
+
+    move v1, p1
+
+    move-object v4, p3
+
+    move-object v5, p4
+
+    move-object/from16 v6, p5
+
+    move/from16 v9, p6
+
+    invoke-virtual/range {v0 .. v10}, Lcom/tencent/bugly/proguard/W;->a(II[BLjava/lang/String;Ljava/lang/String;Lcom/tencent/bugly/proguard/T;IIZLjava/util/Map;)V
+
+    return-void
+.end method
+
+.method public declared-synchronized a(JZ)V
+    .locals 4
+
+    monitor-enter p0
+
+    if-eqz p3, :cond_0
+
+    const/4 v0, 0x5
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x3
+
+    :goto_0
+    :try_start_0
+    new-instance v1, Lcom/tencent/bugly/proguard/L;
+
+    invoke-direct {v1}, Lcom/tencent/bugly/proguard/L;-><init>()V
+
+    iput v0, v1, Lcom/tencent/bugly/proguard/L;->b:I
+
+    invoke-static {}, Lcom/tencent/bugly/proguard/ha;->b()J
+
+    move-result-wide v2
+
+    iput-wide v2, v1, Lcom/tencent/bugly/proguard/L;->e:J
+
+    const-string v2, ""
+
+    iput-object v2, v1, Lcom/tencent/bugly/proguard/L;->c:Ljava/lang/String;
+
+    const-string v2, ""
+
+    iput-object v2, v1, Lcom/tencent/bugly/proguard/L;->d:Ljava/lang/String;
+
+    invoke-static {p1, p2}, Lcom/tencent/bugly/proguard/ha;->b(J)[B
+
+    move-result-object v2
+
+    iput-object v2, v1, Lcom/tencent/bugly/proguard/L;->g:[B
+
+    iget-object v2, p0, Lcom/tencent/bugly/proguard/W;->b:Lcom/tencent/bugly/proguard/J;
+
+    invoke-virtual {v2, v0}, Lcom/tencent/bugly/proguard/J;->b(I)V
+
+    iget-object v0, p0, Lcom/tencent/bugly/proguard/W;->b:Lcom/tencent/bugly/proguard/J;
+
+    invoke-virtual {v0, v1}, Lcom/tencent/bugly/proguard/J;->c(Lcom/tencent/bugly/proguard/L;)Z
+
+    if-eqz p3, :cond_1
+
+    iput-wide p1, p0, Lcom/tencent/bugly/proguard/W;->g:J
+
+    goto :goto_1
+
+    :cond_1
+    iput-wide p1, p0, Lcom/tencent/bugly/proguard/W;->f:J
+
+    :goto_1
+    const/4 p3, 0x1
+
+    new-array p3, p3, [Ljava/lang/Object;
+
+    const-wide/16 v0, 0x400
+
+    div-long/2addr p1, v0
+
+    invoke-static {p1, p2}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object p1
+
+    const/4 p2, 0x0
+
+    aput-object p1, p3, p2
+
+    const-string p1, "[UploadManager] Network total consume: %d KB"
+
+    invoke-static {p1, p3}, Lcom/tencent/bugly/proguard/aa;->a(Ljava/lang/String;[Ljava/lang/Object;)Z
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    monitor-exit p0
+
+    return-void
+
+    :catchall_0
+    move-exception p1
+
+    monitor-exit p0
+
+    throw p1
+.end method
+
+.method public a(I)Z
+    .locals 7
+
+    sget-boolean v0, Lcom/tencent/bugly/b;->c:Z
+
+    const/4 v1, 0x1
+
+    const/4 v2, 0x0
+
+    if-eqz v0, :cond_0
+
+    new-array p1, v2, [Ljava/lang/Object;
+
+    const-string v0, "Uploading frequency will not be checked if SDK is in debug mode."
+
+    invoke-static {v0, p1}, Lcom/tencent/bugly/proguard/aa;->a(Ljava/lang/String;[Ljava/lang/Object;)Z
+
+    return v1
+
+    :cond_0
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v3
+
+    invoke-virtual {p0, p1}, Lcom/tencent/bugly/proguard/W;->b(I)J
+
+    move-result-wide v5
+
+    sub-long/2addr v3, v5
+
+    const/4 v0, 0x2
+
+    new-array v0, v0, [Ljava/lang/Object;
+
+    const-wide/16 v5, 0x3e8
+
+    div-long v5, v3, v5
+
+    invoke-static {v5, v6}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v5
+
+    aput-object v5, v0, v2
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p1
+
+    aput-object p1, v0, v1
+
+    const-string p1, "[UploadManager] Time interval is %d seconds since last uploading(ID: %d)."
+
+    invoke-static {p1, v0}, Lcom/tencent/bugly/proguard/aa;->a(Ljava/lang/String;[Ljava/lang/Object;)Z
+
+    const-wide/16 v5, 0x7530
+
+    cmp-long p1, v3, v5
+
+    if-gez p1, :cond_1
+
+    new-array p1, v1, [Ljava/lang/Object;
+
+    const-wide/16 v0, 0x1e
+
+    invoke-static {v0, v1}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v0
+
+    aput-object v0, p1, v2
+
+    const-string v0, "[UploadManager] Data only be uploaded once in %d seconds."
+
+    invoke-static {v0, p1}, Lcom/tencent/bugly/proguard/aa;->c(Ljava/lang/String;[Ljava/lang/Object;)Z
+
+    return v2
+
+    :cond_1
+    return v1
+.end method
+
+.method public declared-synchronized b(I)J
+    .locals 4
+
+    monitor-enter p0
+
+    const-wide/16 v0, 0x0
+
+    if-ltz p1, :cond_0
+
+    :try_start_0
+    iget-object v2, p0, Lcom/tencent/bugly/proguard/W;->e:Ljava/util/Map;
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p1
+
+    invoke-interface {v2, p1}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Ljava/lang/Long;
+
+    if-eqz p1, :cond_1
+
+    invoke-virtual {p1}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v0
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    monitor-exit p0
+
+    return-wide v0
+
+    :cond_0
+    const/4 v2, 0x1
+
+    :try_start_1
+    new-array v2, v2, [Ljava/lang/Object;
+
+    invoke-static {p1}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p1
+
+    const/4 v3, 0x0
+
+    aput-object p1, v2, v3
+
+    const-string p1, "[UploadManager] Unknown upload ID: %d"
+
+    invoke-static {p1, v2}, Lcom/tencent/bugly/proguard/aa;->b(Ljava/lang/String;[Ljava/lang/Object;)Z
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    :cond_1
+    monitor-exit p0
+
+    return-wide v0
+
+    :catchall_0
+    move-exception p1
+
+    monitor-exit p0
+
+    throw p1
 .end method

@@ -1,377 +1,105 @@
-.class public abstract Lcom/huawei/hms/scankit/p/c;
+.class public Lcom/huawei/hms/scankit/p/C;
 .super Ljava/lang/Object;
 .source ""
 
 
+# instance fields
+.field public a:Z
+
+.field public b:Z
+
+.field public c:Z
+
+.field public d:Z
+
+.field public e:Ljava/lang/String;
+
+.field public f:Ljava/lang/String;
+
+.field public g:Ljava/lang/String;
+
+.field public h:Ljava/lang/String;
+
+
 # direct methods
-.method public static a(Ljava/lang/String;Ljava/lang/String;J)V
+.method public constructor <init>()V
     .locals 0
 
-    invoke-static {p0, p1}, Lcom/huawei/hms/scankit/p/c;->f(Ljava/lang/String;Ljava/lang/String;)Lcom/huawei/hms/scankit/p/D;
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    move-result-object p0
-
-    if-eqz p0, :cond_0
-
-    invoke-virtual {p0, p2, p3}, Lcom/huawei/hms/scankit/p/D;->a(J)V
-
-    :cond_0
     return-void
 .end method
 
-.method public static a(Ljava/lang/String;Ljava/lang/String;)Z
+
+# virtual methods
+.method public a(Z)V
     .locals 0
 
-    invoke-static {p0, p1}, Lcom/huawei/hms/scankit/p/c;->f(Ljava/lang/String;Ljava/lang/String;)Lcom/huawei/hms/scankit/p/D;
+    iput-boolean p1, p0, Lcom/huawei/hms/scankit/p/C;->a:Z
 
-    move-result-object p0
-
-    if-eqz p0, :cond_0
-
-    invoke-virtual {p0}, Lcom/huawei/hms/scankit/p/D;->f()Z
-
-    move-result p0
-
-    return p0
-
-    :cond_0
-    const/4 p0, 0x0
-
-    return p0
+    return-void
 .end method
 
-.method public static b(Ljava/lang/String;Ljava/lang/String;)Z
-    .locals 0
-
-    invoke-static {p0, p1}, Lcom/huawei/hms/scankit/p/c;->f(Ljava/lang/String;Ljava/lang/String;)Lcom/huawei/hms/scankit/p/D;
-
-    move-result-object p0
-
-    if-eqz p0, :cond_0
-
-    invoke-virtual {p0}, Lcom/huawei/hms/scankit/p/D;->d()Z
-
-    move-result p0
-
-    return p0
-
-    :cond_0
-    const/4 p0, 0x1
-
-    return p0
-.end method
-
-.method public static c(Ljava/lang/String;Ljava/lang/String;)Ljava/util/Map;
-    .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Ljava/lang/String;",
-            "Ljava/lang/String;",
-            ")",
-            "Ljava/util/Map<",
-            "Ljava/lang/String;",
-            "Ljava/lang/String;",
-            ">;"
-        }
-    .end annotation
-
-    invoke-static {p0, p1}, Lcom/huawei/hms/scankit/p/c;->f(Ljava/lang/String;Ljava/lang/String;)Lcom/huawei/hms/scankit/p/D;
-
-    move-result-object p0
-
-    if-eqz p0, :cond_0
-
-    invoke-virtual {p0}, Lcom/huawei/hms/scankit/p/D;->i()Ljava/util/Map;
-
-    move-result-object p0
-
-    return-object p0
-
-    :cond_0
-    const/4 p0, 0x0
-
-    return-object p0
-.end method
-
-.method public static d(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    .locals 0
-
-    invoke-static {p0, p1}, Lcom/huawei/hms/scankit/p/c;->f(Ljava/lang/String;Ljava/lang/String;)Lcom/huawei/hms/scankit/p/D;
-
-    move-result-object p0
-
-    if-eqz p0, :cond_0
-
-    invoke-virtual {p0}, Lcom/huawei/hms/scankit/p/D;->g()Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-
-    :cond_0
-    const-string p0, ""
-
-    return-object p0
-.end method
-
-.method public static e(Ljava/lang/String;Ljava/lang/String;)J
-    .locals 0
-
-    invoke-static {p0, p1}, Lcom/huawei/hms/scankit/p/c;->f(Ljava/lang/String;Ljava/lang/String;)Lcom/huawei/hms/scankit/p/D;
-
-    move-result-object p0
-
-    if-eqz p0, :cond_0
-
-    invoke-virtual {p0}, Lcom/huawei/hms/scankit/p/D;->h()J
-
-    move-result-wide p0
-
-    return-wide p0
-
-    :cond_0
-    const-wide/16 p0, 0x0
-
-    return-wide p0
-.end method
-
-.method public static f(Ljava/lang/String;Ljava/lang/String;)Lcom/huawei/hms/scankit/p/D;
+.method public a()Z
     .locals 1
 
-    invoke-static {}, Lcom/huawei/hms/scankit/p/B;->a()Lcom/huawei/hms/scankit/p/B;
+    iget-boolean v0, p0, Lcom/huawei/hms/scankit/p/C;->a:Z
 
-    move-result-object v0
-
-    invoke-virtual {v0, p0}, Lcom/huawei/hms/scankit/p/B;->a(Ljava/lang/String;)Lcom/huawei/hms/scankit/p/F;
-
-    move-result-object p0
-
-    if-eqz p0, :cond_2
-
-    const-string v0, "alltype"
-
-    invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_1
-
-    const-string p1, "oper"
-
-    invoke-virtual {p0, p1}, Lcom/huawei/hms/scankit/p/F;->a(Ljava/lang/String;)Lcom/huawei/hms/scankit/p/D;
-
-    move-result-object p1
-
-    if-nez p1, :cond_0
-
-    const-string p1, "maint"
-
-    invoke-virtual {p0, p1}, Lcom/huawei/hms/scankit/p/F;->a(Ljava/lang/String;)Lcom/huawei/hms/scankit/p/D;
-
-    move-result-object p1
-
-    :cond_0
-    return-object p1
-
-    :cond_1
-    invoke-virtual {p0, p1}, Lcom/huawei/hms/scankit/p/F;->a(Ljava/lang/String;)Lcom/huawei/hms/scankit/p/D;
-
-    move-result-object p0
-
-    return-object p0
-
-    :cond_2
-    const/4 p0, 0x0
-
-    return-object p0
+    return v0
 .end method
 
-.method public static g(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    .locals 0
+.method public b()Z
+    .locals 1
 
-    invoke-static {p0, p1}, Lcom/huawei/hms/scankit/p/c;->f(Ljava/lang/String;Ljava/lang/String;)Lcom/huawei/hms/scankit/p/D;
+    iget-boolean v0, p0, Lcom/huawei/hms/scankit/p/C;->b:Z
 
-    move-result-object p0
-
-    if-eqz p0, :cond_0
-
-    invoke-virtual {p0}, Lcom/huawei/hms/scankit/p/D;->c()Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-
-    :cond_0
-    const-string p0, ""
-
-    return-object p0
+    return v0
 .end method
 
-.method public static h(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    .locals 0
+.method public c()Z
+    .locals 1
 
-    invoke-static {p0, p1}, Lcom/huawei/hms/scankit/p/c;->f(Ljava/lang/String;Ljava/lang/String;)Lcom/huawei/hms/scankit/p/D;
+    iget-boolean v0, p0, Lcom/huawei/hms/scankit/p/C;->c:Z
 
-    move-result-object p0
-
-    if-eqz p0, :cond_0
-
-    invoke-virtual {p0}, Lcom/huawei/hms/scankit/p/D;->o()Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-
-    :cond_0
-    const-string p0, ""
-
-    return-object p0
+    return v0
 .end method
 
-.method public static i(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    .locals 0
+.method public d()Z
+    .locals 1
 
-    invoke-static {p0, p1}, Lcom/huawei/hms/scankit/p/c;->f(Ljava/lang/String;Ljava/lang/String;)Lcom/huawei/hms/scankit/p/D;
+    iget-boolean v0, p0, Lcom/huawei/hms/scankit/p/C;->d:Z
 
-    move-result-object p0
-
-    if-eqz p0, :cond_0
-
-    invoke-virtual {p0}, Lcom/huawei/hms/scankit/p/D;->p()Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-
-    :cond_0
-    const-string p0, ""
-
-    return-object p0
+    return v0
 .end method
 
-.method public static j(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    .locals 0
+.method public e()Ljava/lang/String;
+    .locals 1
 
-    invoke-static {p0, p1}, Lcom/huawei/hms/scankit/p/c;->f(Ljava/lang/String;Ljava/lang/String;)Lcom/huawei/hms/scankit/p/D;
+    iget-object v0, p0, Lcom/huawei/hms/scankit/p/C;->e:Ljava/lang/String;
 
-    move-result-object p0
-
-    if-eqz p0, :cond_0
-
-    invoke-virtual {p0}, Lcom/huawei/hms/scankit/p/D;->q()Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-
-    :cond_0
-    const-string p0, ""
-
-    return-object p0
+    return-object v0
 .end method
 
-.method public static k(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    .locals 0
+.method public f()Ljava/lang/String;
+    .locals 1
 
-    invoke-static {p0, p1}, Lcom/huawei/hms/scankit/p/c;->f(Ljava/lang/String;Ljava/lang/String;)Lcom/huawei/hms/scankit/p/D;
+    iget-object v0, p0, Lcom/huawei/hms/scankit/p/C;->f:Ljava/lang/String;
 
-    move-result-object p0
-
-    if-eqz p0, :cond_0
-
-    invoke-virtual {p0}, Lcom/huawei/hms/scankit/p/D;->a()Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-
-    :cond_0
-    const-string p0, ""
-
-    return-object p0
+    return-object v0
 .end method
 
-.method public static l(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
-    .locals 0
+.method public g()Ljava/lang/String;
+    .locals 1
 
-    invoke-static {p0, p1}, Lcom/huawei/hms/scankit/p/c;->f(Ljava/lang/String;Ljava/lang/String;)Lcom/huawei/hms/scankit/p/D;
+    iget-object v0, p0, Lcom/huawei/hms/scankit/p/C;->g:Ljava/lang/String;
 
-    move-result-object p0
-
-    if-eqz p0, :cond_0
-
-    invoke-virtual {p0}, Lcom/huawei/hms/scankit/p/D;->b()Ljava/lang/String;
-
-    move-result-object p0
-
-    return-object p0
-
-    :cond_0
-    const-string p0, ""
-
-    return-object p0
+    return-object v0
 .end method
 
-.method public static m(Ljava/lang/String;Ljava/lang/String;)I
-    .locals 0
+.method public h()Ljava/lang/String;
+    .locals 1
 
-    invoke-static {p0, p1}, Lcom/huawei/hms/scankit/p/c;->f(Ljava/lang/String;Ljava/lang/String;)Lcom/huawei/hms/scankit/p/D;
+    iget-object v0, p0, Lcom/huawei/hms/scankit/p/C;->h:Ljava/lang/String;
 
-    move-result-object p0
-
-    if-eqz p0, :cond_0
-
-    invoke-virtual {p0}, Lcom/huawei/hms/scankit/p/D;->k()I
-
-    move-result p0
-
-    return p0
-
-    :cond_0
-    const/4 p0, 0x7
-
-    return p0
-.end method
-
-.method public static n(Ljava/lang/String;Ljava/lang/String;)I
-    .locals 0
-
-    invoke-static {p0, p1}, Lcom/huawei/hms/scankit/p/c;->f(Ljava/lang/String;Ljava/lang/String;)Lcom/huawei/hms/scankit/p/D;
-
-    move-result-object p0
-
-    if-eqz p0, :cond_0
-
-    invoke-virtual {p0}, Lcom/huawei/hms/scankit/p/D;->l()I
-
-    move-result p0
-
-    return p0
-
-    :cond_0
-    const/16 p0, 0xa
-
-    return p0
-.end method
-
-.method public static o(Ljava/lang/String;Ljava/lang/String;)Z
-    .locals 0
-
-    invoke-static {p0, p1}, Lcom/huawei/hms/scankit/p/c;->f(Ljava/lang/String;Ljava/lang/String;)Lcom/huawei/hms/scankit/p/D;
-
-    move-result-object p0
-
-    if-eqz p0, :cond_0
-
-    invoke-virtual {p0}, Lcom/huawei/hms/scankit/p/D;->e()Z
-
-    move-result p0
-
-    return p0
-
-    :cond_0
-    const/4 p0, 0x1
-
-    return p0
+    return-object v0
 .end method

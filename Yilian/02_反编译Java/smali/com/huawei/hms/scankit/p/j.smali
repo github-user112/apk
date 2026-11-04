@@ -1,116 +1,282 @@
-.class public Lcom/huawei/hms/scankit/p/j;
+.class public Lcom/huawei/hms/scankit/p/J;
 .super Ljava/lang/Object;
 .source ""
 
-
-# annotations
-.annotation system Ldalvik/annotation/MemberClasses;
-    value = {
-        Lcom/huawei/hms/scankit/p/j$a;
-    }
-.end annotation
-
-
-# static fields
-.field public static a:Lcom/huawei/hms/scankit/p/j;
-
-.field public static b:Lcom/huawei/hms/scankit/p/j;
-
-.field public static c:Lcom/huawei/hms/scankit/p/j;
-
-.field public static d:Lcom/huawei/hms/scankit/p/j;
+# interfaces
+.implements Lcom/huawei/hms/scankit/p/L;
 
 
 # instance fields
-.field public e:Ljava/util/concurrent/ThreadPoolExecutor;
+.field public a:Ljava/lang/String;
+
+.field public b:Ljava/lang/String;
+
+.field public c:Ljava/lang/String;
+
+.field public d:Ljava/lang/String;
+
+.field public e:Ljava/lang/String;
+
+.field public f:Ljava/lang/String;
 
 
 # direct methods
-.method public static constructor <clinit>()V
-    .locals 1
-
-    new-instance v0, Lcom/huawei/hms/scankit/p/j;
-
-    invoke-direct {v0}, Lcom/huawei/hms/scankit/p/j;-><init>()V
-
-    sput-object v0, Lcom/huawei/hms/scankit/p/j;->d:Lcom/huawei/hms/scankit/p/j;
-
-    new-instance v0, Lcom/huawei/hms/scankit/p/j;
-
-    invoke-direct {v0}, Lcom/huawei/hms/scankit/p/j;-><init>()V
-
-    sput-object v0, Lcom/huawei/hms/scankit/p/j;->c:Lcom/huawei/hms/scankit/p/j;
-
-    new-instance v0, Lcom/huawei/hms/scankit/p/j;
-
-    invoke-direct {v0}, Lcom/huawei/hms/scankit/p/j;-><init>()V
-
-    sput-object v0, Lcom/huawei/hms/scankit/p/j;->a:Lcom/huawei/hms/scankit/p/j;
-
-    new-instance v0, Lcom/huawei/hms/scankit/p/j;
-
-    invoke-direct {v0}, Lcom/huawei/hms/scankit/p/j;-><init>()V
-
-    sput-object v0, Lcom/huawei/hms/scankit/p/j;->b:Lcom/huawei/hms/scankit/p/j;
-
-    return-void
-.end method
-
 .method public constructor <init>()V
-    .locals 8
+    .locals 0
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    new-instance v6, Ljava/util/concurrent/LinkedBlockingQueue;
-
-    const/16 v0, 0x1388
-
-    invoke-direct {v6, v0}, Ljava/util/concurrent/LinkedBlockingQueue;-><init>(I)V
-
-    new-instance v7, Ljava/util/concurrent/ThreadPoolExecutor;
-
-    sget-object v5, Ljava/util/concurrent/TimeUnit;->MILLISECONDS:Ljava/util/concurrent/TimeUnit;
-
-    const/4 v1, 0x0
-
-    const/4 v2, 0x1
-
-    const-wide/32 v3, 0xea60
-
-    move-object v0, v7
-
-    invoke-direct/range {v0 .. v6}, Ljava/util/concurrent/ThreadPoolExecutor;-><init>(IIJLjava/util/concurrent/TimeUnit;Ljava/util/concurrent/BlockingQueue;)V
-
-    iput-object v7, p0, Lcom/huawei/hms/scankit/p/j;->e:Ljava/util/concurrent/ThreadPoolExecutor;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public a(Lcom/huawei/hms/scankit/p/i;)V
-    .locals 2
+.method public a()Lorg/json/JSONObject;
+    .locals 3
 
-    :try_start_0
-    iget-object v0, p0, Lcom/huawei/hms/scankit/p/j;->e:Ljava/util/concurrent/ThreadPoolExecutor;
+    new-instance v0, Lorg/json/JSONObject;
 
-    new-instance v1, Lcom/huawei/hms/scankit/p/j$a;
+    invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
 
-    invoke-direct {v1, p1}, Lcom/huawei/hms/scankit/p/j$a;-><init>(Ljava/lang/Runnable;)V
+    iget-object v1, p0, Lcom/huawei/hms/scankit/p/J;->a:Ljava/lang/String;
 
-    invoke-virtual {v0, v1}, Ljava/util/concurrent/ThreadPoolExecutor;->execute(Ljava/lang/Runnable;)V
-    :try_end_0
-    .catch Ljava/util/concurrent/RejectedExecutionException; {:try_start_0 .. :try_end_0} :catch_0
+    const-string v2, "type"
 
-    goto :goto_0
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    :catch_0
-    const-string p1, "TaskThread"
+    iget-object v1, p0, Lcom/huawei/hms/scankit/p/J;->d:Ljava/lang/String;
 
-    const-string v0, "addToQueue() Exception has happened!Form rejected execution"
+    const-string v2, "eventtime"
 
-    invoke-static {p1, v0}, Lcom/huawei/hms/scankit/p/T;->c(Ljava/lang/String;Ljava/lang/String;)V
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
 
-    :goto_0
+    iget-object v1, p0, Lcom/huawei/hms/scankit/p/J;->b:Ljava/lang/String;
+
+    const-string v2, "event"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    iget-object v1, p0, Lcom/huawei/hms/scankit/p/J;->e:Ljava/lang/String;
+
+    const-string v2, "event_session_name"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    iget-object v1, p0, Lcom/huawei/hms/scankit/p/J;->f:Ljava/lang/String;
+
+    const-string v2, "first_session_event"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    iget-object v1, p0, Lcom/huawei/hms/scankit/p/J;->c:Ljava/lang/String;
+
+    invoke-static {v1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    const/4 v0, 0x0
+
+    return-object v0
+
+    :cond_0
+    new-instance v1, Lorg/json/JSONObject;
+
+    iget-object v2, p0, Lcom/huawei/hms/scankit/p/J;->c:Ljava/lang/String;
+
+    invoke-direct {v1, v2}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
+
+    const-string v2, "properties"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    return-object v0
+.end method
+
+.method public a(Ljava/lang/String;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/huawei/hms/scankit/p/J;->a:Ljava/lang/String;
+
+    return-void
+.end method
+
+.method public a(Lorg/json/JSONObject;)V
+    .locals 3
+
+    if-nez p1, :cond_0
+
+    return-void
+
+    :cond_0
+    const-string v0, "event"
+
+    invoke-virtual {p1, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/huawei/hms/scankit/p/J;->b:Ljava/lang/String;
+
+    const-string v0, "properties"
+
+    invoke-virtual {p1, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/huawei/hms/scankit/p/J;->c:Ljava/lang/String;
+
+    invoke-static {}, Lcom/huawei/hms/scankit/p/aa;->a()Lcom/huawei/hms/scankit/p/aa;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lcom/huawei/hms/scankit/p/aa;->c()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {}, Lcom/huawei/hms/scankit/p/s;->a()Lcom/huawei/hms/scankit/p/s;
+
+    move-result-object v1
+
+    sget-object v2, Lcom/huawei/hms/scankit/p/s$a;->a:Lcom/huawei/hms/scankit/p/s$a;
+
+    invoke-virtual {v1, v2}, Lcom/huawei/hms/scankit/p/s;->a(Lcom/huawei/hms/scankit/p/s$a;)Lcom/huawei/hms/scankit/p/w;
+
+    move-result-object v1
+
+    iget-object v2, p0, Lcom/huawei/hms/scankit/p/J;->c:Ljava/lang/String;
+
+    invoke-interface {v1, v0, v2}, Lcom/huawei/hms/scankit/p/w;->a(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/huawei/hms/scankit/p/J;->c:Ljava/lang/String;
+
+    const-string v0, "type"
+
+    invoke-virtual {p1, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/huawei/hms/scankit/p/J;->a:Ljava/lang/String;
+
+    const-string v0, "eventtime"
+
+    invoke-virtual {p1, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/huawei/hms/scankit/p/J;->d:Ljava/lang/String;
+
+    const-string v0, "event_session_name"
+
+    invoke-virtual {p1, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    iput-object v0, p0, Lcom/huawei/hms/scankit/p/J;->e:Ljava/lang/String;
+
+    const-string v0, "first_session_event"
+
+    invoke-virtual {p1, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
+    iput-object p1, p0, Lcom/huawei/hms/scankit/p/J;->f:Ljava/lang/String;
+
+    return-void
+.end method
+
+.method public b()Ljava/lang/String;
+    .locals 1
+
+    iget-object v0, p0, Lcom/huawei/hms/scankit/p/J;->a:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method public b(Ljava/lang/String;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/huawei/hms/scankit/p/J;->b:Ljava/lang/String;
+
+    return-void
+.end method
+
+.method public c()Ljava/lang/String;
+    .locals 1
+
+    iget-object v0, p0, Lcom/huawei/hms/scankit/p/J;->d:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method public c(Ljava/lang/String;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/huawei/hms/scankit/p/J;->c:Ljava/lang/String;
+
+    return-void
+.end method
+
+.method public d()Lorg/json/JSONObject;
+    .locals 4
+
+    invoke-virtual {p0}, Lcom/huawei/hms/scankit/p/J;->a()Lorg/json/JSONObject;
+
+    move-result-object v0
+
+    invoke-static {}, Lcom/huawei/hms/scankit/p/aa;->a()Lcom/huawei/hms/scankit/p/aa;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Lcom/huawei/hms/scankit/p/aa;->c()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-static {}, Lcom/huawei/hms/scankit/p/s;->a()Lcom/huawei/hms/scankit/p/s;
+
+    move-result-object v2
+
+    sget-object v3, Lcom/huawei/hms/scankit/p/s$a;->a:Lcom/huawei/hms/scankit/p/s$a;
+
+    invoke-virtual {v2, v3}, Lcom/huawei/hms/scankit/p/s;->a(Lcom/huawei/hms/scankit/p/s$a;)Lcom/huawei/hms/scankit/p/w;
+
+    move-result-object v2
+
+    iget-object v3, p0, Lcom/huawei/hms/scankit/p/J;->c:Ljava/lang/String;
+
+    invoke-interface {v2, v1, v3}, Lcom/huawei/hms/scankit/p/w;->b(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
+    const-string v2, "properties"
+
+    invoke-virtual {v0, v2, v1}, Lorg/json/JSONObject;->put(Ljava/lang/String;Ljava/lang/Object;)Lorg/json/JSONObject;
+
+    return-object v0
+.end method
+
+.method public d(Ljava/lang/String;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/huawei/hms/scankit/p/J;->d:Ljava/lang/String;
+
+    return-void
+.end method
+
+.method public e(Ljava/lang/String;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/huawei/hms/scankit/p/J;->e:Ljava/lang/String;
+
+    return-void
+.end method
+
+.method public f(Ljava/lang/String;)V
+    .locals 0
+
+    iput-object p1, p0, Lcom/huawei/hms/scankit/p/J;->f:Ljava/lang/String;
+
     return-void
 .end method

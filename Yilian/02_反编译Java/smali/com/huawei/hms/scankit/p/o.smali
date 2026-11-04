@@ -1,495 +1,467 @@
-.class public Lcom/huawei/hms/scankit/p/o;
+.class public Lcom/huawei/hms/scankit/p/O;
 .super Ljava/lang/Object;
 .source ""
 
 
-# static fields
-.field public static final a:[Ljava/lang/String;
+# instance fields
+.field public a:Ljava/lang/String;
+
+.field public b:Ljava/lang/String;
+
+.field public c:Ljava/lang/String;
+
+.field public d:Ljava/util/List;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/util/List<",
+            "Lcom/huawei/hms/scankit/p/J;",
+            ">;"
+        }
+    .end annotation
+.end field
+
+.field public e:Ljava/lang/String;
 
 
 # direct methods
-.method public static constructor <clinit>()V
-    .locals 3
+.method public constructor <init>(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Ljava/lang/String;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Ljava/util/List<",
+            "Lcom/huawei/hms/scankit/p/J;",
+            ">;",
+            "Ljava/lang/String;",
+            ")V"
+        }
+    .end annotation
 
-    const/16 v0, 0xd
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    new-array v0, v0, [Ljava/lang/String;
+    iput-object p1, p0, Lcom/huawei/hms/scankit/p/O;->a:Ljava/lang/String;
 
-    const/4 v1, 0x0
+    iput-object p2, p0, Lcom/huawei/hms/scankit/p/O;->b:Ljava/lang/String;
 
-    const-string v2, "e2f856b9f9a4fd4cb2795aeaf83268e4bff189aaec05d691ffde76e075b82648"
+    iput-object p3, p0, Lcom/huawei/hms/scankit/p/O;->c:Ljava/lang/String;
 
-    aput-object v2, v0, v1
+    iput-object p4, p0, Lcom/huawei/hms/scankit/p/O;->d:Ljava/util/List;
 
-    const/4 v1, 0x1
-
-    const-string v2, "173cf86fe9894a0f70dadd09d4fd88c380836099d4939f8c3754361bdc16a32b"
-
-    aput-object v2, v0, v1
-
-    const/4 v1, 0x2
-
-    const-string v2, "b368b110e3b565fe97c91f786e11bc48754cc8e4e6f21d8a94a68ac6ad67aaaf"
-
-    aput-object v2, v0, v1
-
-    const/4 v1, 0x3
-
-    const-string v2, "db48223fd9e143f7e133c57f5d08a4e38549ce3ebd921fe3b4003c26e5e35bed"
-
-    aput-object v2, v0, v1
-
-    const/4 v1, 0x4
-
-    const-string v2, "4bdecdf772491e35c4e8b48f88aee22bae1311984f2e1da4dfad0b78ee7f5163"
-
-    aput-object v2, v0, v1
-
-    const/4 v1, 0x5
-
-    const-string v2, "3081a0adab3018d57165e6dd24074bdbac640f6dbe21a9e24d3474a87ebf38b8"
-
-    aput-object v2, v0, v1
-
-    const/4 v1, 0x6
-
-    const-string v2, "db53fcdc9ab71e9bdd4eab257fe1aba7989ad2b24fbe3a85dfef72ea1dd6bae2"
-
-    aput-object v2, v0, v1
-
-    const/4 v1, 0x7
-
-    const-string v2, "d80f18e8081b624cc64985f87f70118f1702985d2e10dbc985ee7be334fd3c7d"
-
-    aput-object v2, v0, v1
-
-    const/16 v1, 0x8
-
-    const-string v2, "5fed96c85bd58c58aadbd465c172a4c9a794d8eb2f86cbc7bcee6caf4c7a2c5f"
-
-    aput-object v2, v0, v1
-
-    const/16 v1, 0x9
-
-    const-string v2, "07ff9b7aeeff969173c45b285fe0fecdbaae244576ff7a2796a36f1c0c11adb4"
-
-    aput-object v2, v0, v1
-
-    const/16 v1, 0xa
-
-    const-string v2, "92974c6802419e4d18b5ec536cbfa167b8e8eff09ec4c8510a5b95750b1e0c82"
-
-    aput-object v2, v0, v1
-
-    const/16 v1, 0xb
-
-    const-string v2, "403f14ad2f0e5eb3c4f3a0bcd5c1592cc4492662ad53191c92905255d4990656"
-
-    aput-object v2, v0, v1
-
-    const/16 v1, 0xc
-
-    const-string v2, "4230baa077b401374d0fc012375047e79ea0790d58d095ef18d97d95470c738d"
-
-    aput-object v2, v0, v1
-
-    sput-object v0, Lcom/huawei/hms/scankit/p/o;->a:[Ljava/lang/String;
+    iput-object p5, p0, Lcom/huawei/hms/scankit/p/O;->e:Ljava/lang/String;
 
     return-void
 .end method
 
-.method public static a(Ljava/lang/String;I)Ljava/lang/String;
+.method private a(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
     .locals 3
 
-    invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+    invoke-static {p1, p2}, Lcom/huawei/hms/scankit/p/c;->i(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
-    move-result v0
+    move-result-object v0
 
-    if-nez v0, :cond_3
+    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
-    if-gtz p1, :cond_0
+    move-result v1
+
+    const-string v2, ""
+
+    if-eqz v1, :cond_0
+
+    const/4 v0, 0x2
+
+    new-array v0, v0, [Ljava/lang/Object;
+
+    const/4 v1, 0x0
+
+    aput-object p1, v0, v1
+
+    const/4 p1, 0x1
+
+    aput-object p2, v0, p1
+
+    const-string p1, "DataReportHandler"
+
+    const-string p2, "No report address,TAG : %s,TYPE: %s "
+
+    invoke-static {p1, p2, v0}, Lcom/huawei/hms/scankit/p/T;->a(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)V
+
+    return-object v2
+
+    :cond_0
+    const-string p1, "oper"
+
+    invoke-virtual {p1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    const-string v1, "{url}"
+
+    if-eqz p1, :cond_1
+
+    const-string p1, "{url}/common/hmshioperqrt"
+
+    :goto_0
+    invoke-virtual {p1, v1, v0}, Ljava/lang/String;->replace(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Ljava/lang/String;
+
+    move-result-object v2
 
     goto :goto_1
 
-    :cond_0
-    const-string v0, "\\."
-
-    invoke-virtual {p0, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
-
-    move-result-object p0
-
-    array-length v0, p0
-
-    if-ge v0, p1, :cond_1
-
-    const-string p0, ""
-
-    return-object p0
-
     :cond_1
-    new-instance v0, Ljava/lang/StringBuffer;
+    const-string p1, "maint"
 
-    invoke-direct {v0}, Ljava/lang/StringBuffer;-><init>()V
+    invoke-virtual {p1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    array-length v1, p0
+    move-result p1
 
-    sub-int/2addr v1, p1
+    if-eqz p1, :cond_2
 
-    aget-object v1, p0, v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
-
-    const/4 v1, 0x1
-
-    :goto_0
-    if-ge v1, p1, :cond_2
-
-    const-string v2, "."
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
-
-    array-length v2, p0
-
-    sub-int/2addr v2, p1
-
-    add-int/2addr v2, v1
-
-    aget-object v2, p0, v2
-
-    invoke-virtual {v0, v2}, Ljava/lang/StringBuffer;->append(Ljava/lang/String;)Ljava/lang/StringBuffer;
-
-    add-int/lit8 v1, v1, 0x1
+    const-string p1, "{url}/common/hmshimaintqrt"
 
     goto :goto_0
 
     :cond_2
-    invoke-virtual {v0}, Ljava/lang/StringBuffer;->toString()Ljava/lang/String;
+    const-string p1, "diffprivacy"
 
-    move-result-object p0
+    invoke-virtual {p1, p2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
-    return-object p0
+    move-result p1
+
+    if-eqz p1, :cond_3
+
+    const-string p1, "{url}/common/common2"
+
+    goto :goto_0
 
     :cond_3
     :goto_1
-    const-string p1, "UriUtil"
-
-    const-string v0, "url is null"
-
-    invoke-static {p1, v0}, Lcom/huawei/hms/scankit/p/T;->b(Ljava/lang/String;Ljava/lang/String;)V
-
-    return-object p0
+    return-object v2
 .end method
 
-.method public static a(Ljava/lang/String;)Z
-    .locals 7
-
-    sget-object v0, Lcom/huawei/hms/scankit/p/ra;->a:Ljava/lang/Boolean;
-
-    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
-
-    move-result v0
-
-    const/4 v1, 0x1
-
-    if-eqz v0, :cond_0
-
-    return v1
-
-    :cond_0
-    sget-object v0, Lcom/huawei/hms/scankit/p/o;->a:[Ljava/lang/String;
-
-    array-length v2, v0
-
-    const/4 v3, 0x0
-
-    const/4 v4, 0x0
-
-    :goto_0
-    if-ge v4, v2, :cond_2
-
-    aget-object v5, v0, v4
-
-    const/4 v6, 0x2
-
-    invoke-static {p0, v5, v6}, Lcom/huawei/hms/scankit/p/o;->a(Ljava/lang/String;Ljava/lang/String;I)Z
-
-    move-result v5
-
-    if-eqz v5, :cond_1
-
-    return v1
-
-    :cond_1
-    add-int/lit8 v4, v4, 0x1
-
-    goto :goto_0
-
-    :cond_2
-    return v3
-.end method
-
-.method public static a(Ljava/lang/String;Ljava/lang/String;I)Z
+.method private a(Lcom/huawei/hms/scankit/p/K;)[B
     .locals 3
 
-    invoke-static {p0}, Lcom/huawei/hms/scankit/p/o;->b(Ljava/lang/String;)Ljava/lang/String;
+    const-string v0, "DataReportHandler"
 
-    move-result-object p0
-
-    invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
-
-    move-result v0
-
-    const-string v1, "UriUtil"
-
-    const/4 v2, 0x0
-
-    if-nez v0, :cond_5
-
-    invoke-static {p1}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    goto :goto_2
-
-    :cond_0
-    invoke-static {p0, p2}, Lcom/huawei/hms/scankit/p/o;->a(Ljava/lang/String;I)Ljava/lang/String;
-
-    move-result-object p2
-
-    invoke-static {p2}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_1
-
-    const-string p0, "get urlLastNStr is null"
-
-    :goto_0
-    invoke-static {v1, p0}, Lcom/huawei/hms/scankit/p/T;->d(Ljava/lang/String;Ljava/lang/String;)V
-
-    return v2
-
-    :cond_1
-    invoke-static {}, Lcom/huawei/hms/scankit/p/s;->a()Lcom/huawei/hms/scankit/p/s;
-
-    move-result-object v0
-
-    invoke-virtual {v0, p0}, Lcom/huawei/hms/scankit/p/s;->a(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v0
-
-    if-eqz v0, :cond_2
-
-    const/4 p0, 0x1
-
-    return p0
-
-    :cond_2
-    invoke-static {}, Lcom/huawei/hms/scankit/p/s;->a()Lcom/huawei/hms/scankit/p/s;
-
-    move-result-object v0
-
-    invoke-virtual {v0, p2}, Lcom/huawei/hms/scankit/p/s;->a(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {p1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result p1
-
-    if-eqz p1, :cond_4
+    const/4 v1, 0x0
 
     :try_start_0
-    invoke-virtual {p0}, Ljava/lang/String;->length()I
+    invoke-virtual {p1}, Lcom/huawei/hms/scankit/p/K;->a()Lorg/json/JSONObject;
 
-    move-result p1
-
-    invoke-virtual {p2}, Ljava/lang/String;->length()I
-
-    move-result p2
-
-    sub-int/2addr p1, p2
-
-    invoke-virtual {p0, v2, p1}, Ljava/lang/String;->substring(II)Ljava/lang/String;
-
-    move-result-object p0
+    move-result-object p1
     :try_end_0
-    .catch Ljava/lang/IndexOutOfBoundsException; {:try_start_0 .. :try_end_0} :catch_1
-    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_1
+    .catch Ljava/io/UnsupportedEncodingException; {:try_start_0 .. :try_end_0} :catch_0
 
-    const-string p1, "."
+    if-nez p1, :cond_0
+
+    const-string p1, "uploadEvents is null"
 
     :try_start_1
-    invoke-virtual {p0, p1}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
+    invoke-static {v0, p1}, Lcom/huawei/hms/scankit/p/T;->c(Ljava/lang/String;Ljava/lang/String;)V
 
-    move-result p1
+    new-array p1, v1, [B
+
+    return-object p1
+
+    :cond_0
+    invoke-virtual {p1}, Lorg/json/JSONObject;->toString()Ljava/lang/String;
+
+    move-result-object p1
     :try_end_1
-    .catch Ljava/lang/IndexOutOfBoundsException; {:try_start_1 .. :try_end_1} :catch_1
-    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
+    .catch Lorg/json/JSONException; {:try_start_1 .. :try_end_1} :catch_1
+    .catch Ljava/io/UnsupportedEncodingException; {:try_start_1 .. :try_end_1} :catch_0
 
-    if-nez p1, :cond_3
-
-    return v2
-
-    :cond_3
-    const-string p1, "^[A-Za-z0-9.-]+$"
+    const-string v2, "UTF-8"
 
     :try_start_2
-    invoke-virtual {p0, p1}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
-
-    move-result p0
-    :try_end_2
-    .catch Ljava/lang/IndexOutOfBoundsException; {:try_start_2 .. :try_end_2} :catch_1
-    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_0
-
-    return p0
-
-    :catch_0
-    move-exception p0
-
-    const-string p1, "Exception : "
-
-    invoke-static {p1}, Lcom/huawei/hms/scankit/p/Oa;->a(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {p1, v2}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
 
     move-result-object p1
 
-    invoke-virtual {p0}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
+    invoke-static {p1}, Lcom/huawei/hms/scankit/p/m;->a([B)[B
 
-    move-result-object p0
+    move-result-object p1
+    :try_end_2
+    .catch Lorg/json/JSONException; {:try_start_2 .. :try_end_2} :catch_1
+    .catch Ljava/io/UnsupportedEncodingException; {:try_start_2 .. :try_end_2} :catch_0
 
-    :goto_1
-    invoke-virtual {p1, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    return-object p1
 
-    invoke-virtual {p1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p0
+    :catch_0
+    const-string p1, "sendData(): getBytes - Unsupported coding format!!"
 
     goto :goto_0
 
     :catch_1
-    move-exception p0
+    const-string p1, "uploadEvents to json error"
 
-    const-string p1, "IndexOutOfBoundsException"
+    :goto_0
+    invoke-static {v0, p1}, Lcom/huawei/hms/scankit/p/T;->c(Ljava/lang/String;Ljava/lang/String;)V
 
-    invoke-static {p1}, Lcom/huawei/hms/scankit/p/Oa;->a(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    new-array p1, v1, [B
 
-    move-result-object p1
-
-    invoke-virtual {p0}, Ljava/lang/IndexOutOfBoundsException;->getMessage()Ljava/lang/String;
-
-    move-result-object p0
-
-    goto :goto_1
-
-    :cond_4
-    return v2
-
-    :cond_5
-    :goto_2
-    const-string p0, "url or whitelistHash is null"
-
-    goto :goto_0
+    return-object p1
 .end method
 
-.method public static b(Ljava/lang/String;)Ljava/lang/String;
+.method private b()Lorg/json/JSONArray;
     .locals 4
-    .annotation build Landroid/annotation/TargetApi;
-        value = 0x9
-    .end annotation
 
-    invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+    new-instance v0, Lorg/json/JSONArray;
 
-    move-result v0
+    invoke-direct {v0}, Lorg/json/JSONArray;-><init>()V
 
-    const-string v1, "UriUtil"
+    iget-object v1, p0, Lcom/huawei/hms/scankit/p/O;->d:Ljava/util/List;
 
-    if-eqz v0, :cond_0
+    invoke-interface {v1}, Ljava/util/List;->iterator()Ljava/util/Iterator;
 
-    const-string v0, "url is null"
+    move-result-object v1
 
-    invoke-static {v1, v0}, Lcom/huawei/hms/scankit/p/T;->b(Ljava/lang/String;Ljava/lang/String;)V
-
-    return-object p0
-
-    :cond_0
-    const/4 v0, 0x0
-
-    :try_start_0
-    invoke-static {p0}, Landroid/webkit/URLUtil;->isNetworkUrl(Ljava/lang/String;)Z
+    :goto_0
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
 
     move-result v2
 
-    if-eqz v2, :cond_2
+    if-eqz v2, :cond_0
 
-    sget-object v2, Ljava/util/Locale;->US:Ljava/util/Locale;
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
 
-    invoke-virtual {p0, v2}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
+    move-result-object v2
+
+    check-cast v2, Lcom/huawei/hms/scankit/p/J;
+
+    :try_start_0
+    invoke-virtual {v2}, Lcom/huawei/hms/scankit/p/J;->d()Lorg/json/JSONObject;
 
     move-result-object v2
     :try_end_0
-    .catch Ljava/net/URISyntaxException; {:try_start_0 .. :try_end_0} :catch_0
+    .catch Lorg/json/JSONException; {:try_start_0 .. :try_end_0} :catch_0
 
-    const-string v3, "http:"
-
-    :try_start_1
-    invoke-virtual {v2, v3}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
-
-    move-result v2
-
-    if-eqz v2, :cond_1
+    invoke-virtual {v0, v2}, Lorg/json/JSONArray;->put(Ljava/lang/Object;)Lorg/json/JSONArray;
 
     goto :goto_0
 
-    :cond_1
-    new-instance v2, Ljava/net/URI;
-
-    invoke-direct {v2, p0}, Ljava/net/URI;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v2}, Ljava/net/URI;->getHost()Ljava/lang/String;
-
-    move-result-object p0
-    :try_end_1
-    .catch Ljava/net/URISyntaxException; {:try_start_1 .. :try_end_1} :catch_0
-
-    return-object p0
-
-    :cond_2
-    :goto_0
-    const-string p0, "url don\'t starts with https"
-
-    :try_start_2
-    invoke-static {v1, p0}, Lcom/huawei/hms/scankit/p/T;->d(Ljava/lang/String;Ljava/lang/String;)V
-    :try_end_2
-    .catch Ljava/net/URISyntaxException; {:try_start_2 .. :try_end_2} :catch_0
-
-    return-object v0
-
     :catch_0
-    move-exception p0
+    const-string v2, "DataReportHandler"
 
-    const-string v2, "getHostByURI error : "
+    const-string v3, "handleEvents: json error,Abandon this data"
 
-    invoke-static {v2}, Lcom/huawei/hms/scankit/p/Oa;->a(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {v2, v3}, Lcom/huawei/hms/scankit/p/T;->b(Ljava/lang/String;Ljava/lang/String;)V
+
+    goto :goto_0
+
+    :cond_0
+    return-object v0
+.end method
+
+.method private c()V
+    .locals 6
+
+    invoke-static {}, Lcom/huawei/hms/scankit/p/b;->a()Landroid/content/Context;
+
+    move-result-object v0
+
+    const-string v1, "backup_event"
+
+    const/high16 v2, 0x500000
+
+    invoke-static {v0, v1, v2}, Lcom/huawei/hms/scankit/p/k;->a(Landroid/content/Context;Ljava/lang/String;I)Z
+
+    move-result v0
+
+    const-string v2, "DataReportHandler"
+
+    if-eqz v0, :cond_0
+
+    const-string v0, "backup file reach max limited size, discard new event "
+
+    invoke-static {v2, v0}, Lcom/huawei/hms/scankit/p/T;->b(Ljava/lang/String;Ljava/lang/String;)V
+
+    return-void
+
+    :cond_0
+    invoke-direct {p0}, Lcom/huawei/hms/scankit/p/O;->b()Lorg/json/JSONArray;
+
+    move-result-object v0
+
+    iget-object v3, p0, Lcom/huawei/hms/scankit/p/O;->a:Ljava/lang/String;
+
+    iget-object v4, p0, Lcom/huawei/hms/scankit/p/O;->b:Ljava/lang/String;
+
+    iget-object v5, p0, Lcom/huawei/hms/scankit/p/O;->e:Ljava/lang/String;
+
+    invoke-static {v3, v4, v5}, Lcom/huawei/hms/scankit/p/n;->a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v3
+
+    new-instance v4, Ljava/lang/StringBuilder;
+
+    invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v5, "Update data cached into backup,spKey: "
+
+    invoke-virtual {v4, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-static {v2, v4}, Lcom/huawei/hms/scankit/p/T;->b(Ljava/lang/String;Ljava/lang/String;)V
+
+    invoke-static {}, Lcom/huawei/hms/scankit/p/b;->a()Landroid/content/Context;
 
     move-result-object v2
 
-    invoke-virtual {p0}, Ljava/net/URISyntaxException;->getMessage()Ljava/lang/String;
+    invoke-virtual {v0}, Lorg/json/JSONArray;->toString()Ljava/lang/String;
 
-    move-result-object p0
+    move-result-object v0
 
-    invoke-virtual {v2, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-static {v2, v1, v3, v0}, Lcom/huawei/hms/scankit/p/da;->a(Landroid/content/Context;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    return-void
+.end method
 
-    move-result-object p0
+.method private d()Lcom/huawei/hms/scankit/p/K;
+    .locals 5
 
-    invoke-static {v1, p0}, Lcom/huawei/hms/scankit/p/T;->d(Ljava/lang/String;Ljava/lang/String;)V
+    iget-object v0, p0, Lcom/huawei/hms/scankit/p/O;->d:Ljava/util/List;
+
+    iget-object v1, p0, Lcom/huawei/hms/scankit/p/O;->a:Ljava/lang/String;
+
+    iget-object v2, p0, Lcom/huawei/hms/scankit/p/O;->b:Ljava/lang/String;
+
+    iget-object v3, p0, Lcom/huawei/hms/scankit/p/O;->e:Ljava/lang/String;
+
+    iget-object v4, p0, Lcom/huawei/hms/scankit/p/O;->c:Ljava/lang/String;
+
+    invoke-static {v0, v1, v2, v3, v4}, Lcom/huawei/hms/scankit/p/ka;->a(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/huawei/hms/scankit/p/K;
+
+    move-result-object v0
 
     return-object v0
+.end method
+
+
+# virtual methods
+.method public a()V
+    .locals 9
+
+    iget-object v0, p0, Lcom/huawei/hms/scankit/p/O;->a:Ljava/lang/String;
+
+    iget-object v1, p0, Lcom/huawei/hms/scankit/p/O;->b:Ljava/lang/String;
+
+    invoke-direct {p0, v0, v1}, Lcom/huawei/hms/scankit/p/O;->a(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-static {v4}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    const-string v1, "DataReportHandler"
+
+    if-eqz v0, :cond_0
+
+    iget-object v0, p0, Lcom/huawei/hms/scankit/p/O;->b:Ljava/lang/String;
+
+    const-string v2, "preins"
+
+    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    const-string v0, "collectUrl is empty"
+
+    :goto_0
+    invoke-static {v1, v0}, Lcom/huawei/hms/scankit/p/T;->c(Ljava/lang/String;Ljava/lang/String;)V
+
+    return-void
+
+    :cond_0
+    iget-object v0, p0, Lcom/huawei/hms/scankit/p/O;->a:Ljava/lang/String;
+
+    const-string v2, "_hms_config_tag"
+
+    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    iget-object v0, p0, Lcom/huawei/hms/scankit/p/O;->a:Ljava/lang/String;
+
+    const-string v2, "_openness_config_tag"
+
+    invoke-virtual {v2, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    invoke-direct {p0}, Lcom/huawei/hms/scankit/p/O;->c()V
+
+    :cond_1
+    invoke-direct {p0}, Lcom/huawei/hms/scankit/p/O;->d()Lcom/huawei/hms/scankit/p/K;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_3
+
+    invoke-direct {p0, v0}, Lcom/huawei/hms/scankit/p/O;->a(Lcom/huawei/hms/scankit/p/K;)[B
+
+    move-result-object v3
+
+    array-length v0, v3
+
+    if-nez v0, :cond_2
+
+    const-string v0, "request body is empty"
+
+    goto :goto_0
+
+    :cond_2
+    new-instance v0, Lcom/huawei/hms/scankit/p/e;
+
+    iget-object v5, p0, Lcom/huawei/hms/scankit/p/O;->a:Ljava/lang/String;
+
+    iget-object v6, p0, Lcom/huawei/hms/scankit/p/O;->b:Ljava/lang/String;
+
+    iget-object v7, p0, Lcom/huawei/hms/scankit/p/O;->e:Ljava/lang/String;
+
+    iget-object v8, p0, Lcom/huawei/hms/scankit/p/O;->d:Ljava/util/List;
+
+    move-object v2, v0
+
+    invoke-direct/range {v2 .. v8}, Lcom/huawei/hms/scankit/p/e;-><init>([BLjava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)V
+
+    sget-object v1, Lcom/huawei/hms/scankit/p/j;->b:Lcom/huawei/hms/scankit/p/j;
+
+    goto :goto_1
+
+    :cond_3
+    new-instance v0, Lcom/huawei/hms/scankit/p/h;
+
+    iget-object v1, p0, Lcom/huawei/hms/scankit/p/O;->d:Ljava/util/List;
+
+    iget-object v2, p0, Lcom/huawei/hms/scankit/p/O;->a:Ljava/lang/String;
+
+    iget-object v3, p0, Lcom/huawei/hms/scankit/p/O;->e:Ljava/lang/String;
+
+    iget-object v4, p0, Lcom/huawei/hms/scankit/p/O;->b:Ljava/lang/String;
+
+    invoke-direct {v0, v1, v2, v3, v4}, Lcom/huawei/hms/scankit/p/h;-><init>(Ljava/util/List;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+
+    sget-object v1, Lcom/huawei/hms/scankit/p/j;->a:Lcom/huawei/hms/scankit/p/j;
+
+    :goto_1
+    invoke-virtual {v1, v0}, Lcom/huawei/hms/scankit/p/j;->a(Lcom/huawei/hms/scankit/p/i;)V
+
+    return-void
 .end method

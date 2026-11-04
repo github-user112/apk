@@ -28,7 +28,7 @@ import java.util.List;
  * 开机（BootAudioReceiver）会幂等重应用一遍，防止 ROM 升级/清数据后失效。
  *
  * 前提：本 App 装为系统 App（U 盘 appsinstall 覆盖安装）并拿到
- * CHANGE_COMPONENT_ENABLED_STATE_USER；否则按钮按下只会提示、不动车机。
+ * CHANGE_COMPONENT_ENABLED_STATE；否则按钮按下只会提示、不动车机。
  *
  * 只列第三方包——系统包（framework）一个都不列，防手滑把车搞砖。
  */
@@ -192,7 +192,7 @@ public class PackageEnableActivity extends Activity {
         if (!SystemTools.hasChangeEnabledState(this)) {
             new AlertDialog.Builder(this)
                     .setTitle("缺少系统权限")
-                    .setMessage("需要 CHANGE_COMPONENT_ENABLED_STATE_USER（signature|system），"
+                    .setMessage("需要 CHANGE_COMPONENT_ENABLED_STATE（signature|system），"
                             + "普通安装拿不到。\n\n请先用 U 盘 appsinstall 覆盖安装并重启车机。")
                     .setPositiveButton("知道了", null)
                     .show();

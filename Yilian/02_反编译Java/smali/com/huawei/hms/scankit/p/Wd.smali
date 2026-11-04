@@ -1,99 +1,93 @@
-.class public final Lcom/huawei/hms/scankit/p/Wd;
-.super Ljava/lang/Object;
+.class public final Lcom/huawei/hms/scankit/p/wd;
+.super Lcom/huawei/hms/scankit/p/yd;
 .source ""
-
-# interfaces
-.implements Lcom/huawei/hms/scankit/p/qd;
 
 
 # instance fields
-.field public final a:Lcom/huawei/hms/scankit/p/Sd;
+.field public final c:S
+
+.field public final d:S
 
 
 # direct methods
-.method public constructor <init>()V
-    .locals 1
+.method public constructor <init>(Lcom/huawei/hms/scankit/p/yd;II)V
+    .locals 0
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    invoke-direct {p0, p1}, Lcom/huawei/hms/scankit/p/yd;-><init>(Lcom/huawei/hms/scankit/p/yd;)V
 
-    new-instance v0, Lcom/huawei/hms/scankit/p/Sd;
+    int-to-short p1, p2
 
-    invoke-direct {v0}, Lcom/huawei/hms/scankit/p/Sd;-><init>()V
+    iput-short p1, p0, Lcom/huawei/hms/scankit/p/wd;->c:S
 
-    iput-object v0, p0, Lcom/huawei/hms/scankit/p/Wd;->a:Lcom/huawei/hms/scankit/p/Sd;
+    int-to-short p1, p3
+
+    iput-short p1, p0, Lcom/huawei/hms/scankit/p/wd;->d:S
 
     return-void
 .end method
 
 
 # virtual methods
-.method public a(Ljava/lang/String;Lcom/huawei/hms/scankit/aiscan/common/BarcodeFormat;IILjava/util/Map;)Lcom/huawei/hms/scankit/p/bb;
-    .locals 7
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(",
-            "Ljava/lang/String;",
-            "Lcom/huawei/hms/scankit/aiscan/common/BarcodeFormat;",
-            "II",
-            "Ljava/util/Map<",
-            "Lcom/huawei/hms/scankit/p/ke;",
-            "*>;)",
-            "Lcom/huawei/hms/scankit/p/bb;"
-        }
-    .end annotation
+.method public a(Lcom/huawei/hms/scankit/p/ab;[B)V
+    .locals 1
 
-    sget-object v0, Lcom/huawei/hms/scankit/aiscan/common/BarcodeFormat;->l:Lcom/huawei/hms/scankit/aiscan/common/BarcodeFormat;
+    iget-short p2, p0, Lcom/huawei/hms/scankit/p/wd;->c:S
 
-    if-ne p2, v0, :cond_0
+    iget-short v0, p0, Lcom/huawei/hms/scankit/p/wd;->d:S
 
-    iget-object v1, p0, Lcom/huawei/hms/scankit/p/Wd;->a:Lcom/huawei/hms/scankit/p/Sd;
+    invoke-virtual {p1, p2, v0}, Lcom/huawei/hms/scankit/p/ab;->a(II)V
 
-    new-instance p2, Ljava/lang/StringBuilder;
+    return-void
+.end method
 
-    invoke-direct {p2}, Ljava/lang/StringBuilder;-><init>()V
+.method public toString()Ljava/lang/String;
+    .locals 4
 
-    const/16 v0, 0x30
+    iget-short v0, p0, Lcom/huawei/hms/scankit/p/wd;->c:S
 
-    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+    iget-short v1, p0, Lcom/huawei/hms/scankit/p/wd;->d:S
 
-    invoke-virtual {p2, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const/4 v2, 0x1
 
-    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    shl-int v1, v2, v1
 
-    move-result-object v2
+    add-int/lit8 v3, v1, -0x1
 
-    sget-object v3, Lcom/huawei/hms/scankit/aiscan/common/BarcodeFormat;->h:Lcom/huawei/hms/scankit/aiscan/common/BarcodeFormat;
+    and-int/2addr v0, v3
 
-    move v4, p3
+    or-int/2addr v0, v1
 
-    move v5, p4
+    new-instance v1, Ljava/lang/StringBuilder;
 
-    move-object v6, p5
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    invoke-virtual/range {v1 .. v6}, Lcom/huawei/hms/scankit/p/Sd;->a(Ljava/lang/String;Lcom/huawei/hms/scankit/aiscan/common/BarcodeFormat;IILjava/util/Map;)Lcom/huawei/hms/scankit/p/bb;
+    const/16 v3, 0x3c
 
-    move-result-object p1
+    invoke-virtual {v1, v3}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    return-object p1
+    iget-short v3, p0, Lcom/huawei/hms/scankit/p/wd;->d:S
 
-    :cond_0
-    new-instance p1, Ljava/lang/IllegalArgumentException;
+    shl-int v3, v2, v3
 
-    new-instance p3, Ljava/lang/StringBuilder;
+    or-int/2addr v0, v3
 
-    invoke-direct {p3}, Ljava/lang/StringBuilder;-><init>()V
+    invoke-static {v0}, Ljava/lang/Integer;->toBinaryString(I)Ljava/lang/String;
 
-    const-string p4, "Can only encode UPC-A, but got "
+    move-result-object v0
 
-    invoke-virtual {p3, p4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v0, v2}, Ljava/lang/String;->substring(I)Ljava/lang/String;
 
-    invoke-virtual {p3, p2}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+    move-result-object v0
 
-    invoke-virtual {p3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    move-result-object p2
+    const/16 v0, 0x3e
 
-    invoke-direct {p1, p2}, Ljava/lang/IllegalArgumentException;-><init>(Ljava/lang/String;)V
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    throw p1
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
 .end method

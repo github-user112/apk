@@ -78,11 +78,7 @@ public class PackageEnableActivity extends Activity {
         root.addView(list, llp);
 
         Button pick = new Button(this);
-        // v1.6.58：4.4 的 uiautomator/AccessibilityNodeInfoDumper 用 KXmlSerializer 写 XML，
-        // 遇到 emoji 代理项会抛 IllegalArgumentException("Illegal character (d83d)") 直接崩掉
-        // （MuMu 实测：只要本按钮带 📋，uiautomator dump 就产出 0 字节 XML）。
-        // 车机上的无障碍/自动化链路同理，故 UI 文本一律用 BMP 字符。
-        pick.setText("选择要禁用/停用的应用");
+        pick.setText("📋 选择要禁用/停用的应用");
         pick.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -142,7 +138,7 @@ public class PackageEnableActivity extends Activity {
         if (!SystemTools.hasChangeEnabledState(this)) {
             new AlertDialog.Builder(this)
                     .setTitle("缺少系统权限")
-                    .setMessage("需要 CHANGE_COMPONENT_ENABLED_STATE（签名/系统级权限），\n"
+                    .setMessage("需要 CHANGE_COMPONENT_ENABLED_STATE_USER（签名/系统级权限），\n"
                             + "普通安装拿不到。\n\n请先用 U 盘 appsinstall 覆盖安装并重启车机。")
                     .setPositiveButton("知道了", null)
                     .show();

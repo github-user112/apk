@@ -1,274 +1,409 @@
-.class public final Lcom/huawei/hms/scankit/p/Ia;
-.super Ljava/lang/Object;
+.class public Lcom/huawei/hms/scankit/p/ia;
+.super Lcom/huawei/hms/scankit/p/y;
 .source ""
 
 
-# instance fields
-.field public a:Landroid/hardware/Camera;
-
-
 # direct methods
-.method public constructor <init>()V
-    .locals 0
+.method public static c()Ljava/lang/String;
+    .locals 6
 
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+    const-string v0, "hmsSdk"
 
-    return-void
-.end method
+    const-string v1, ""
 
-
-# virtual methods
-.method public final declared-synchronized a()Lcom/huawei/hms/scankit/p/Ba;
-    .locals 4
-
-    monitor-enter p0
-
-    const/4 v0, 0x0
+    const-string v2, "com.huawei.android.os.BuildEx"
 
     :try_start_0
-    iget-object v1, p0, Lcom/huawei/hms/scankit/p/Ia;->a:Landroid/hardware/Camera;
+    invoke-static {v2}, Ljava/lang/Class;->forName(Ljava/lang/String;)Ljava/lang/Class;
 
-    invoke-virtual {v1}, Landroid/hardware/Camera;->getParameters()Landroid/hardware/Camera$Parameters;
-
-    move-result-object v1
-
-    invoke-virtual {v1}, Landroid/hardware/Camera$Parameters;->getMaxNumMeteringAreas()I
-
-    move-result v1
+    move-result-object v2
     :try_end_0
-    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_1
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    .catch Ljava/lang/ClassNotFoundException; {:try_start_0 .. :try_end_0} :catch_b
+    .catch Landroid/util/AndroidRuntimeException; {:try_start_0 .. :try_end_0} :catch_a
+    .catch Ljava/lang/NoSuchMethodException; {:try_start_0 .. :try_end_0} :catch_9
+    .catch Ljava/lang/IllegalAccessException; {:try_start_0 .. :try_end_0} :catch_8
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_0 .. :try_end_0} :catch_7
+    .catch Ljava/lang/reflect/InvocationTargetException; {:try_start_0 .. :try_end_0} :catch_6
+
+    const-string v3, "getUDID"
+
+    const/4 v4, 0x0
 
     :try_start_1
-    iget-object v2, p0, Lcom/huawei/hms/scankit/p/Ia;->a:Landroid/hardware/Camera;
+    new-array v5, v4, [Ljava/lang/Class;
 
-    invoke-virtual {v2}, Landroid/hardware/Camera;->getParameters()Landroid/hardware/Camera$Parameters;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Landroid/hardware/Camera$Parameters;->getMeteringAreas()Ljava/util/List;
+    invoke-virtual {v2, v3, v5}, Ljava/lang/Class;->getMethod(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method;
 
     move-result-object v2
 
-    invoke-interface {v2, v0}, Ljava/util/List;->get(I)Ljava/lang/Object;
+    const/4 v3, 0x0
 
-    move-result-object v0
+    new-array v4, v4, [Ljava/lang/Object;
 
-    check-cast v0, Landroid/hardware/Camera$Area;
+    invoke-virtual {v2, v3, v4}, Ljava/lang/reflect/Method;->invoke(Ljava/lang/Object;[Ljava/lang/Object;)Ljava/lang/Object;
 
-    iget-object v0, v0, Landroid/hardware/Camera$Area;->rect:Landroid/graphics/Rect;
+    move-result-object v2
+
+    check-cast v2, Ljava/lang/String;
     :try_end_1
-    .catch Ljava/lang/RuntimeException; {:try_start_1 .. :try_end_1} :catch_0
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    .catch Ljava/lang/ClassNotFoundException; {:try_start_1 .. :try_end_1} :catch_b
+    .catch Landroid/util/AndroidRuntimeException; {:try_start_1 .. :try_end_1} :catch_a
+    .catch Ljava/lang/NoSuchMethodException; {:try_start_1 .. :try_end_1} :catch_9
+    .catch Ljava/lang/IllegalAccessException; {:try_start_1 .. :try_end_1} :catch_8
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_1 .. :try_end_1} :catch_7
+    .catch Ljava/lang/reflect/InvocationTargetException; {:try_start_1 .. :try_end_1} :catch_6
 
-    goto :goto_1
+    const-string v1, "getUDID success"
+
+    :try_start_2
+    invoke-static {v0, v1}, Lcom/huawei/hms/scankit/p/T;->b(Ljava/lang/String;Ljava/lang/String;)V
+    :try_end_2
+    .catch Ljava/lang/ClassNotFoundException; {:try_start_2 .. :try_end_2} :catch_5
+    .catch Landroid/util/AndroidRuntimeException; {:try_start_2 .. :try_end_2} :catch_4
+    .catch Ljava/lang/NoSuchMethodException; {:try_start_2 .. :try_end_2} :catch_3
+    .catch Ljava/lang/IllegalAccessException; {:try_start_2 .. :try_end_2} :catch_2
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_2 .. :try_end_2} :catch_1
+    .catch Ljava/lang/reflect/InvocationTargetException; {:try_start_2 .. :try_end_2} :catch_0
+
+    goto :goto_7
 
     :catch_0
-    move-exception v0
+    move-object v1, v2
 
     goto :goto_0
 
-    :catchall_0
-    move-exception v0
+    :catch_1
+    move-object v1, v2
+
+    goto :goto_1
+
+    :catch_2
+    move-object v1, v2
 
     goto :goto_2
 
-    :catch_1
-    move-exception v1
+    :catch_3
+    move-object v1, v2
 
-    move-object v0, v1
+    goto :goto_3
 
-    const/4 v1, 0x0
+    :catch_4
+    move-object v1, v2
 
+    goto :goto_4
+
+    :catch_5
+    move-object v1, v2
+
+    goto :goto_5
+
+    :catch_6
     :goto_0
-    :try_start_2
-    new-instance v2, Ljava/lang/StringBuilder;
+    const-string v2, "getUDID method invoke failed : InvocationTargetException"
 
-    const-string v3, "CameraMeteringManager::getCameraMeteringData failed: "
+    goto :goto_6
 
-    invoke-direct {v2, v3}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {v0}, Ljava/lang/RuntimeException;->getMessage()Ljava/lang/String;
-
-    move-result-object v0
-
-    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object v0
-
-    const-string v2, "CameraManager"
-
-    invoke-static {v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
-
-    const/4 v0, 0x0
-
+    :catch_7
     :goto_1
-    new-instance v2, Lcom/huawei/hms/scankit/p/Ba;
+    const-string v2, "getUDID method invoke failed : Illegal ArgumentException"
 
-    invoke-direct {v2, v1, v0}, Lcom/huawei/hms/scankit/p/Ba;-><init>(ILandroid/graphics/Rect;)V
-    :try_end_2
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+    goto :goto_6
 
-    monitor-exit p0
-
-    return-object v2
-
+    :catch_8
     :goto_2
-    monitor-exit p0
+    const-string v2, "getUDID method invoke failed : Illegal AccessException"
 
-    throw v0
+    goto :goto_6
+
+    :catch_9
+    :goto_3
+    const-string v2, "getUDID method invoke failed : NoSuchMethodException"
+
+    goto :goto_6
+
+    :catch_a
+    :goto_4
+    const-string v2, "getUDID getudid failed, RuntimeException is AndroidRuntimeException"
+
+    goto :goto_6
+
+    :catch_b
+    :goto_5
+    const-string v2, "getUDID method invoke failed"
+
+    :goto_6
+    invoke-static {v0, v2}, Lcom/huawei/hms/scankit/p/T;->c(Ljava/lang/String;Ljava/lang/String;)V
+
+    move-object v2, v1
+
+    :goto_7
+    return-object v2
 .end method
 
-.method public final declared-synchronized a(Landroid/hardware/Camera;)V
-    .locals 0
-
-    monitor-enter p0
-
-    :try_start_0
-    iput-object p1, p0, Lcom/huawei/hms/scankit/p/Ia;->a:Landroid/hardware/Camera;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    monitor-exit p0
-
-    return-void
-
-    :catchall_0
-    move-exception p1
-
-    monitor-exit p0
-
-    throw p1
-.end method
-
-.method public final declared-synchronized a(Ljava/util/List;)V
-    .locals 6
-    .annotation system Ldalvik/annotation/Signature;
+.method public static e(Landroid/content/Context;)Ljava/lang/String;
+    .locals 2
+    .annotation build Landroid/annotation/SuppressLint;
         value = {
-            "(",
-            "Ljava/util/List<",
-            "Lcom/huawei/hms/scankit/p/Ba$a;",
-            ">;)V"
+            "HardwareIds",
+            "MissingPermission"
         }
     .end annotation
 
-    monitor-enter p0
+    const-string v0, "android.permission.READ_PHONE_STATE"
 
-    :try_start_0
-    iget-object v0, p0, Lcom/huawei/hms/scankit/p/Ia;->a:Landroid/hardware/Camera;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+    invoke-static {p0, v0}, Lcom/huawei/hms/scankit/p/k;->a(Landroid/content/Context;Ljava/lang/String;)Z
 
-    if-nez v0, :cond_0
+    move-result v0
 
-    monitor-exit p0
+    const-string v1, ""
 
-    return-void
+    if-eqz v0, :cond_0
+
+    return-object v1
 
     :cond_0
-    :try_start_1
-    invoke-virtual {v0}, Landroid/hardware/Camera;->getParameters()Landroid/hardware/Camera$Parameters;
+    const-string v0, "phone"
 
-    move-result-object v0
+    :try_start_0
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
 
-    new-instance v1, Ljava/util/ArrayList;
+    move-result-object p0
 
-    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+    check-cast p0, Landroid/telephony/TelephonyManager;
 
-    const/4 v2, 0x0
+    if-eqz p0, :cond_1
 
-    :goto_0
-    invoke-interface {p1}, Ljava/util/List;->size()I
+    invoke-virtual {p0}, Landroid/telephony/TelephonyManager;->getDeviceId()Ljava/lang/String;
 
-    move-result v3
-
-    if-ge v2, v3, :cond_1
-
-    new-instance v3, Landroid/hardware/Camera$Area;
-
-    invoke-interface {p1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v4
-
-    check-cast v4, Lcom/huawei/hms/scankit/p/Ba$a;
-
-    iget-object v4, v4, Lcom/huawei/hms/scankit/p/Ba$a;->a:Landroid/graphics/Rect;
-
-    invoke-interface {p1, v2}, Ljava/util/List;->get(I)Ljava/lang/Object;
-
-    move-result-object v5
-
-    check-cast v5, Lcom/huawei/hms/scankit/p/Ba$a;
-
-    iget v5, v5, Lcom/huawei/hms/scankit/p/Ba$a;->b:I
-
-    invoke-direct {v3, v4, v5}, Landroid/hardware/Camera$Area;-><init>(Landroid/graphics/Rect;I)V
-
-    invoke-virtual {v1, v3}, Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z
-
-    add-int/lit8 v2, v2, 0x1
+    move-result-object v1
+    :try_end_0
+    .catch Ljava/lang/SecurityException; {:try_start_0 .. :try_end_0} :catch_0
 
     goto :goto_0
 
+    :catch_0
+    const-string p0, "hmsSdk"
+
+    const-string v0, "getDeviceID Incorrect permissions!"
+
+    invoke-static {p0, v0}, Lcom/huawei/hms/scankit/p/T;->d(Ljava/lang/String;Ljava/lang/String;)V
+
     :cond_1
-    invoke-virtual {v0, v1}, Landroid/hardware/Camera$Parameters;->setMeteringAreas(Ljava/util/List;)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    :goto_0
+    return-object v1
+.end method
 
-    :try_start_2
-    iget-object p1, p0, Lcom/huawei/hms/scankit/p/Ia;->a:Landroid/hardware/Camera;
+.method public static f(Landroid/content/Context;)Ljava/lang/String;
+    .locals 2
 
-    invoke-virtual {p1, v0}, Landroid/hardware/Camera;->setParameters(Landroid/hardware/Camera$Parameters;)V
-    :try_end_2
-    .catch Ljava/lang/RuntimeException; {:try_start_2 .. :try_end_2} :catch_0
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+    sget-object v0, Landroid/os/Build;->SERIAL:Ljava/lang/String;
 
-    monitor-exit p0
+    invoke-static {v0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
 
-    return-void
+    move-result v1
+
+    if-nez v1, :cond_1
+
+    const-string v1, "unknown"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equalsIgnoreCase(Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    return-object v0
+
+    :cond_1
+    :goto_0
+    invoke-static {p0}, Lcom/huawei/hms/scankit/p/ia;->h(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public static g(Landroid/content/Context;)Landroid/util/Pair;
+    .locals 3
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(",
+            "Landroid/content/Context;",
+            ")",
+            "Landroid/util/Pair<",
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            ">;"
+        }
+    .end annotation
+
+    const-string v0, "android.permission.READ_PHONE_STATE"
+
+    invoke-static {p0, v0}, Lcom/huawei/hms/scankit/p/k;->a(Landroid/content/Context;Ljava/lang/String;)Z
+
+    move-result v0
+
+    const-string v1, ""
+
+    if-eqz v0, :cond_0
+
+    const-string p0, "hmsSdk"
+
+    const-string v0, "getMccAndMnc() Pair value is empty"
+
+    invoke-static {p0, v0}, Lcom/huawei/hms/scankit/p/T;->c(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance p0, Landroid/util/Pair;
+
+    invoke-direct {p0, v1, v1}, Landroid/util/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    return-object p0
+
+    :cond_0
+    const-string v0, "phone"
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Landroid/telephony/TelephonyManager;
+
+    if-nez p0, :cond_1
+
+    new-instance p0, Landroid/util/Pair;
+
+    invoke-direct {p0, v1, v1}, Landroid/util/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    return-object p0
+
+    :cond_1
+    invoke-virtual {p0}, Landroid/telephony/TelephonyManager;->getSimState()I
+
+    move-result v0
+
+    const/4 v2, 0x5
+
+    if-eq v0, v2, :cond_2
+
+    new-instance p0, Landroid/util/Pair;
+
+    invoke-direct {p0, v1, v1}, Landroid/util/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    return-object p0
+
+    :cond_2
+    invoke-virtual {p0}, Landroid/telephony/TelephonyManager;->getNetworkOperator()Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-static {p0}, Landroid/text/TextUtils;->isEmpty(Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_5
+
+    const-string v0, "null"
+
+    invoke-static {p0, v0}, Landroid/text/TextUtils;->equals(Ljava/lang/CharSequence;Ljava/lang/CharSequence;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_3
+
+    goto :goto_0
+
+    :cond_3
+    invoke-virtual {p0}, Ljava/lang/String;->length()I
+
+    move-result v0
+
+    const/4 v2, 0x3
+
+    if-le v0, v2, :cond_4
+
+    const/4 v0, 0x0
+
+    invoke-virtual {p0, v0, v2}, Ljava/lang/String;->substring(II)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v2}, Ljava/lang/String;->substring(I)Ljava/lang/String;
+
+    move-result-object p0
+
+    new-instance v1, Landroid/util/Pair;
+
+    invoke-direct {v1, v0, p0}, Landroid/util/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    return-object v1
+
+    :cond_4
+    new-instance p0, Landroid/util/Pair;
+
+    invoke-direct {p0, v1, v1}, Landroid/util/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    return-object p0
+
+    :cond_5
+    :goto_0
+    new-instance p0, Landroid/util/Pair;
+
+    invoke-direct {p0, v1, v1}, Landroid/util/Pair;-><init>(Ljava/lang/Object;Ljava/lang/Object;)V
+
+    return-object p0
+.end method
+
+.method public static h(Landroid/content/Context;)Ljava/lang/String;
+    .locals 3
+
+    const-string v0, "hmsSdk"
+
+    const-string v1, "getSerial : is executed."
+
+    invoke-static {v0, v1}, Lcom/huawei/hms/scankit/p/T;->a(Ljava/lang/String;Ljava/lang/String;)V
+
+    const-string v1, ""
+
+    if-nez p0, :cond_0
+
+    return-object v1
+
+    :cond_0
+    const-string v2, "android.permission.READ_PHONE_STATE"
+
+    invoke-static {p0, v2}, Lcom/huawei/hms/scankit/p/k;->a(Landroid/content/Context;Ljava/lang/String;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_1
+
+    return-object v1
+
+    :cond_1
+    :try_start_0
+    sget p0, Landroid/os/Build$VERSION;->SDK_INT:I
+
+    const/16 v2, 0x1a
+
+    if-lt p0, v2, :cond_2
+
+    invoke-static {}, Landroid/os/Build;->getSerial()Ljava/lang/String;
+
+    move-result-object v1
+    :try_end_0
+    .catch Ljava/lang/SecurityException; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_0
 
     :catch_0
-    move-exception p1
+    const-string p0, "getSerial() Incorrect permissions!"
 
-    :try_start_3
-    new-instance v0, Ljava/lang/StringBuilder;
+    invoke-static {v0, p0}, Lcom/huawei/hms/scankit/p/T;->c(Ljava/lang/String;Ljava/lang/String;)V
 
-    const-string v1, "CameraMeteringManager::setCameraMeteringArea failed: "
-
-    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {p1}, Ljava/lang/RuntimeException;->getMessage()Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    const-string v0, "CameraManager"
-
-    invoke-static {v0, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;)I
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_0
-
-    monitor-exit p0
-
-    return-void
-
-    :catchall_0
-    move-exception p1
-
-    monitor-exit p0
-
-    goto :goto_2
-
-    :goto_1
-    throw p1
-
-    :goto_2
-    goto :goto_1
+    :cond_2
+    :goto_0
+    return-object v1
 .end method

@@ -5,48 +5,36 @@
 - 包名：`com.boottask`
 - 最低版本：Android 2.2（API 8，实际按 4.4 编写）—— 兼容一切 4.x，**包括 4.4.2 车机**
 - 构建方式：v1.6 起全部 Java/D8 + apktool 合并进单 dex（`build.sh` Linux / `build_win.sh` Windows，v1.6.26 起类清单已改 glob）
-- 成品：`dist/BootTask_v1.6.58.apk`（**纯 v1 签名**，SHA-1 摘要，无 v2/v3 签名块）；
-  **`dist/BootTask_v1.6.58-system.apk`**（**平台 testkey 签名 + sharedUserId=android.uid.system —— 给 test-keys 固件车机的「无损 root」包**，见 v1.6.50-system / v1.6.52 / v1.6.53 / v1.6.55 / v1.6.56 / v1.6.57 / v1.6.58 各节）；历史版本同目录留档
+- 成品：`dist/BootTask_v1.6.59.apk`（**纯 v1 签名**，SHA-1 摘要，无 v2/v3 签名块）；
+  **`dist/BootTask_v1.6.59-system.apk`**（**平台 testkey 签名 + sharedUserId=android.uid.system —— 给 test-keys 固件车机的「无损 root」包**，见 v1.6.50-system / v1.6.52 / v1.6.53 / v1.6.55 / v1.6.56 / v1.6.57 / v1.6.58 各节）；历史版本同目录留档
 - **v1.6.28 起文件功能已整体拆出**：文件管理 / 扫码传 APK / 卸载软件 → 独立 App
   「车机文件管家」（`FileMgr/`，包名 `com.carfiles`），本 App 不再含文件功能
 
-### v1.6.58（跟进远程 v1.6.57 + 三项 MuMu 实测缺陷修复）
+### v1.6.59（修「添加规则」里选应用没有「确定」按钮的问题）
 
-**版本号撞车与合并策略**：本地权限修复（1.6.55 / vc66）与远程连续发布的 1.6.55（vc67）、
-1.6.56（无线 ADB 装上自动开）、1.6.57（应用选择统一共享组件，vc71）多次撞名，dist 同名包
-也互相覆盖。最终**放弃本地分叉**（完整历史留在 `backup-merge-1656` 分支），以最新
-`origin/main` 的 v1.6.57 为基线重新打补丁，统一为 **1.6.58 / vc72**，双包重新构建。
+**现象**（用户实机反馈）：v1.6.58 里「添加规则」页点「选择应用…」→ 跳进应用选择器，
+**单选时底部没有「确定」按钮**（多选时有）。
 
-**P1 权限名（v1.6.55 起的老问题，远程各版一直没修）**：4.4 框架只有
-`CHANGE_COMPONENT_ENABLED_STATE`，`_USER` 后缀是 9+ 才有的名字（`pm list permissions` 0 条）。
-查不存在的权限名恒 DENIED → `-system` 包明明 uid=1000，「禁用开机自启」仍弹
-「缺少系统权限」。本版：`hasChangeEnabledState()` 改 `myUid()==1000` || 真名已授予 双重判定；
-Manifest 权限名、`PackageEnableActivity` 提示文案同步更正。
+**根因**：`AppPickActivity.onCreate` 里 v1.6.58 的「无条件渲染」改动没落地——
+实际文件里「确定」按钮仍在 `if ("multi".equals(mMode))` 里面，单选时不存在。
+（注释里写的是无条件，但真正写进磁盘的是旧版 if 包裹）。
 
-**P2 emoji 打断 4.4 无障碍/自动化链**（远程 v1.6.57 引入）：按钮文案
-`📋 选择要禁用/停用的应用` 里的 📋（代理项 d83d）会让 4.4 的
-`AccessibilityNodeInfoDumper` 走 `KXmlSerializer.reportInvalidCharacter` 抛
-`IllegalArgumentException: Illegal character (d83d)` → `uiautomator dump` 产出 **0 字节 XML**
-（MuMu 实测复现两次）。UI 文本改回纯 BMP 字符后 dump 恢复（14KB，控件树完整）。
-车机上的无障碍服务/自动化同理，故本项目 UI 文本一律不用补充平面字符。
+**修复**：把 `Button done` 的构造移出 if 块，注释同步，永远渲染底部。
 
-**P2 幽灵禁用清单**（`SystemTools.setPackageDisabled`）：包被卸载后，
-`setApplicationEnabledSetting` 抛 `IllegalArgumentException: Unknown package`，旧代码在
-catch 里直接返回，**prefs 里的记录永远清不掉** → 界面显示「已禁用 1 个包」而系统里
-`enabled=0`，点「全部恢复」也清不动。本版把清单维护移到 pm 调用之外：禁用仅成功才入清单，
-恢复/失败一律移除记录。
+**验证**：构建 0 error；versionCode 75/76（普通版/system 版）；**实机待验**：
+「选择应用」页单选和多选底部都出现「确定」按钮，点后均返回。
 
-**MuMu 实测（1.6.58-system，testkey 签名 c8a2e9bc…，uid=1000）**：覆盖安装成功、
-vc72 / `1.6.58-system` / `userId=1000`；首页常显「无线 ADB：已开启（5555，重启后自动生效）」
-（v1.6.56 起不再有开关按钮）；禁用自启页「已授权（系统 App）」；「全部恢复启用」→
-「已禁用 0 个包」；统一共享组件多选页第三方过滤器生效（装 btcheck 前显示「共 0 个应用」，
-装回后列出 com.btcheck）；勾选→「已选 1 个」→「确定选择」→ `pm list packages -d` 出现
-com.btcheck、`enabled=3`（DISABLED_USER）——**权限修复 + 远程新组件端到端实锤**；
-**0 崩溃 0 ANR 0 VerifyError**。
+### v1.6.58（应用选择页走「确定」返回 + 添加规则按钮回显已选应用名）
 
-**双包**：普通版 `5d58c9a8…`（boottask.p12）；系统版 `6799e5a6…`
-（AOSP 平台 testkey + `sharedUserId="android.uid.system"`）。`-system` 包能否装车机取决于
-车机固件平台签名是否同一 testkey，判定与安全退路见 v1.6.50-system 节。
+**动机**：用户要求「选择应用之后，选择应用的按钮上显示现在选择的应用名称；选择应用页面增加个确定，点击确定再返回，不管是单选还是多选」——确实，禁用开机自启那个页面就是要从同一个选择器里选软件。
+
+- `AppPickActivity`：单选/多选都走「确定」返回——点格只选/替换，不立即退；点底部大按钮才 finish；
+  多选时按钮文案实时显示已选个数（确定（已选 N）），单选时只显示「确定」；
+- 「添加规则」页的按钮回显：`btnPick` 选过后变文案为「已选：<应用名>」；`tvPkg` 下仍显示包名；
+- 禁用开机自启（PackageEnableActivity，mode=multi）不受影响——同一套「确定」机制，只是删掉它的「搓」最后的「已选」x。
+
+**验证**：构建 0 error；versionCode 73/74（普通版/system 版）；**实机待验**：
+「选择应用」页点格只选不退、点确定返回、按钮文案显示「已选：亿连」等；多选「确定（已选 3）」。
 
 ### v1.6.57（应用选择：统一共享组件——「添加规则」与「禁用开机自启」都用它）
 

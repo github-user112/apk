@@ -1,81 +1,128 @@
-.class public Lcom/huawei/hms/scankit/p/Ca;
+.class public Lcom/huawei/hms/scankit/p/ca;
 .super Ljava/lang/Object;
 .source ""
 
 
+# annotations
+.annotation system Ldalvik/annotation/MemberClasses;
+    value = {
+        Lcom/huawei/hms/scankit/p/ca$a;
+    }
+.end annotation
+
+
 # instance fields
-.field public a:I
+.field public a:J
 
-.field public b:I
+.field public b:J
 
-.field public c:Ljava/util/List;
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "Ljava/util/List<",
-            "Ljava/lang/Integer;",
-            ">;"
-        }
-    .end annotation
-.end field
+.field public volatile c:Z
+
+.field public volatile d:J
+
+.field public e:Lcom/huawei/hms/scankit/p/ca$a;
 
 
 # direct methods
-.method public constructor <init>(IILjava/util/List;)V
-    .locals 0
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "(II",
-            "Ljava/util/List<",
-            "Ljava/lang/Integer;",
-            ">;)V"
-        }
-    .end annotation
+.method public constructor <init>()V
+    .locals 2
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    iput p1, p0, Lcom/huawei/hms/scankit/p/Ca;->a:I
+    const-wide/32 v0, 0x1b7740
 
-    iput p2, p0, Lcom/huawei/hms/scankit/p/Ca;->b:I
+    iput-wide v0, p0, Lcom/huawei/hms/scankit/p/ca;->a:J
 
-    new-instance p1, Ljava/util/ArrayList;
+    const-wide/16 v0, 0x7530
 
-    invoke-direct {p1, p3}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+    iput-wide v0, p0, Lcom/huawei/hms/scankit/p/ca;->b:J
 
-    iput-object p1, p0, Lcom/huawei/hms/scankit/p/Ca;->c:Ljava/util/List;
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lcom/huawei/hms/scankit/p/ca;->c:Z
+
+    const-wide/16 v0, 0x0
+
+    iput-wide v0, p0, Lcom/huawei/hms/scankit/p/ca;->d:J
+
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lcom/huawei/hms/scankit/p/ca;->e:Lcom/huawei/hms/scankit/p/ca$a;
 
     return-void
 .end method
 
 
 # virtual methods
-.method public a()Ljava/util/List;
-    .locals 1
-    .annotation system Ldalvik/annotation/Signature;
-        value = {
-            "()",
-            "Ljava/util/List<",
-            "Ljava/lang/Integer;",
-            ">;"
-        }
-    .end annotation
+.method public a()Ljava/lang/String;
+    .locals 2
 
-    iget-object v0, p0, Lcom/huawei/hms/scankit/p/Ca;->c:Ljava/util/List;
+    iget-object v0, p0, Lcom/huawei/hms/scankit/p/ca;->e:Lcom/huawei/hms/scankit/p/ca$a;
+
+    if-nez v0, :cond_0
+
+    const-string v0, "SessionWrapper"
+
+    const-string v1, "getSessionName(): session not prepared. onEvent() must be called first."
+
+    invoke-static {v0, v1}, Lcom/huawei/hms/scankit/p/T;->c(Ljava/lang/String;Ljava/lang/String;)V
+
+    const-string v0, ""
+
+    return-object v0
+
+    :cond_0
+    iget-object v0, v0, Lcom/huawei/hms/scankit/p/ca$a;->a:Ljava/lang/String;
 
     return-object v0
 .end method
 
-.method public b()I
-    .locals 1
+.method public a(J)V
+    .locals 2
 
-    iget v0, p0, Lcom/huawei/hms/scankit/p/Ca;->b:I
+    iget-object v0, p0, Lcom/huawei/hms/scankit/p/ca;->e:Lcom/huawei/hms/scankit/p/ca$a;
 
-    return v0
+    if-nez v0, :cond_0
+
+    const-string v0, "SessionWrapper"
+
+    const-string v1, "Session is first flush"
+
+    invoke-static {v0, v1}, Lcom/huawei/hms/scankit/p/T;->b(Ljava/lang/String;Ljava/lang/String;)V
+
+    new-instance v0, Lcom/huawei/hms/scankit/p/ca$a;
+
+    invoke-direct {v0, p0, p1, p2}, Lcom/huawei/hms/scankit/p/ca$a;-><init>(Lcom/huawei/hms/scankit/p/ca;J)V
+
+    iput-object v0, p0, Lcom/huawei/hms/scankit/p/ca;->e:Lcom/huawei/hms/scankit/p/ca$a;
+
+    return-void
+
+    :cond_0
+    invoke-virtual {v0, p1, p2}, Lcom/huawei/hms/scankit/p/ca$a;->a(J)V
+
+    return-void
 .end method
 
-.method public c()I
-    .locals 1
+.method public b()Z
+    .locals 2
 
-    iget v0, p0, Lcom/huawei/hms/scankit/p/Ca;->a:I
+    iget-object v0, p0, Lcom/huawei/hms/scankit/p/ca;->e:Lcom/huawei/hms/scankit/p/ca$a;
+
+    if-nez v0, :cond_0
+
+    const-string v0, "SessionWrapper"
+
+    const-string v1, "isFirstEvent(): session not prepared. onEvent() must be called first."
+
+    invoke-static {v0, v1}, Lcom/huawei/hms/scankit/p/T;->c(Ljava/lang/String;Ljava/lang/String;)V
+
+    const/4 v0, 0x0
+
+    return v0
+
+    :cond_0
+    iget-boolean v0, v0, Lcom/huawei/hms/scankit/p/ca$a;->b:Z
 
     return v0
 .end method

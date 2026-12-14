@@ -1,196 +1,113 @@
-.class public Lcom/huawei/hms/scankit/p/T;
+.class public Lcom/huawei/hms/scankit/p/t;
 .super Ljava/lang/Object;
 .source ""
 
 
-# static fields
-.field public static a:Lcom/huawei/hms/scankit/p/U;
-
-
 # direct methods
-.method public static constructor <clinit>()V
-    .locals 1
+.method public static a(Ljava/lang/String;)Ljava/lang/String;
+    .locals 3
 
-    new-instance v0, Lcom/huawei/hms/scankit/p/U;
+    const-string v0, "EncryptUtil"
 
-    invoke-direct {v0}, Lcom/huawei/hms/scankit/p/U;-><init>()V
+    const-string v1, "SHA-256"
 
-    sput-object v0, Lcom/huawei/hms/scankit/p/T;->a:Lcom/huawei/hms/scankit/p/U;
+    :try_start_0
+    invoke-static {v1}, Ljava/security/MessageDigest;->getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;
 
-    return-void
+    move-result-object v1
+    :try_end_0
+    .catch Ljava/io/UnsupportedEncodingException; {:try_start_0 .. :try_end_0} :catch_1
+    .catch Ljava/security/NoSuchAlgorithmException; {:try_start_0 .. :try_end_0} :catch_0
+
+    const-string v2, "UTF-8"
+
+    :try_start_1
+    invoke-virtual {p0, v2}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
+
+    move-result-object p0
+
+    invoke-virtual {v1, p0}, Ljava/security/MessageDigest;->digest([B)[B
+
+    move-result-object p0
+
+    invoke-static {p0}, Lcom/huawei/hms/scankit/p/u;->a([B)Ljava/lang/String;
+
+    move-result-object p0
+    :try_end_1
+    .catch Ljava/io/UnsupportedEncodingException; {:try_start_1 .. :try_end_1} :catch_1
+    .catch Ljava/security/NoSuchAlgorithmException; {:try_start_1 .. :try_end_1} :catch_0
+
+    return-object p0
+
+    :catch_0
+    const-string p0, "sha256Digest(): NoSuch Algorithm Exception"
+
+    goto :goto_0
+
+    :catch_1
+    const-string p0, "sha256Digest(): UnsupportedEncodingException: Exception when writing the log file."
+
+    :goto_0
+    invoke-static {v0, p0}, Lcom/huawei/hms/scankit/p/T;->c(Ljava/lang/String;Ljava/lang/String;)V
+
+    const-string p0, ""
+
+    return-object p0
 .end method
 
-.method public static a(Ljava/lang/String;Ljava/lang/String;)V
-    .locals 2
+.method public static a([C[B)Ljava/lang/String;
+    .locals 4
 
-    invoke-static {}, Lcom/huawei/hms/scankit/p/T;->a()Z
+    const-string v0, "EncryptUtil"
 
-    move-result v0
+    :try_start_0
+    new-instance v1, Ljavax/crypto/spec/PBEKeySpec;
 
-    if-eqz v0, :cond_0
+    const/16 v2, 0x80
 
-    if-eqz p0, :cond_0
+    const/16 v3, 0x2710
 
-    if-eqz p1, :cond_0
+    invoke-direct {v1, p0, p1, v3, v2}, Ljavax/crypto/spec/PBEKeySpec;-><init>([C[BII)V
+    :try_end_0
+    .catch Ljava/security/spec/InvalidKeySpecException; {:try_start_0 .. :try_end_0} :catch_1
+    .catch Ljava/security/NoSuchAlgorithmException; {:try_start_0 .. :try_end_0} :catch_0
 
-    sget-object v0, Lcom/huawei/hms/scankit/p/T;->a:Lcom/huawei/hms/scankit/p/U;
+    const-string p0, "PBKDF2WithHmacSHA1"
 
-    const/4 v1, 0x3
+    :try_start_1
+    invoke-static {p0}, Ljavax/crypto/SecretKeyFactory;->getInstance(Ljava/lang/String;)Ljavax/crypto/SecretKeyFactory;
 
-    invoke-virtual {v0, v1, p0, p1}, Lcom/huawei/hms/scankit/p/U;->a(ILjava/lang/String;Ljava/lang/String;)V
+    move-result-object p0
 
-    :cond_0
-    return-void
-.end method
+    invoke-virtual {p0, v1}, Ljavax/crypto/SecretKeyFactory;->generateSecret(Ljava/security/spec/KeySpec;)Ljavax/crypto/SecretKey;
 
-.method public static varargs a(Ljava/lang/String;Ljava/lang/String;[Ljava/lang/Object;)V
-    .locals 1
+    move-result-object p0
 
-    invoke-static {}, Lcom/huawei/hms/scankit/p/T;->b()Z
+    invoke-interface {p0}, Ljavax/crypto/SecretKey;->getEncoded()[B
 
-    move-result v0
+    move-result-object p0
 
-    if-eqz v0, :cond_0
+    invoke-static {p0}, Lcom/huawei/hms/scankit/p/u;->a([B)Ljava/lang/String;
 
-    if-eqz p0, :cond_0
+    move-result-object p0
+    :try_end_1
+    .catch Ljava/security/spec/InvalidKeySpecException; {:try_start_1 .. :try_end_1} :catch_1
+    .catch Ljava/security/NoSuchAlgorithmException; {:try_start_1 .. :try_end_1} :catch_0
 
-    if-eqz p1, :cond_0
+    return-object p0
 
-    invoke-static {p1, p2}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+    :catch_0
+    const-string p0, "getAuthToken() encryptPBKDF2 No such algorithm!"
 
-    move-result-object p1
+    goto :goto_0
 
-    sget-object p2, Lcom/huawei/hms/scankit/p/T;->a:Lcom/huawei/hms/scankit/p/U;
+    :catch_1
+    const-string p0, "getAuthToken() encryptPBKDF2 Invalid key specification !"
 
-    const/4 v0, 0x4
+    :goto_0
+    invoke-static {v0, p0}, Lcom/huawei/hms/scankit/p/T;->d(Ljava/lang/String;Ljava/lang/String;)V
 
-    invoke-virtual {p2, v0, p0, p1}, Lcom/huawei/hms/scankit/p/U;->a(ILjava/lang/String;Ljava/lang/String;)V
+    const/4 p0, 0x0
 
-    :cond_0
-    return-void
-.end method
-
-.method public static a()Z
-    .locals 2
-
-    sget-object v0, Lcom/huawei/hms/scankit/p/T;->a:Lcom/huawei/hms/scankit/p/U;
-
-    const/4 v1, 0x3
-
-    invoke-virtual {v0, v1}, Lcom/huawei/hms/scankit/p/U;->b(I)Z
-
-    move-result v0
-
-    return v0
-.end method
-
-.method public static b(Ljava/lang/String;Ljava/lang/String;)V
-    .locals 2
-
-    invoke-static {}, Lcom/huawei/hms/scankit/p/T;->b()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    if-eqz p0, :cond_0
-
-    if-eqz p1, :cond_0
-
-    sget-object v0, Lcom/huawei/hms/scankit/p/T;->a:Lcom/huawei/hms/scankit/p/U;
-
-    const/4 v1, 0x4
-
-    invoke-virtual {v0, v1, p0, p1}, Lcom/huawei/hms/scankit/p/U;->a(ILjava/lang/String;Ljava/lang/String;)V
-
-    :cond_0
-    return-void
-.end method
-
-.method public static b()Z
-    .locals 2
-
-    sget-object v0, Lcom/huawei/hms/scankit/p/T;->a:Lcom/huawei/hms/scankit/p/U;
-
-    const/4 v1, 0x4
-
-    invoke-virtual {v0, v1}, Lcom/huawei/hms/scankit/p/U;->b(I)Z
-
-    move-result v0
-
-    return v0
-.end method
-
-.method public static c(Ljava/lang/String;Ljava/lang/String;)V
-    .locals 2
-
-    invoke-static {}, Lcom/huawei/hms/scankit/p/T;->c()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    if-eqz p0, :cond_0
-
-    if-eqz p1, :cond_0
-
-    sget-object v0, Lcom/huawei/hms/scankit/p/T;->a:Lcom/huawei/hms/scankit/p/U;
-
-    const/4 v1, 0x5
-
-    invoke-virtual {v0, v1, p0, p1}, Lcom/huawei/hms/scankit/p/U;->a(ILjava/lang/String;Ljava/lang/String;)V
-
-    :cond_0
-    return-void
-.end method
-
-.method public static c()Z
-    .locals 2
-
-    sget-object v0, Lcom/huawei/hms/scankit/p/T;->a:Lcom/huawei/hms/scankit/p/U;
-
-    const/4 v1, 0x5
-
-    invoke-virtual {v0, v1}, Lcom/huawei/hms/scankit/p/U;->b(I)Z
-
-    move-result v0
-
-    return v0
-.end method
-
-.method public static d(Ljava/lang/String;Ljava/lang/String;)V
-    .locals 2
-
-    invoke-static {}, Lcom/huawei/hms/scankit/p/T;->d()Z
-
-    move-result v0
-
-    if-eqz v0, :cond_0
-
-    if-eqz p0, :cond_0
-
-    if-eqz p1, :cond_0
-
-    sget-object v0, Lcom/huawei/hms/scankit/p/T;->a:Lcom/huawei/hms/scankit/p/U;
-
-    const/4 v1, 0x6
-
-    invoke-virtual {v0, v1, p0, p1}, Lcom/huawei/hms/scankit/p/U;->a(ILjava/lang/String;Ljava/lang/String;)V
-
-    :cond_0
-    return-void
-.end method
-
-.method public static d()Z
-    .locals 2
-
-    sget-object v0, Lcom/huawei/hms/scankit/p/T;->a:Lcom/huawei/hms/scankit/p/U;
-
-    const/4 v1, 0x6
-
-    invoke-virtual {v0, v1}, Lcom/huawei/hms/scankit/p/U;->b(I)Z
-
-    move-result v0
-
-    return v0
+    return-object p0
 .end method

@@ -1,213 +1,72 @@
-.class public final Lcom/huawei/hms/scankit/p/Ja;
+.class public synthetic Lcom/huawei/hms/scankit/p/ja;
 .super Ljava/lang/Object;
 .source ""
 
 
-# instance fields
-.field public a:Landroid/hardware/Camera;
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/huawei/hms/scankit/p/ka;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x1009
+    name = null
+.end annotation
+
+
+# static fields
+.field public static final synthetic a:[I
 
 
 # direct methods
-.method public constructor <init>()V
-    .locals 0
-
-    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
-
-    return-void
-.end method
-
-
-# virtual methods
-.method public final declared-synchronized a()Lcom/huawei/hms/scankit/p/Ca;
+.method public static constructor <clinit>()V
     .locals 4
 
-    monitor-enter p0
-
-    :try_start_0
-    iget-object v0, p0, Lcom/huawei/hms/scankit/p/Ja;->a:Landroid/hardware/Camera;
-
-    invoke-virtual {v0}, Landroid/hardware/Camera;->getParameters()Landroid/hardware/Camera$Parameters;
+    invoke-static {}, Lcom/huawei/hms/scankit/p/fa;->values()[Lcom/huawei/hms/scankit/p/fa;
 
     move-result-object v0
 
-    invoke-virtual {v0}, Landroid/hardware/Camera$Parameters;->getMaxZoom()I
+    array-length v0, v0
 
-    move-result v0
+    new-array v0, v0, [I
 
-    iget-object v1, p0, Lcom/huawei/hms/scankit/p/Ja;->a:Landroid/hardware/Camera;
+    sput-object v0, Lcom/huawei/hms/scankit/p/ja;->a:[I
 
-    invoke-virtual {v1}, Landroid/hardware/Camera;->getParameters()Landroid/hardware/Camera$Parameters;
+    const/4 v1, 0x1
 
-    move-result-object v1
-
-    invoke-virtual {v1}, Landroid/hardware/Camera$Parameters;->getZoom()I
-
-    move-result v1
-
-    iget-object v2, p0, Lcom/huawei/hms/scankit/p/Ja;->a:Landroid/hardware/Camera;
-
-    invoke-virtual {v2}, Landroid/hardware/Camera;->getParameters()Landroid/hardware/Camera$Parameters;
-
-    move-result-object v2
-
-    invoke-virtual {v2}, Landroid/hardware/Camera$Parameters;->getZoomRatios()Ljava/util/List;
-
-    move-result-object v2
-
-    new-instance v3, Lcom/huawei/hms/scankit/p/Ca;
-
-    invoke-direct {v3, v0, v1, v2}, Lcom/huawei/hms/scankit/p/Ca;-><init>(IILjava/util/List;)V
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    monitor-exit p0
-
-    return-object v3
-
-    :catchall_0
-    move-exception v0
-
-    monitor-exit p0
-
-    throw v0
-.end method
-
-.method public final declared-synchronized a(I)V
-    .locals 2
-
-    monitor-enter p0
+    const/4 v2, 0x2
 
     :try_start_0
-    iget-object v0, p0, Lcom/huawei/hms/scankit/p/Ja;->a:Landroid/hardware/Camera;
+    sget-object v3, Lcom/huawei/hms/scankit/p/fa;->c:Lcom/huawei/hms/scankit/p/fa;
+
+    aput v1, v0, v2
     :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    if-nez v0, :cond_0
-
-    monitor-exit p0
-
-    return-void
-
-    :cond_0
-    :try_start_1
-    invoke-virtual {v0}, Landroid/hardware/Camera;->getParameters()Landroid/hardware/Camera$Parameters;
-
-    move-result-object v0
-
-    invoke-virtual {v0, p1}, Landroid/hardware/Camera$Parameters;->setZoom(I)V
-    :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
-
-    :try_start_2
-    iget-object p1, p0, Lcom/huawei/hms/scankit/p/Ja;->a:Landroid/hardware/Camera;
-
-    invoke-virtual {p1, v0}, Landroid/hardware/Camera;->setParameters(Landroid/hardware/Camera$Parameters;)V
-    :try_end_2
-    .catch Ljava/lang/RuntimeException; {:try_start_2 .. :try_end_2} :catch_0
-    .catchall {:try_start_2 .. :try_end_2} :catchall_0
-
-    monitor-exit p0
-
-    return-void
+    .catch Ljava/lang/NoSuchFieldError; {:try_start_0 .. :try_end_0} :catch_0
 
     :catch_0
-    move-exception p1
-
-    :try_start_3
-    new-instance v0, Ljava/lang/StringBuilder;
-
-    const-string v1, "CameraZoomManager::setCameraZoomIndex failed: "
-
-    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
-
-    invoke-virtual {p1}, Ljava/lang/RuntimeException;->getMessage()Ljava/lang/String;
-
-    move-result-object p1
-
-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
-
-    move-result-object p1
-
-    const-string v0, "CameraManager"
-
-    invoke-static {v0, p1}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;)I
-    :try_end_3
-    .catchall {:try_start_3 .. :try_end_3} :catchall_0
-
-    monitor-exit p0
-
-    return-void
-
-    :catchall_0
-    move-exception p1
-
-    monitor-exit p0
-
-    throw p1
-.end method
-
-.method public final declared-synchronized a(Landroid/hardware/Camera;)V
-    .locals 0
-
-    monitor-enter p0
-
-    :try_start_0
-    iput-object p1, p0, Lcom/huawei/hms/scankit/p/Ja;->a:Landroid/hardware/Camera;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    monitor-exit p0
-
-    return-void
-
-    :catchall_0
-    move-exception p1
-
-    monitor-exit p0
-
-    throw p1
-.end method
-
-.method public final declared-synchronized b()Z
-    .locals 1
-
-    monitor-enter p0
-
-    :try_start_0
-    iget-object v0, p0, Lcom/huawei/hms/scankit/p/Ja;->a:Landroid/hardware/Camera;
-    :try_end_0
-    .catchall {:try_start_0 .. :try_end_0} :catchall_0
-
-    if-nez v0, :cond_0
-
-    const/4 v0, 0x0
-
-    monitor-exit p0
-
-    return v0
-
-    :cond_0
     :try_start_1
-    invoke-virtual {v0}, Landroid/hardware/Camera;->getParameters()Landroid/hardware/Camera$Parameters;
+    sget-object v0, Lcom/huawei/hms/scankit/p/ja;->a:[I
 
-    move-result-object v0
+    sget-object v3, Lcom/huawei/hms/scankit/p/fa;->a:Lcom/huawei/hms/scankit/p/fa;
 
-    invoke-virtual {v0}, Landroid/hardware/Camera$Parameters;->isZoomSupported()Z
+    const/4 v3, 0x0
 
-    move-result v0
+    aput v2, v0, v3
     :try_end_1
-    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+    .catch Ljava/lang/NoSuchFieldError; {:try_start_1 .. :try_end_1} :catch_1
 
-    monitor-exit p0
+    :catch_1
+    :try_start_2
+    sget-object v0, Lcom/huawei/hms/scankit/p/ja;->a:[I
 
-    return v0
+    sget-object v2, Lcom/huawei/hms/scankit/p/fa;->b:Lcom/huawei/hms/scankit/p/fa;
 
-    :catchall_0
-    move-exception v0
+    const/4 v2, 0x3
 
-    monitor-exit p0
+    aput v2, v0, v1
+    :try_end_2
+    .catch Ljava/lang/NoSuchFieldError; {:try_start_2 .. :try_end_2} :catch_2
 
-    throw v0
+    :catch_2
+    return-void
 .end method

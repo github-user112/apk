@@ -5,10 +5,21 @@
 - 包名：`com.boottask`
 - 最低版本：Android 2.2（API 8，实际按 4.4 编写）—— 兼容一切 4.x，**包括 4.4.2 车机**
 - 构建方式：v1.6 起全部 Java/D8 + apktool 合并进单 dex（`build.sh` Linux / `build_win.sh` Windows，v1.6.26 起类清单已改 glob）
-- 成品：`dist/BootTask_v1.6.64.apk`（**纯 v1 签名**，SHA-1 摘要，无 v2/v3 签名块）——**唯一交付包**；
+- 成品：`dist/BootTask_v1.6.80.apk`（**纯 v1 签名**，SHA-1 摘要，无 v2/v3 签名块）——**唯一交付包**；
   历史 `-system.apk` 变体（平台 testkey + `sharedUserId=android.uid.system`）**已废弃**：车机固件平台签名与 AOSP testkey 不同，实测装不上（`INSTALL_FAILED_SHARED_USER_INCOMPATIBLE`），别再折腾；历史版本同目录留档
 - **v1.6.28 起文件功能已整体拆出**：文件管理 / 扫码传 APK / 卸载软件 → 独立 App
   「车机文件管家」（`FileMgr/`，包名 `com.carfiles`），本 App 不再含文件功能
+
+### v1.6.80（下载日志自动带上亿连 native ECSDK.log）
+
+- `YilianLogCollector` 新增 `/sdcard/logger/ECSDK.log` 尾部采集，输出到
+  `files/log/yilian_ecsdk_tail.txt`，随「下载日志」与 `/all.zip` 一起带回。
+- 每次最多取末尾 **8MB**；源文件不足 8MB 时收全文。诊断快照会记录源文件是否截断、
+  实际采集大小与失败原因，旧文件不会被半截写入覆盖。
+- 读取顺序为 **App 直读 → `su -c tail` 兜底**。该文件在车机上实测为
+  `-rw-rw---- root sdcard_r`（0640），并非所有人可读；BootTask 已能读取同权限的
+  `logs_*.csv`，因此正常走 Android 4.4 外部存储/FUSE 权限路径，root 仅作兜底。
+- Manifest 显式补充 `READ_EXTERNAL_STORAGE`；versionCode 96。
 
 ### v1.6.75（热点就绪门 + 轮询日志随日志下载带回）
 

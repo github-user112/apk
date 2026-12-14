@@ -62,7 +62,7 @@ public final class BootDiagnostics {
 
     public static void capture(Context context) {
         log(context, "diagnostic snapshot requested");
-        // v1.6.49：打开"下载日志"页时顺带把亿连原生文件日志（/sdcard/logger/logs_*.csv）
+        // v1.6.49 起：打开"下载日志"页时顺带把亿连原生文件日志（logs_*.csv + ECSDK.log 尾部）
         // 收进 files/log/，随 boottask-logs.zip 一起走 logxfer 管线下载。
         // 失败只进报告文本，绝不影响诊断快照生成。
         String yilianReport = null;

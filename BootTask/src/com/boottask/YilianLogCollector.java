@@ -6,30 +6,30 @@ import android.util.Log;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
-import java.io.FileWriter;
+import java.io.RandomAccessFile;
 
 /**
  * v1.6.49 亿连运行日志收集器 —— 让「下载日志」（boottask-logs.zip）带上亿连自带的文件日志。
  *
  * 亿连（net.easyconn）运行时会无条件往 /sdcard/logger/ 写 logs_*.csv（500KB 轮转），
- * 但那里的 .csv 既不在 logxfer 的扩展名白名单（.log/.txt/.gz/.zip）里，目录也不在
- * 收集名单里 —— 旧版「下载日志」里一份亿连原生日志都拿不到，只能看诊断快照里
- * 截断的 300 行 tail。
+ * 并把 native 传输日志持续追加到 ECSDK.log。两者都不在 logxfer 的默认收集范围里，
+ * 旧版「下载日志」只能拿到诊断快照里截断的 300 行 tail。
  *
- * 本类在打开「下载日志」页时（BootDiagnostics.capture 一起跑）把最新若干份复制到
- * App 私有目录 files/log/ 下并改名为 yilian_*.txt，交给现有 logxfer 管线打包。
+ * 本类在打开「下载日志」页时（BootDiagnostics.capture 一起跑）把最新若干份 CSV 与
+ * ECSDK.log 的末尾 8MB 复制到 App 私有目录 files/log/ 下，交给现有 logxfer 管线打包。
  *
  * 设计要点：
- *  - 只拷最新 3 份、单份 ≤ 8MB，控制 zip 体积；
- *  - 幂等：目标文件同名同大小直接跳过，重复打开页面不会反复拷；
+ *  - CSV 只拷最新 3 份、单份 ≤ 8MB；ECSDK.log 只拷末尾 8MB，控制 zip 体积；
+ *  - 幂等：CSV 同名同大小跳过；ECSDK 尾部大小与源 mtime 均未变化时跳过；
  *  - 保留源 mtime（解压后排序/日期口径与原文件一致，logxfer 的 dateKey 也认）；
- *  - 直接读失败再走 su cat（4.4 fuse sdcard 一般直读就行，兜底给个保障）；
+ *  - 直接读失败再走 su（4.4 fuse sdcard 一般直读就行，兜底给个保障）；
  *  - 全程 try/catch，任何一步失败只写进报告，绝不连累诊断快照生成。
  */
 public final class YilianLogCollector {
     private static final String TAG = "YilianLogCollector";
     private static final int MAX_FILES = 3;
     private static final long MAX_BYTES = 8L * 1024 * 1024;
+    private static final long ECSDK_MAX_BYTES = 8L * 1024 * 1024;
 
     private YilianLogCollector() {
     }
@@ -52,6 +52,7 @@ public final class YilianLogCollector {
             return rep.toString();
         }
         rep.append("源目录: ").append(srcDir.getAbsolutePath()).append('\n');
+        collectEcsdkTail(new File(srcDir, "ECSDK.log"), dstDir, rep);
 
         File[] all = null;
         try {
@@ -125,6 +126,69 @@ public final class YilianLogCollector {
 
     // ---------------------------------------------------------------- 内部
 
+    private static void collectEcsdkTail(File src, File dstDir, StringBuilder rep) {
+        File dst = new File(dstDir, "yilian_ecsdk_tail.txt");
+        if (!src.isFile() || src.length() <= 0) {
+            rep.append("ECSDK.log: 不存在或为空，跳过\n");
+            return;
+        }
+        long srcLen = src.length();
+        long expected = Math.min(srcLen, ECSDK_MAX_BYTES);
+        try {
+            if (dst.isFile() && dst.length() == expected
+                    && dst.lastModified() >= src.lastModified()) {
+                rep.append("ECSDK.log → ").append(dst.getName()).append(" 已是最新尾部（")
+                        .append(dst.length() / 1024).append(" KB）\n");
+                return;
+            }
+        } catch (Throwable ignored) {
+        }
+
+        File tmp = new File(dstDir, dst.getName() + ".tmp");
+        try {
+            tmp.delete();
+            boolean ok = copyTailDirect(src, tmp) || copyTailViaSu(src, tmp);
+            long got = tmp.isFile() ? tmp.length() : 0;
+            if (!ok || got <= 0) {
+                tmp.delete();
+                rep.append("ECSDK.log 采集失败（直读与 su 均失败）\n");
+                return;
+            }
+            if (!tmp.renameTo(dst)) {
+                if (dst.exists() && !dst.delete()) {
+                    tmp.delete();
+                    rep.append("ECSDK.log 保存失败: 无法替换旧文件\n");
+                    return;
+                }
+                if (!tmp.renameTo(dst)) {
+                    long left = tmp.length();
+                    tmp.delete();
+                    rep.append("ECSDK.log 保存失败: 重命名失败（临时文件 ").append(left)
+                            .append(" 字节已清理）\n");
+                    return;
+                }
+            }
+            try {
+                dst.setLastModified(src.lastModified());
+            } catch (Throwable ignored) {
+            }
+            rep.append("ECSDK.log → ").append(dst.getName()).append("（")
+                    .append(got / 1024).append(" KB");
+            if (srcLen > got) {
+                rep.append("，已截取末尾 ").append(ECSDK_MAX_BYTES / 1024 / 1024).append("MB");
+            } else {
+                rep.append("，全文");
+            }
+            rep.append("）\n");
+        } catch (Throwable t) {
+            try {
+                tmp.delete();
+            } catch (Throwable ignored) {
+            }
+            rep.append("ECSDK.log 采集异常: ").append(t).append('\n');
+        }
+    }
+
     private static File findLoggerDir(StringBuilder rep) {
         String[] candidates = {"/sdcard/logger", "/storage/emulated/0/logger",
                 "/storage/sdcard0/logger", "/mnt/sdcard/logger"};
@@ -180,6 +244,54 @@ public final class YilianLogCollector {
             } catch (Throwable ignored) {
             }
         }
+    }
+
+    private static boolean copyTailDirect(File src, File dst) {
+        RandomAccessFile in = null;
+        FileOutputStream out = null;
+        try {
+            long len = src.length();
+            long start = Math.max(0L, len - ECSDK_MAX_BYTES);
+            long remaining = len - start;
+            in = new RandomAccessFile(src, "r");
+            in.seek(start);
+            out = new FileOutputStream(dst);
+            byte[] buf = new byte[8192];
+            while (remaining > 0) {
+                int want = (int) Math.min(buf.length, remaining);
+                int n = in.read(buf, 0, want);
+                if (n <= 0) {
+                    return false;
+                }
+                out.write(buf, 0, n);
+                remaining -= n;
+            }
+            out.flush();
+            return true;
+        } catch (Throwable t) {
+            return false;
+        } finally {
+            try {
+                if (in != null) {
+                    in.close();
+                }
+            } catch (Throwable ignored) {
+            }
+            try {
+                if (out != null) {
+                    out.close();
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    private static boolean copyTailViaSu(File src, File dst) {
+        AdvActions.run(new String[]{"su", "-c",
+                "tail -c " + ECSDK_MAX_BYTES + " \"" + src.getAbsolutePath()
+                        + "\" > \"" + dst.getAbsolutePath() + "\""},
+                30000L, 1024);
+        return dst.isFile() && dst.length() > 0;
     }
 
     /** 4.4 上直读偶发 EACCES 时用 su 兜底（源/目的目录 App 可写，只是输入端权限问题） */
